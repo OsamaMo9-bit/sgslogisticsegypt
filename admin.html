@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SGS Logistics Egypt · Admin</title>
+<style>
+:root{--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--ok:#5EE0A0;--bad:#FF7A98}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(62deg,#A51E59 0%,#5B2266 17%,#2C2663 38%,#24215A 62%,#1F1C52 100%) fixed}
+.w{max-width:980px;margin:0 auto;padding:22px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h1{font-size:32px}h2{font-size:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top b{letter-spacing:.2em;font-size:13px;color:var(--soft)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)}
+select option{color:#111}
+textarea{min-height:90px;resize:vertical}
+label{display:block;margin-top:14px;font-size:14px;color:var(--soft)}
+button{font:inherit;cursor:pointer}
+.b{border:0;border-radius:999px;padding:10px 18px;font-weight:650;color:#fff;background:var(--mag)}
+.b.g{background:rgba(255,255,255,.12);color:var(--ink)}
+.b:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{padding:9px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:none;color:var(--ink)}
+.tabs button.on{background:#F7F6FB;color:#16143F;border-color:#F7F6FB;font-weight:650}
+.c{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px}
+.c small{display:block;color:var(--soft)}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14)}
+.chip.ok{background:rgba(94,224,160,.2);color:var(--ok)}.chip.w{background:rgba(255,200,90,.18);color:#FFD27A}.chip.bad{background:rgba(255,122,152,.2);color:var(--bad)}
+.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.r>*{flex:0 0 auto}.r input{flex:1 1 160px}
+.msg{color:var(--bad);min-height:20px;margin-top:10px}.msg.ok{color:var(--ok)}
+.hide{display:none!important}
+.chat{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-height:52vh;overflow:auto}
+.bub{max-width:80%;padding:9px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--mag)}.bub.o{align-self:flex-start;background:rgba(255,255,255,.14)}
+.bub small{display:block;font-size:12px;opacity:.75}
+.ph img{max-width:140px;border-radius:10px;margin:6px 6px 0 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.cl{cursor:pointer}
+</style></head><body><div class="w">
+<div class="top"><b>SUTHERLAND · ADMIN</b><button class="b g hide" id="so">Sign out</button></div>
+
+<section id="in"><h1>Admin sign in</h1>
+<form id="fi" style="max-width:380px"><label>Admin ID<input id="li" autocapitalize="characters" required></label><label>PIN<input id="pi" type="password" inputmode="numeric" required></label>
+<div class="r"><button class="b" id="bi">Sign in</button></div><div class="msg" id="mi"></div></form></section>
+
+<section id="app" class="hide">
+<div class="tabs" id="tb"><button data-t="ref" class="on">Refunds</button><button data-t="chat">Chat</button><button data-t="ppl">People</button><button data-t="not">Notice</button></div>
+
+<div id="t-ref"><h2>Refund requests</h2><div class="r"><select id="rf" style="max-width:180px"><option>Pending</option><option>Approved</option><option>Paid</option><option>Rejected</option><option value="">All</option></select></div><div id="rl"></div></div>
+
+<div id="t-chat" class="hide"><h2>Employee chat</h2><div class="g2"><div id="cl"></div><div id="cv" class="hide"><div class="c"><b id="ct"></b><div class="chat" id="cm"></div><div class="r"><input id="cx" placeholder="Reply"><button class="b" id="cs">Send</button></div><div class="msg" id="cE"></div></div></div></div></div>
+
+<div id="t-ppl" class="hide"><h2>Employees</h2><div class="r"><input id="pq" placeholder="Search by name, ID or mobile"><button class="b g" id="pg">Search</button></div><div id="pl"></div></div>
+
+<div id="t-not" class="hide"><h2>Announcement</h2><p style="color:var(--soft)">Shows on every employee's Home. Leave empty and save to remove it.</p><textarea id="nt" maxlength="600" placeholder="Write the notice"></textarea><div class="r"><button class="b" id="ns">Save notice</button></div><div class="msg" id="nm"></div></div>
+</section></div>
+
+<script>
+var U="https://nplrkrpovsiflkqnvejr.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg";
+var cr=null,me=null,th=null,poll=null,lastRow=0;
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
+function api(fn,extra){var o={login:cr.login,pin:cr.pin};for(var k in extra)o[k]=extra[k];return fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[o]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})},function(){throw new Error("No connection.")})}
+$("#fi").onsubmit=function(e){e.preventDefault();var b=$("#bi");b.disabled=true;say($("#mi"),"");cr={login:$("#li").value.trim(),pin:$("#pi").value.trim()};api("adminSignIn").then(function(r){b.disabled=false;me=r;$("#in").classList.add("hide");$("#app").classList.remove("hide");$("#so").classList.remove("hide");$("#pi").value="";tab("ref")}).catch(function(x){b.disabled=false;cr=null;say($("#mi"),x.message)})};
+$("#so").onclick=function(){cr=me=null;clearInterval(poll);$("#app").classList.add("hide");$("#so").classList.add("hide");$("#in").classList.remove("hide")};
+function tab(t){clearInterval(poll);document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["ref","chat","ppl","not"].forEach(function(k){$("#t-"+k).classList.toggle("hide",k!==t)});if(t==="ref")loadRef();if(t==="chat"){loadThreads();poll=setInterval(function(){loadThreads();if(th)loadThread(true)},8000)}if(t==="ppl")loadPeople();if(t==="not")loadNote()}
+document.querySelectorAll("#tb button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+
+function loadRef(){api("refundList").then(function(r){var f=$("#rf").value;var it=r.items.filter(function(x){return!f||x.status===f});$("#rl").innerHTML=it.length?it.map(card).join(""):'<p style="color:var(--soft)">Nothing here.</p>';it.forEach(wire)}).catch(function(x){$("#rl").textContent=x.message})}
+$("#rf").onchange=loadRef;
+function card(x){var c=x.status==="Paid"?"ok":x.status==="Rejected"?"bad":"w";var ph=(x.photos||"").split(",").filter(Boolean);return'<div class="c" data-ref="'+esc(x.ref)+'"><b>'+esc(x.amount)+" EGP</b> <span class='chip "+c+"'>"+esc(x.status)+"</span><small>"+esc(x.ref)+" · "+esc(x.name)+" ("+esc(x.id)+") · "+esc(x.mobile)+"</small><small>"+esc(x.trip)+" on "+esc(x.tripDate)+" · "+esc(x.reason)+"</small><small>Pay by "+esc(x.method)+": "+esc(x.payTo)+"</small>"+(x.details?"<small>"+esc(x.details)+"</small>":"")+(ph.length?'<div class="ph"><button class="b g sp" data-p="'+esc(ph.join(","))+'">Show '+ph.length+" photo(s)</button></div>":"")+'<div class="r"><input class="nt" placeholder="Note to employee" value="'+esc(x.note||"")+'"><button class="b g a" data-s="Approved">Approve</button><button class="b a" data-s="Paid">Mark paid</button><button class="b g a" data-s="Rejected">Reject</button></div></div>'}
+function wire(x){var el=document.querySelector('.c[data-ref="'+x.ref+'"]');if(!el)return;el.querySelectorAll(".a").forEach(function(b){b.onclick=function(){if(b.dataset.s==="Rejected"&&!el.querySelector(".nt").value.trim()){el.querySelector(".nt").focus();el.querySelector(".nt").placeholder="Add a reason, then press Reject";return}b.disabled=true;api("refundAct",{ref:x.ref,status:b.dataset.s,note:el.querySelector(".nt").value}).then(loadRef).catch(function(e){b.disabled=false;alert(e.message)})}});var sp=el.querySelector(".sp");if(sp)sp.onclick=function(){var d=sp.parentNode;sp.textContent="Loading…";Promise.all(sp.dataset.p.split(",").map(function(id){return api("adminMedia",{id:id})})).then(function(a){d.innerHTML=a.map(function(s){return s?'<img alt="" src="'+s+'">':""}).join("")})}}
+
+function loadThreads(){api("supportThreads").then(function(r){$("#cl").innerHTML=r.items.length?r.items.map(function(t){return'<div class="c cl" data-t="'+esc(t.thread)+'"><b>'+esc(t.name)+" <small style='display:inline'>"+esc(t.thread)+"</small></b><small>"+(t.role==="admin"?"You: ":"")+esc((t.text||"").slice(0,70))+"</small></div>"}).join(""):'<p style="color:var(--soft)">No messages yet.</p>';document.querySelectorAll(".cl").forEach(function(e){e.onclick=function(){th=e.dataset.t;lastRow=0;$("#cv").classList.remove("hide");$("#ct").textContent=e.querySelector("b").textContent;loadThread()}})}).catch(function(){})}
+function loadThread(quiet){api("supportThread",{thread:th}).then(function(r){var ch=$("#cm");var n=r.items.length?r.items[r.items.length-1].row:0;if(quiet&&n===lastRow)return;lastRow=n;ch.innerHTML=r.items.map(function(m){var mine=m.role==="admin";return'<div class="bub '+(mine?"me":"o")+'">'+(m.img?'<button class="b g ldp" data-id="'+esc(m.img)+'">Show photo</button><br>':"")+esc(m.text)+"<small>"+esc(m.name||"")+" · "+new Date(m.at).toLocaleString("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})+"</small></div>"}).join("");ch.scrollTop=ch.scrollHeight;ch.querySelectorAll(".ldp").forEach(function(b){b.onclick=function(){api("adminMedia",{id:b.dataset.id}).then(function(s){if(s){var i=new Image();i.src=s;i.style.maxWidth="100%";b.replaceWith(i)}})}})}).catch(function(){})}
+$("#cs").onclick=function(){var t=$("#cx").value.trim();if(!t||!th)return;var b=this;b.disabled=true;say($("#cE"),"");api("supportReply",{thread:th,text:t}).then(function(){b.disabled=false;$("#cx").value="";lastRow=0;loadThread();loadThreads()}).catch(function(x){b.disabled=false;say($("#cE"),x.message)})};
+$("#cx").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("#cs").click()}};
+
+function loadPeople(){api("listUsers",{q:$("#pq").value}).then(function(r){$("#pl").innerHTML=r.items.length?r.items.map(function(u){return'<div class="c" data-id="'+esc(u.id)+'"><b>'+esc(u.name)+"</b> <span class='chip "+(u.status==="Blocked"?"bad":"ok")+"'>"+esc(u.status)+"</span><small>"+esc(u.id)+" · "+esc(u.phone)+" · "+esc(u.title)+" · "+esc(u.city)+(u.account?" · "+esc(u.account)+" wave "+esc(u.wave):"")+"</small><small>"+esc(u.training||"Inductions not taken")+'</small><div class="r"><input class="pk" placeholder="Pickup time e.g. 07:30" value="'+esc(u.pickup||"")+'"><button class="b g sv">Save pickup</button><button class="b g bl" data-s="'+(u.status==="Blocked"?"Active":"Blocked")+'">'+(u.status==="Blocked"?"Unblock":"Block")+"</button></div></div>"}).join(""):'<p style="color:var(--soft)">No one found.</p>';document.querySelectorAll("#pl .c").forEach(function(c){var id=c.dataset.id;c.querySelector(".sv").onclick=function(){api("userSet",{id:id,pickup:c.querySelector(".pk").value.trim()}).then(function(){c.querySelector(".sv").textContent="Saved"}).catch(function(x){alert(x.message)})};c.querySelector(".bl").onclick=function(){var s=this.dataset.s;if(s==="Blocked"&&!confirm("Block "+id+"? They will not be able to sign in."))return;api("userSet",{id:id,status:s}).then(loadPeople).catch(function(x){alert(x.message)})}})}).catch(function(x){$("#pl").textContent=x.message})}
+$("#pg").onclick=loadPeople;$("#pq").onkeydown=function(e){if(e.key==="Enter")loadPeople()};
+
+function loadNote(){fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:"getAnnouncement",a:[]})}).then(function(r){return r.json()}).then(function(j){$("#nt").value=j&&j.text||""})}
+$("#ns").onclick=function(){var b=this;b.disabled=true;api("announceSet",{text:$("#nt").value}).then(function(){b.disabled=false;say($("#nm"),$("#nt").value.trim()?"Saved. Employees see it on Home.":"Notice removed.",true)}).catch(function(x){b.disabled=false;say($("#nm"),x.message)})};
+</script></body></html>
