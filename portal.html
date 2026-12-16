@@ -147,6 +147,7 @@ body.out nav{display:none}
 @keyframes pn{0%{r:4;opacity:.9}100%{r:14;opacity:0}}
 .pp{fill:none;stroke:#D6206E;stroke-width:1.5;animation:pn 1.8s ease-out infinite}
 .lg{height:auto;width:132px;display:block}
+.fr{width:100%;aspect-ratio:4/3;border:0;border-radius:16px;display:block;background:#1D1A52}
 </style></head>
 <body class="out">
 <div class="wrap">
@@ -238,6 +239,13 @@ body.out nav{display:none}
 <div class="seg" id="mS" style="margin-top:16px"><button class="on" data-c="cai">Cairo</button><button data-c="alx">Alexandria</button></div>
 <div class="card mp"><svg id="mV" viewBox="0 0 330 200" role="img" aria-label="Schematic road map"></svg></div>
 <p class="lead" style="font-size:14px">Schematic only, not to scale.</p>
+<h3 style="margin-top:30px">Live map and traffic</h3>
+<div class="card mp"><iframe class="fr" id="gM" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="row"><a class="btn g" id="gT" target="_blank" rel="noopener">Live traffic</a><button class="btn g" id="gL">Show my location</button></div>
+<p class="lead" id="gS" style="font-size:14px"></p>
+<div class="card" style="margin:22px 0 4px;border-color:#FF7A98"><h3>Emergency</h3><p class="lead" style="font-size:15px">In danger, call first. Then share where you are.</p>
+<div class="row"><a class="btn" href="tel:123">Ambulance 123</a><a class="btn" href="tel:122">Police 122</a></div>
+<div class="row"><a class="btn g" href="tel:01000094944">Transport hotline</a><button class="btn g" id="gE">Send my location</button></div></div>
 <a class="btn g" href="https://tinyurl.com/SutherlandTransportMap" target="_blank" rel="noopener">Open the live map</a></div>
 
 <div class="sv" id="sv-pol"><h3>Trip rules and policy</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
@@ -328,12 +336,17 @@ $("#so").onclick=function(){me=cr=tr=null;last=0;try{sessionStorage.removeItem("
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 $("#hI").onclick=function(){show("guide")};
 $("#gH").onclick=function(){show("help")};
-var SUB=function(k){document.querySelectorAll("#gC button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k!=="jny")simStop();if(k==="jny")simGo(0)};
+var SUB=function(k){document.querySelectorAll("#gC button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k!=="jny")simStop();if(k==="jny")simGo(0);if(k==="map")gm()};
 document.querySelectorAll("#gC button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
 var MP={cai:{r:["M20 40 C90 30 120 90 170 104 S260 150 310 164","M20 40 C70 90 110 80 170 104","M170 104 C200 60 250 50 312 30"],s:[["Fifth Settlement",20,40,0],["Sutherland office",170,104,1],["Misr Station",310,164,2]],v:"M20 40 C90 30 120 90 170 104 S260 150 310 164"},alx:{r:["M18 150 C80 150 120 120 170 112 S270 80 312 60","M18 150 C70 170 140 160 190 150 S280 120 312 124","M170 112 C176 80 168 50 160 30"],s:[["Smouha",190,150,0],["Sutherland office",170,112,1],["Corniche",312,60,2]],v:"M18 150 C80 150 120 120 170 112 S270 80 312 60",sea:["M10 22 C70 8 130 36 190 20 S290 10 322 24","M10 34 C70 20 130 48 190 32 S290 22 322 36"]}};
 function mapDraw(k){var c=MP[k],h="";(c.sea||[]).forEach(function(d){h+='<path class="sea" d="'+d+'"/>'});c.r.forEach(function(d){h+='<path class="rdb" d="'+d+'"/><path class="rdf" d="'+d+'"/>'});c.s.forEach(function(p){var lx=p[1]>230?p[1]-8:p[1]+8,an=p[1]>230?"end":"start";h+='<circle class="pp" cx="'+p[1]+'" cy="'+p[2]+'" r="4" style="animation-delay:'+p[3]*.5+'s"/><circle class="nd" cx="'+p[1]+'" cy="'+p[2]+'" r="4.5"/><text class="nl" x="'+lx+'" y="'+(p[2]-9)+'" text-anchor="'+an+'">'+p[0]+"</text>"});h+='<g><rect x="-8" y="-5" width="16" height="9" rx="3" fill="#fff"/><rect x="2" y="-3" width="4" height="4" rx="1" fill="#16143F"/><circle cx="-4" cy="5" r="2" fill="#D6206E"/><circle cx="4" cy="5" r="2" fill="#D6206E"/>'+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":'<animateMotion dur="9s" repeatCount="indefinite" path="'+c.v+'"/>')+"</g>";$("#mV").innerHTML=h}
-$("#mS").onclick=function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});mapDraw(b.dataset.c)};
+$("#mS").onclick=function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});cc=b.dataset.c;mapDraw(cc);gm()};
 mapDraw("cai");
+var CT={cai:{q:"Cairo, Egypt",ll:"30.0444,31.2357"},alx:{q:"Alexandria, Egypt",ll:"31.2001,29.9187"}},cc="cai",pos=null;
+function gm(){var c=CT[cc],q=pos?pos.lat+","+pos.lng:c.q,z=pos?15:11;$("#gM").src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&z="+z+"&output=embed";$("#gT").href="https://www.google.com/maps/@"+(pos?pos.lat+","+pos.lng:c.ll)+","+z+"z/data=!5m1!1e1"}
+function locate(cb){if(!navigator.geolocation){$("#gS").textContent="This device cannot share location.";return}navigator.geolocation.getCurrentPosition(function(p){pos={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};cb()},function(){$("#gS").textContent="Location is off. Allow location for this site, then try again."},{enableHighAccuracy:true,timeout:15000})}
+$("#gL").onclick=function(){locate(function(){gm();$("#gS").textContent="Showing where you are now. Nothing is saved."})};
+$("#gE").onclick=function(){locate(function(){window.open("https://wa.me/?text="+encodeURIComponent("EMERGENCY. I need help with my transport. Employee "+(me?me.id:"")+". My location: https://www.google.com/maps?q="+pos.lat+","+pos.lng),"_blank")})};
 var JS=[["Open the app","Check your trip info and driver details."],["Call your driver","At least 15 minutes before the trip starts."],["Be at your point","Your collection point, on time."],["Show and board","Show your trip info and Sutherland ID, then press Board."],["Ride and track","Seatbelt on. Follow the live map."],["Arrive safely","Drop-off as per the drop-off process."]];
 var RS=[["Open your app","Show your trip info to the driver."],["Show your Sutherland ID","At every pickup and drop-off."],["Press Board","Confirm your boarding in the app."],["Call your driver 15 minutes before","At least 15 minutes before the trip starts."],["Driver details changed?","Pull down to refresh, or restart the app."],["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],["Follow the live map","It guides you to your point and the office."]];
 function stp(a){return a.map(function(x,i){return'<div class="st"><div class="bd">'+(i+1)+"</div><div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div></div>"}).join("")}
