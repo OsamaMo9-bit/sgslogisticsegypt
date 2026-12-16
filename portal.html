@@ -147,8 +147,89 @@ body.out nav{display:none}
 @keyframes pn{0%{r:4;opacity:.9}100%{r:14;opacity:0}}
 .pp{fill:none;stroke:#D6206E;stroke-width:1.5;animation:pn 1.8s ease-out infinite}
 .fr{width:100%;aspect-ratio:4/3;border:0;border-radius:16px;display:block;background:#1D1A52}
+
+#scn{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+body.out #scn{opacity:1;visibility:visible}
+#scn svg{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:1}
+body.out{background:#0F0E2D}
+.sc1{animation:scr 14s linear infinite}.sc2{animation:scr2 44s linear infinite}.sc3{animation:scr2 90s linear infinite}
+@keyframes scr{to{transform:translateX(-1200px)}}
+@keyframes scr2{to{transform:translateX(-1200px)}}
+.cl{animation:cld 70s linear infinite}.cl.c2{animation-duration:110s;animation-direction:reverse}
+@keyframes cld{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
+.wv{animation:wvm 6s ease-in-out infinite alternate}
+@keyframes wvm{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.sun{animation:sunp 7s ease-in-out infinite alternate;transform-origin:760px 420px;transform-box:view-box}
+@keyframes sunp{from{opacity:.75}to{opacity:1}}
+.st{animation:tw 4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.3}to{opacity:1}}
+.rl{stroke:#F7F6FB;stroke-width:6;stroke-dasharray:60 50;opacity:.8;animation:dsh 1s linear infinite}
+@keyframes dsh{to{stroke-dashoffset:-110}}
+.vn{animation:bob 1.1s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.wh{transform-box:fill-box;transform-origin:center}
+.btn,.chips button,nav button,.seg button,.lnk{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,box-shadow .35s,border-color .3s,filter .2s}
+.btn,.chips button{position:relative;overflow:hidden}
+.btn:hover,.chips button:hover{transform:translateY(-2px)}
+.btn:active,.chips button:active,nav button:active,.seg button:active{transform:scale(.93)}
+.btn:not(.g):hover{box-shadow:0 10px 28px rgba(214,32,110,.45)}
+.btn::after,.chips button::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.btn:hover::after,.chips button:hover::after{transform:translateX(120%)}
+.chips button.on{box-shadow:0 8px 24px rgba(214,32,110,.35);animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.88)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+nav button.on{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes ico{0%{transform:translateY(6px) scale(.8)}100%{transform:none}}
+.sv.on{animation:svin .6s var(--ease) both}
+@keyframes svin{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.xp{margin-top:6px}
+.xs{position:relative;overflow:hidden;border-radius:28px;min-height:360px;border:1px solid var(--line);background:linear-gradient(160deg,#A51E59,#2C2663);transition:background .8s;display:flex;flex-direction:column;justify-content:flex-start}
+.xs[data-i="1"]{background:linear-gradient(160deg,#2C2663,#0F0E2D 70%,#D6206E)}
+.xs[data-i="2"]{background:linear-gradient(160deg,#16143F,#5B2266 60%,#8ED1FC)}
+.xs[data-i="3"]{background:linear-gradient(160deg,#D6206E,#2C2663 70%)}
+.xs::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.16),transparent 40%);animation:lt 12s ease-in-out infinite alternate}
+@keyframes lt{to{transform:translate(30%,18%)}}
+.xc{position:relative;z-index:1;padding:28px 24px 120px;animation:xin .8s var(--ease) both}
+@keyframes xin{from{opacity:0;transform:scale(1.05);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.xc small{color:var(--soft);font-size:14px;letter-spacing:.04em}
+.xc h2{margin-top:10px;font-size:clamp(28px,7vw,40px)}
+.xc p{margin-top:12px;color:var(--soft);font-size:19px}
+.xk{margin-top:12px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-weight:600;animation:xk .7s var(--ease) both}
+@keyframes xk{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.xr{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;z-index:0}
+.xl{stroke:#F7F6FB;stroke-width:3;stroke-dasharray:22 18;animation:dsh2 .8s linear infinite}
+@keyframes dsh2{to{stroke-dashoffset:-40}}
+.xv{animation:xvan 9s linear infinite}
+@keyframes xvan{from{transform:translateX(-60px)}to{transform:translateX(420px)}}
+.xb{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}
+.xd{display:flex;gap:8px}
+.xd button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .4s var(--ease),background .3s}
+.xd button.on{width:28px;border-radius:6px;background:var(--mag)}
+.xd button::after{display:none}
 </style></head>
 <body class="out">
+<div id="scn" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1C52"/><stop offset=".45" stop-color="#7A2468"/><stop offset=".75" stop-color="#D6206E"/><stop offset="1" stop-color="#F59E6C"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6C9E"/><stop offset="1" stop-color="#16356A"/></linearGradient>
+<linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F0E2D" stop-opacity=".78"/><stop offset=".6" stop-color="#0F0E2D" stop-opacity=".35"/><stop offset="1" stop-color="#0F0E2D" stop-opacity=".1"/></linearGradient>
+<radialGradient id="sn"><stop offset="0" stop-color="#FFE3B0"/><stop offset=".4" stop-color="#FFB27A" stop-opacity=".7"/><stop offset="1" stop-color="#FF7AA0" stop-opacity="0"/></radialGradient>
+<path id="dn" d="M0 800V560C100 520 200 500 300 540S480 590 600 600S800 650 900 655S1100 640 1200 560V800Z"/>
+<path id="df" d="M0 800V520C120 470 240 520 380 500S620 440 760 480S1040 520 1200 520V800Z"/>
+<g id="pm"><path d="M0 0C-2 -40 -2 -80 4 -118" stroke="#1B1848" stroke-width="5" fill="none"/><path d="M4 -118C-20 -134 -44 -126 -58 -108M4 -118C22 -138 48 -130 62 -110M4 -118C-6 -140 8 -156 26 -160M4 -118C-18 -150 -36 -152 -52 -146" stroke="#1B1848" stroke-width="5" fill="none" stroke-linecap="round"/></g></defs>
+<rect width="1200" height="800" fill="url(#sk)"/>
+<g class="st"><circle cx="140" cy="90" r="1.6" fill="#fff"/><circle cx="330" cy="150" r="1.3" fill="#fff"/><circle cx="520" cy="70" r="1.6" fill="#fff"/><circle cx="760" cy="120" r="1.3" fill="#fff"/><circle cx="980" cy="60" r="1.6" fill="#fff"/><circle cx="1100" cy="170" r="1.3" fill="#fff"/></g>
+<circle class="sun" cx="760" cy="420" r="150" fill="url(#sn)"/><circle cx="760" cy="440" r="48" fill="#FFE3B0"/>
+<g class="cl"><ellipse cx="200" cy="200" rx="110" ry="16" fill="#fff" opacity=".16"/><ellipse cx="260" cy="188" rx="70" ry="14" fill="#fff" opacity=".14"/></g>
+<g class="cl c2"><ellipse cx="800" cy="250" rx="130" ry="15" fill="#fff" opacity=".13"/><ellipse cx="860" cy="238" rx="80" ry="12" fill="#fff" opacity=".12"/></g>
+<rect y="450" width="1200" height="260" fill="url(#se)"/>
+<g class="wv"><path d="M300 480h140M520 500h200M820 470h160M100 520h180M680 540h220M960 520h200" stroke="#FFE3B0" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+<g class="sc3"><use href="#df" fill="#7C3A6E" opacity=".75"/><use href="#df" x="1200" fill="#7C3A6E" opacity=".75"/></g>
+<g class="sc2"><use href="#dn" fill="#4A2A66"/><use href="#dn" x="1200" fill="#4A2A66"/></g>
+<rect y="690" width="1200" height="110" fill="#14123A"/>
+<g class="sc1"><use href="#pm" x="160" y="700"/><use href="#pm" x="560" y="700" transform="translate(0 0)"/><use href="#pm" x="920" y="700"/><use href="#pm" x="1360" y="700"/><use href="#pm" x="1760" y="700"/><use href="#pm" x="2120" y="700"/></g>
+<line class="rl" x1="0" y1="752" x2="1200" y2="752"/>
+<g class="vn"><g transform="translate(470 636)"><rect x="0" y="0" width="190" height="82" rx="26" fill="#fff"/><rect x="108" y="12" width="62" height="32" rx="8" fill="#16143F"/><rect x="18" y="12" width="76" height="32" rx="8" fill="#8ED1FC" opacity=".85"/><rect x="0" y="52" width="190" height="8" fill="#D6206E"/><circle class="wh" cx="44" cy="82" r="17" fill="#1B1848"/><circle class="wh" cx="148" cy="82" r="17" fill="#1B1848"/><circle cx="44" cy="82" r="6" fill="#ddd"/><circle cx="148" cy="82" r="6" fill="#ddd"/><path d="M190 60l120 40v-40z" fill="#FFE3B0" opacity=".22"/></g></g>
+<rect width="1200" height="800" fill="url(#ov)"/></svg></div>
 <div class="wrap">
 <div class="mark"><span></span><button class="lnk hide" id="so">Sign out</button></div>
 
@@ -195,11 +276,13 @@ body.out nav{display:none}
 <section class="view" id="v-guide">
 <p class="eye">Transport Level Up</p>
 <h2>Your guide to <b>every ride</b></h2>
-<div class="chips" id="gC"><button data-s="ind" class="on">Inductions</button><button data-s="jny">Journey</button><button data-s="rid">How to ride</button><button data-s="com">Communicate</button><button data-s="pol">Policy</button><button data-s="map">Map</button></div>
+<div class="chips" id="gC"><button data-s="ind" class="on">Policy</button><button data-s="jny">Journey</button><button data-s="rid">How to ride</button><button data-s="com">Communicate</button><button data-s="pol">Trip rules</button><button data-s="map">Map</button></div>
 
 <div class="sv on" id="sv-ind">
 <div id="tL">
-<h2>Inductions</h2><p class="lead">Six short lessons, then a ten question quiz. You need 8 to pass.</p>
+<div class="xp" id="xp"><div class="xs" id="xs"><svg class="xr" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><rect y="70" width="400" height="50" fill="#14123a"/><line class="xl" x1="0" y1="96" x2="400" y2="96"/><g class="xv"><rect x="0" y="48" width="44" height="26" rx="7" fill="#fff"/><rect x="26" y="53" width="13" height="10" rx="2" fill="#16143F"/><rect x="6" y="53" width="16" height="10" rx="2" fill="#8ED1FC"/><circle cx="10" cy="76" r="6" fill="#D6206E"/><circle cx="34" cy="76" r="6" fill="#D6206E"/></g></svg><div class="xc" id="xc"></div></div>
+<div class="xb"><button class="btn g s" id="xPl">Pause</button><div class="xd" id="xd"></div></div></div>
+<h2 style="margin-top:30px">Policy quiz</h2><p class="lead">Six short lessons, then a ten question quiz. You need 8 to pass.</p>
 <div id="tList"></div>
 <button class="btn" id="tQ">Start the quiz</button>
 </div>
@@ -234,25 +317,9 @@ body.out nav{display:none}
 <div class="gh"><b>Chat with the team</b><span>Message us here or on the support chat at 01000094944. Reports get a response within 48 hours at most.</span></div>
 <div class="row"><a class="btn" href="tel:01000094944">Call the hotline</a><button class="btn g" id="gH">Message the team</button></div></div>
 
-<div class="sv" id="sv-map"><h3>Your city, your roads</h3><p class="lead" style="font-size:16px">A simple picture of the main roads. Your exact pickup point and live van are in the app.</p>
-<div class="seg" id="mS" style="margin-top:16px"><button class="on" data-c="cai">Cairo</button><button data-c="alx">Alexandria</button></div>
-<div class="card mp"><svg id="mV" viewBox="0 0 330 200" role="img" aria-label="Schematic road map"></svg></div>
-<p class="lead" style="font-size:14px">Schematic only, not to scale.</p>
-<h3 style="margin-top:30px">Pickup and drop-off routes</h3><p class="lead" style="font-size:15px">Cairo, FY27 routes. Choose a route and watch the van run it.</p>
-<label class="f"><span>Route</span><select id="xS"></select></label>
-<div class="seg" id="xD" style="margin-top:12px"><button class="on" data-d="p">Pickup</button><button data-d="d">Drop-off</button></div>
-<div class="card mp"><svg id="xV" viewBox="0 0 1000 650" role="img" aria-label="Cairo pickup routes"></svg></div>
-<div class="card" id="xT" style="margin-top:12px"></div>
-<h3 style="margin-top:30px">Live map and traffic</h3>
-<div class="card mp"><iframe class="fr" id="gM" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-<div class="row"><a class="btn g" id="gT" target="_blank" rel="noopener">Live traffic</a><button class="btn g" id="gL">Show my location</button></div>
-<p class="lead" id="gS" style="font-size:14px"></p>
-<div class="card" style="margin:22px 0 4px;border-color:#FF7A98"><h3>Emergency</h3><p class="lead" style="font-size:15px">In danger, call first. Then share where you are.</p>
-<div class="row"><a class="btn" href="tel:123">Ambulance 123</a><a class="btn" href="tel:122">Police 122</a></div>
-<div class="row"><a class="btn g" href="tel:01000094944">Transport hotline</a><button class="btn g" id="gE">Send my location</button></div></div>
-<a class="btn g" href="https://tinyurl.com/SutherlandTransportMap" target="_blank" rel="noopener">Open the live map</a></div>
+<div class="sv" id="sv-map"><h3>Map app</h3><p class="lead" style="font-size:16px">Routes, offices, live traffic and emergency help now live in their own app.</p><a class="btn" href="map.html">Open the Map app</a></div>
 
-<div class="sv" id="sv-pol"><h3>Trip rules and policy</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
+<div class="sv" id="sv-pol"><h3>Trip rules</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
 <p class="tg">In the car, not allowed</p>
 <div class="gh"><b>No smoking</b><span>For drivers and employees.</span></div>
 <div class="gh"><b>No food or drinks</b><span>Inside the vehicle.</span></div>
@@ -340,23 +407,15 @@ $("#so").onclick=function(){me=cr=tr=null;last=0;try{sessionStorage.removeItem("
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
 $("#hI").onclick=function(){show("guide")};
 $("#gH").onclick=function(){show("help")};
-var SUB=function(k){document.querySelectorAll("#gC button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k!=="jny")simStop();if(k==="jny")simGo(0);if(k==="map")gm()};
+var SUB=function(k){document.querySelectorAll("#gC button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k!=="jny")simStop();if(k==="jny")simGo(0);};
 document.querySelectorAll("#gC button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
-var MP={cai:{r:["M20 40 C90 30 120 90 170 104 S260 150 310 164","M20 40 C70 90 110 80 170 104","M170 104 C200 60 250 50 312 30"],s:[["Fifth Settlement",20,40,0],["Sutherland office",170,104,1],["Misr Station",310,164,2]],v:"M20 40 C90 30 120 90 170 104 S260 150 310 164"},alx:{r:["M18 150 C80 150 120 120 170 112 S270 80 312 60","M18 150 C70 170 140 160 190 150 S280 120 312 124","M170 112 C176 80 168 50 160 30"],s:[["Smouha",190,150,0],["Sutherland office",170,112,1],["Corniche",312,60,2]],v:"M18 150 C80 150 120 120 170 112 S270 80 312 60",sea:["M10 22 C70 8 130 36 190 20 S290 10 322 24","M10 34 C70 20 130 48 190 32 S290 22 322 36"]}};
-function mapDraw(k){var c=MP[k],h="";(c.sea||[]).forEach(function(d){h+='<path class="sea" d="'+d+'"/>'});c.r.forEach(function(d){h+='<path class="rdb" d="'+d+'"/><path class="rdf" d="'+d+'"/>'});c.s.forEach(function(p){var lx=p[1]>230?p[1]-8:p[1]+8,an=p[1]>230?"end":"start";h+='<circle class="pp" cx="'+p[1]+'" cy="'+p[2]+'" r="4" style="animation-delay:'+p[3]*.5+'s"/><circle class="nd" cx="'+p[1]+'" cy="'+p[2]+'" r="4.5"/><text class="nl" x="'+lx+'" y="'+(p[2]-9)+'" text-anchor="'+an+'">'+p[0]+"</text>"});h+='<g><rect x="-8" y="-5" width="16" height="9" rx="3" fill="#fff"/><rect x="2" y="-3" width="4" height="4" rx="1" fill="#16143F"/><circle cx="-4" cy="5" r="2" fill="#D6206E"/><circle cx="4" cy="5" r="2" fill="#D6206E"/>'+(matchMedia("(prefers-reduced-motion: reduce)").matches?"":'<animateMotion dur="9s" repeatCount="indefinite" path="'+c.v+'"/>')+"</g>";$("#mV").innerHTML=h}
-$("#mS").onclick=function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});cc=b.dataset.c;mapDraw(cc);gm()};
-var RT=[["1","Shorouk – Rehab – 1st Settlement","D6206E",[[922,199],[796,274],[696,366]],"الشروق بوابة 2 ميدان النهضة · الرحاب بوابة 13 · التجمع الأول سنترال التجمع","A11 مدينتي · الشروق|A13 التجمع الأول · الرحاب"],["1-1","Madinaty","8ED1FC",[[968,229]],"ميدان الحركة","A11 مدينتي · الشروق"],["2","5th & 3rd Settlement","F0A35E",[[736,381],[789,345],[746,344],[746,323],[727,329]],"الأندلس · الجامعة الأمريكية · كونكورد بلازا · صينية ارابيلا · مسجد الحمد","A15 التجمع الثالث · التجمع الخامس"],["3","Obour – 10th of Ramadan","B9A2F0",[[742,46],[749,84]],"صينية الرواد · كارفور العبور","A26 العاشر من رمضان|A33 العبور|A34 العبور الجديدة|A35 المستقبل"],["4","Masr El Gedida – Gesr El Suez","6FD3A8",[[553,203],[570,191],[581,217],[603,222],[623,229]],"التجنيد كشري هند · الف مسكن مقلة سفنكس · ميدان الحجاز · العرب · الجراج","A7 عين شمس · المطرية|A14 مصر الجديدة · جسر السويس|A31 الزيتون"],["5-1","Maadi","F2D16B",[[471,435],[500,418],[524,408],[537,393]],"ميدان الحرية · ميدان الجزائر · صقر القريش · سلم اديداس","A3 زهراء المعادي · المعادي|A9 ح.المعادي · البساتين|A10 مصر القديمة · المنيل"],["5-2","Helwan – 15th of May","FF8FB8",[[568,604],[517,520]],"ميدان الشهداء · سلم المعصره","A2 حلوان · مايو"],["6-1","Haram","7FB2FF",[[358,382],[407,398]],"نفق الليبي هرم · المنيب","A21 شبرامنت|A29 الهرم"],["6-2","Omraneya","D6206E",[[385,375],[411,367],[398,359]],"طلعة كوبري العمرانية · طلعة البحر الأعظم · مدرسة الحسينية","A19 العمرانية"],["6-3","Faisal","8ED1FC",[[325,367],[312,359]],"محجوب · الابيض","A12 الطوابق · سهل حمزة|A25 فيصل"],["7","October & Hadayek El Ahram","F0A35E",[[52,416],[100,451],[206,413],[265,398],[243,449]],"الحصري · سوق الجملة · الفردوس · حدائق الاهرام بوابة حورس · دار الضيافة","A18 ح.الاهرام|A22 ح.أكتوبر|A28 اكتوبر"],["8","Sheikh Zayed","B9A2F0",[[143,275]],"هايبر وان","A23 الشيخ زايد"],["9","Shubra – Wust El Balad","6FD3A8",[[458,226],[484,237],[510,237]],"شبرا اشارة الخلفاوي · الزاوية و الحدايق كشري الأمبراطور · عمره ملك المانجو","A4 الأميرية · شبرا الخيمة|A6 الزاوية الحمراء · ح.القبة|A8 شبرا · وسط البلد|A27 الظاهر"],["10","Mohandessin","F2D16B",[[415,294],[396,290],[621,225]],"مسرح البالون · مسجد مصطفى محمود · نفق شيراتون","A16 الوراق · امبابة|A20 بولاق|A24 المهندسين"],["11","Nasr City","FF8FB8",[[560,275],[577,283],[590,286],[597,275],[610,298]],"رابعة الفندق الأخضر · مطعم البرج · ابي للبترول · المحكمة العسكرية · سنترال الزهراء","A1 مدينة نصر · زهراء مدينة نصر"],["12","Mokattam","7FB2FF",[[524,356],[520,349],[532,344],[553,359]],"ميدان النافورة · نادي مصر للتامين · ميدان المفارق · الهضبة الوسطى كلية صيدلة","A32 المقطم"],["13","El Qawmeya – Ring Road","D6206E",[[399,252],[398,206],[226,283],[451,138],[572,142],[676,114]],"القومية · نزلة الوراق · نزلة مصر اسكندرية الصحراوي · نزلة باسوس · المرج · موقف السلام العاشر","A5 المرج · مؤسسة الزكاه|A17 السلام · النهضة|A30 القومية 2"],["14","Old Cairo – El Manial","8ED1FC",[[431,349],[438,378]],"الملك الصالح · اثر النبي","A9 ح.المعادي · البساتين|A10 مصر القديمة · المنيل"],["15","Shubra El Kheima","F0A35E",[[455,183]],"اخر كوبري عرابي","A4 الأميرية · شبرا الخيمة"]],rdir="p",NILE="M477 635L438 497L424 405L428 329L434 268L442 206L424 130L371 15";
-function rdraw(){var i=+$("#xS").value,r=RT[i],h='<rect width="1000" height="650" rx="20" fill="#1B1848"/><path d="'+NILE+'" stroke="#2B4C7E" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';RT.forEach(function(q,j){if(j!==i&&q[3].length>1)h+='<polyline points="'+q[3].join(" ")+'" stroke="#5D5B78" stroke-width="3" fill="none" opacity=".45"/>';if(j!==i)q[3].forEach(function(p){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#5D5B78"/>'})});var c="#"+r[2],pts=rdir==="p"?r[3]:r[3].slice().reverse();if(pts.length>1)h+='<polyline points="'+pts.join(" ")+'" stroke="'+c+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),w=Math.max(x1-x0+180,500),hh=w*.65;if(y1-y0+140>hh){hh=y1-y0+140;w=hh/.65}w=Math.min(w,1000);hh=w*.65;var u=w/1000,vx=Math.max(0,Math.min(1000-w,(x0+x1)/2-w/2)),vy=Math.max(0,Math.min(650-hh,(y0+y1)/2-hh/2));pts.forEach(function(p,k){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(10*u+4)+'" fill="'+c+'"/><text x="'+(p[0]+14*u+4)+'" y="'+(p[1]-10*u-2)+'" font-size="'+(30*u+8)+'" font-weight="700" fill="#fff" stroke="#1B1848" stroke-width="'+(5*u+1)+'" paint-order="stroke">'+(k+1)+"</text>"});var d="M"+pts.map(function(p){return p.join(" ")}).join("L"),still=matchMedia("(prefers-reduced-motion: reduce)").matches||pts.length<2,V='<g transform="scale('+(u*1.1+.25)+')"><rect x="-20" y="-12" width="40" height="22" rx="6" fill="#fff"/><rect x="6" y="-8" width="11" height="9" rx="2" fill="#16143F"/><circle cx="-10" cy="11" r="5" fill="#D6206E"/><circle cx="10" cy="11" r="5" fill="#D6206E"/></g>';h+=still?'<g transform="translate('+pts[0][0]+" "+pts[0][1]+')">'+V+"</g>":"<g>"+V+'<animateMotion dur="'+Math.max(5,pts.length*3)+'s" repeatCount="indefinite" path="'+d+'"/></g>';$("#xV").setAttribute("viewBox",vx+" "+vy+" "+w+" "+hh);$("#xV").innerHTML=h;var t='<b>Route #'+r[0]+" · "+esc(r[1])+"</b>";if(rdir==="p")t+='<p class="lead" style="font-size:15px">Pickup points in order</p><p dir="rtl" style="font-size:17px;margin-top:8px">'+esc(r[4]).split(" · ").map(function(x,k){return(k+1)+". "+x}).join("<br>")+"</p>";else t+='<p class="lead" style="font-size:15px">Drop-off areas for this route</p><p dir="rtl" style="font-size:17px;margin-top:8px">'+r[5].split("|").map(esc).join("<br>")+"</p>";t+='<p class="lead" style="font-size:13px">Stop positions are approximate. Exact points are on the live map.</p>';$("#xT").innerHTML=t}
-$("#xS").innerHTML=RT.map(function(r,i){return'<option value="'+i+'">#'+r[0]+" "+esc(r[1])+"</option>"}).join("");
-$("#xS").onchange=rdraw;
-$("#xD").onclick=function(e){var b=e.target.closest("button");if(!b)return;rdir=b.dataset.d;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});rdraw()};
-rdraw();
-mapDraw("cai");
-var CT={cai:{q:"Cairo, Egypt",ll:"30.0444,31.2357"},alx:{q:"Alexandria, Egypt",ll:"31.2001,29.9187"}},cc="cai",pos=null;
-function gm(){var c=CT[cc],q=pos?pos.lat+","+pos.lng:c.q,z=pos?15:11;$("#gM").src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&z="+z+"&output=embed";$("#gT").href="https://www.google.com/maps/@"+(pos?pos.lat+","+pos.lng:c.ll)+","+z+"z/data=!5m1!1e1"}
-function locate(cb){if(!navigator.geolocation){$("#gS").textContent="This device cannot share location.";return}navigator.geolocation.getCurrentPosition(function(p){pos={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};cb()},function(){$("#gS").textContent="Location is off. Allow location for this site, then try again."},{enableHighAccuracy:true,timeout:15000})}
-$("#gL").onclick=function(){locate(function(){gm();$("#gS").textContent="Showing where you are now. Nothing is saved."})};
-$("#gE").onclick=function(){locate(function(){window.open("https://wa.me/?text="+encodeURIComponent("EMERGENCY. I need help with my transport. Employee "+(me?me.id:"")+". My location: https://www.google.com/maps?q="+pos.lat+","+pos.lng),"_blank")})};
+
+var XS=[["Policy","Every ride, the same simple rules","A short film in five scenes.",[]],["In the car","Keep the car safe and clean","",["No smoking","No food or drinks","No rubbish"]],["Respect","Keep it professional","",["No personal favours","Trip numbers only","No personal questions"]],["Need help","One number for everything","01000094944",["Press 1 for Alexandria","Press 2 for Cairo","Reports get a response within 48 hours"]],["Trip delayed?","After 15 minutes","Uber access is validated.",[]]],xi=0,xp=true,xt=null;
+function xshow(i){xi=(i+XS.length)%XS.length;var s=XS[xi],h='<small>'+esc(s[0])+'</small><h2>'+esc(s[1])+'</h2>';if(s[2])h+='<p>'+esc(s[2])+'</p>';s[3].forEach(function(l,k){h+='<div class="xk" style="animation-delay:'+(.35+k*.35)+'s">'+esc(l)+'</div>'});var c=$("#xc");c.innerHTML=h;$("#xs").dataset.i=xi%4;$("#xd").innerHTML=XS.map(function(_,k){return'<button class="'+(k===xi?"on":"")+'" data-k="'+k+'" aria-label="Scene '+(k+1)+'"></button>'}).join("")}
+function xtick(){clearTimeout(xt);if(xp)xt=setTimeout(function(){if($("#v-guide").classList.contains("on")&&$("#sv-ind").classList.contains("on"))xshow(xi+1);xtick()},5200)}
+$("#xd").onclick=function(e){var b=e.target.closest("button");if(!b)return;xshow(+b.dataset.k);xtick()};
+$("#xPl").onclick=function(){xp=!xp;this.textContent=xp?"Pause":"Play";xtick()};
+xshow(0);xtick();
 var JS=[["Open the app","Check your trip info and driver details."],["Call your driver","At least 15 minutes before the trip starts."],["Be at your point","Your collection point, on time."],["Show and board","Show your trip info and Sutherland ID, then press Board."],["Ride and track","Seatbelt on. Follow the live map."],["Arrive safely","Drop-off as per the drop-off process."]];
 var RS=[["Open your app","Show your trip info to the driver."],["Show your Sutherland ID","At every pickup and drop-off."],["Press Board","Confirm your boarding in the app."],["Call your driver 15 minutes before","At least 15 minutes before the trip starts."],["Driver details changed?","Pull down to refresh, or restart the app."],["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],["Follow the live map","It guides you to your point and the office."]];
 function stp(a){return a.map(function(x,i){return'<div class="st"><div class="bd">'+(i+1)+"</div><div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div></div>"}).join("")}
@@ -378,7 +437,7 @@ function loadTrain(){api("getTraining",[]).then(function(t){tr=t;$("#tList").inn
 var qi=0,ans=[];
 $("#tQ").onclick=function(){qi=0;ans=[];$("#tL").classList.add("hide");$("#tR").classList.add("hide");$("#tQz").classList.remove("hide");ask()};
 function ask(){var q=tr.quiz[qi];$("#qN").textContent="Question "+(qi+1)+" of "+tr.quiz.length;$("#qB").style.width=(qi/tr.quiz.length*100)+"%";$("#qT").textContent=q.q;$("#qO").innerHTML=q.o.map(function(o,i){return'<button class="opt" data-i="'+i+'">'+esc(o)+"</button>"}).join("");$("#qX").disabled=true;$("#qX").textContent=qi===tr.quiz.length-1?"Finish":"Next";document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");ans[qi]=+b.dataset.i;$("#qX").disabled=false}})}
-$("#qX").onclick=function(){if(qi<tr.quiz.length-1){qi++;return ask()}var b=this;b.disabled=true;api("submitTraining",[{login:cr.login,pin:cr.pin,answers:ans}]).then(function(r){$("#qB").style.width="100%";$("#tQz").classList.add("hide");var R=$("#tR");R.classList.remove("hide");if(r.passed){me.passed=true;home();var c=r.cert;R.innerHTML='<div class="card cert" id="cert"><small class="lead">Certificate of completion</small><h2>'+esc(c.name)+'</h2><p class="lead">Passed Sutherland Transport Inductions with '+c.score+" out of "+r.total+"</p><p class='lead' style='font-size:15px'>"+esc(c.title)+" · ID "+esc(c.id)+(c.account?" · "+esc(c.account)+" wave "+esc(c.wave):"")+" · "+esc(c.date)+'</p></div><button class="btn noprint" onclick="window.print()">Save or print</button>'}else{R.innerHTML="<h2>"+r.score+" out of "+r.total+"</h2><p class=lead>You need "+tr.pass+" to pass. Review these lessons and try again.</p>"+'<button class="btn" id="tA">Try again</button>';$("#tA").onclick=function(){R.classList.add("hide");$("#tL").classList.remove("hide")}}}).catch(function(x){b.disabled=false;alert(x.message)})};
+$("#qX").onclick=function(){if(qi<tr.quiz.length-1){qi++;return ask()}var b=this;b.disabled=true;api("submitTraining",[{login:cr.login,pin:cr.pin,answers:ans}]).then(function(r){$("#qB").style.width="100%";$("#tQz").classList.add("hide");var R=$("#tR");R.classList.remove("hide");if(r.passed){me.passed=true;home();var c=r.cert;R.innerHTML='<div class="card cert" id="cert"><small class="lead">Certificate of completion</small><h2>'+esc(c.name)+'</h2><p class="lead">Passed Sutherland Transport Policy with '+c.score+" out of "+r.total+"</p><p class='lead' style='font-size:15px'>"+esc(c.title)+" · ID "+esc(c.id)+(c.account?" · "+esc(c.account)+" wave "+esc(c.wave):"")+" · "+esc(c.date)+'</p></div><button class="btn noprint" onclick="window.print()">Save or print</button>'}else{R.innerHTML="<h2>"+r.score+" out of "+r.total+"</h2><p class=lead>You need "+tr.pass+" to pass. Review these lessons and try again.</p>"+'<button class="btn" id="tA">Try again</button>';$("#tA").onclick=function(){R.classList.add("hide");$("#tL").classList.remove("hide")}}}).catch(function(x){b.disabled=false;alert(x.message)})};
 
 /* refund */
 var meth=[],trip="Pickup";
