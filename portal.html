@@ -221,11 +221,12 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 .mo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:rgba(10,9,32,.0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s}
 .mo[hidden]{display:none}
 .mo.on{background:rgba(10,9,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.mc{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:30px;padding:30px 26px 28px;color:#F7F6FB;background:linear-gradient(160deg,#3A1F63,#1D1A52 55%,#16143F);border:1px solid #34306E;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(60px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1.1),opacity .5s}
+.mc{position:relative;width:min(520px,100%);overflow:hidden;border-radius:30px;padding:30px 26px 28px;color:#F7F6FB;background:linear-gradient(160deg,#3A1F63,#1D1A52 55%,#16143F);border:1px solid #34306E;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(60px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1.1),opacity .5s}
 .mo.on .mc{transform:none;opacity:1}
 .mc::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(214,32,110,.35),transparent 40%,rgba(142,209,252,.3),transparent 80%);animation:mspin 9s linear infinite;pointer-events:none}
 .mc::after{content:"";position:absolute;inset:1px;border-radius:29px;background:linear-gradient(160deg,#2A1B58,#1B1848 60%,#16143F);pointer-events:none}
 .mc>*{position:relative;z-index:1}
+#mb{max-height:calc(88vh - 60px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 @keyframes mspin{to{transform:rotate(360deg)}}
 .mx{position:absolute;top:14px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
 .mx:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
