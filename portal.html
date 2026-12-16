@@ -7,6 +7,366 @@
 :root{--navy:#16143F;--deep:#0F0E2D;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--card:#1D1A52;--ok:#5EE0A0;--bad:#FF7A98;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+body{min-height:100dvh;color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:linear-gradient(62deg,#A51E59 0%,#5B2266 17%,#2C2663 38%,#24215A 62%,#1F1C52 100%) fixed}
+a{color:var(--sky)}
+h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.08}
+h1{font-size:clamp(38px,9vw,56px);font-weight:700}
+h2{font-size:clamp(28px,6.4vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 22px 120px}
+.mark{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.22em;font-weight:600;color:var(--soft);margin-bottom:34px}
+.mark button{letter-spacing:0;font-size:15px}
+.view{display:none}
+.view.on{display:block;animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.lead{color:var(--soft);font-size:19px;margin-top:12px}
+.f{display:block;margin-top:18px}
+.f span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:0;transition:border-color .2s,background .2s,box-shadow .2s}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--sky);background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(142,209,252,.18)}
+textarea{min-height:104px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:16px 22px;border:0;border-radius:999px;font:inherit;font-weight:650;color:#fff;background:var(--mag);cursor:pointer;text-decoration:none;transition:transform .18s var(--ease),filter .2s,opacity .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn.g{background:rgba(255,255,255,.1);color:var(--ink)}
+.btn.s{width:auto;margin:0;padding:11px 18px;font-size:15px}
+.lnk{background:none;border:0;color:var(--sky);font:inherit;cursor:pointer;padding:0}
+.msg{min-height:22px;margin-top:14px;font-size:15px;color:var(--bad)}
+.msg.ok{color:var(--ok)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:26px;padding:24px}
+.ride{margin-top:26px;position:relative;overflow:hidden}
+.ride small{color:var(--soft);font-size:14px}
+.ride .big{font-size:clamp(34px,8vw,46px);font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.road{display:block;width:100%;height:46px;margin-top:16px}
+.road .d{stroke-dasharray:6 8;animation:dash 1.1s linear infinite}
+.road .v{animation:drive 7s ease-in-out infinite alternate}
+@keyframes dash{to{stroke-dashoffset:-14}}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(250px)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.row .btn{margin:0;flex:1 1 150px}
+.sec{margin-top:34px}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12)}
+.chip.ok{background:rgba(94,224,160,.18);color:var(--ok)}
+.chip.w{background:rgba(255,200,90,.16);color:#FFD27A}
+.chip.b{background:rgba(255,122,152,.18);color:var(--bad)}
+.les{margin-top:12px;padding:0;overflow:hidden}
+.les>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.les summary::-webkit-details-marker{display:none}
+.les>summary:after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--soft);transition:transform .3s var(--ease)}
+.les[open]>summary:after{transform:rotate(45deg)}
+.les .try summary:after{content:none}
+.les .in{padding:0 20px 20px}
+.les ul{margin:0 0 14px;padding-left:20px;color:var(--soft)}
+.les li{margin:6px 0}
+.key{border-left:3px solid var(--mag);padding:2px 0 2px 14px;margin:14px 0;font-weight:600}
+.try{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px}
+.try summary{cursor:pointer;font-weight:600;color:var(--sky)}
+.try p{margin-top:10px;color:var(--soft)}
+video{width:100%;border-radius:16px;margin-bottom:14px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 26px}
+.bar i{display:block;height:100%;width:0;background:var(--mag);border-radius:6px;transition:width .5s var(--ease)}
+.opt{display:block;width:100%;text-align:left;margin-top:12px;padding:16px 18px;font:inherit;color:var(--ink);background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:transform .15s var(--ease),border-color .2s,background .2s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--mag);background:rgba(214,32,110,.18)}
+.cert{text-align:center;padding:34px 22px;border:2px solid var(--mag);background:linear-gradient(160deg,rgba(214,32,110,.16),rgba(142,209,252,.08))}
+.cert h2{margin:10px 0}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:11px;border:0;border-radius:11px;font:inherit;color:var(--soft);background:none;cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:var(--mag);color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:18px;color:var(--soft);font-size:15px}
+.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mag)}
+.hide{display:none!important}
+.ph{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ph img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.req{margin-top:12px;padding:18px 20px}
+.req b{font-size:19px}
+.req small{display:block;color:var(--soft);margin-top:4px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:22px;min-height:180px}
+.bub{max-width:82%;padding:11px 15px;border-radius:20px;animation:in .3s var(--ease) both;white-space:pre-wrap;word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--mag);border-bottom-right-radius:6px}
+.bub.o{align-self:flex-start;background:rgba(255,255,255,.12);border-bottom-left-radius:6px}
+.bub small{display:block;font-size:12px;opacity:.75;margin-top:3px}
+.bub img{display:block;max-width:100%;border-radius:12px;margin-bottom:6px}
+.comp{display:flex;gap:10px;align-items:flex-end;margin-top:16px}
+.comp textarea{min-height:48px;height:48px;padding:12px 16px;border-radius:24px;resize:none}
+.ic{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--ink);font-size:20px;cursor:pointer}
+.ic.p{background:var(--mag)}
+.eye{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:22px -22px 0;padding:0 22px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:background .25s,color .25s}
+.chips button.on{background:#F7F6FB;color:#16143F;border-color:#F7F6FB;font-weight:650}
+.sv{display:none;margin-top:26px}
+.sv.on{display:block;animation:in .45s var(--ease) both}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{padding:16px 14px;border-radius:22px;background:#F7F6FB;color:#16143F}
+.stat b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em}
+.stat small{display:block;margin-top:8px;font-size:13px;line-height:1.25;color:#3E3C5C}
+.st{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.bd{flex:none;width:38px;height:38px;border-radius:50%;background:var(--mag);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.st b{display:block;font-size:18px}
+.st span{color:var(--soft);font-size:15.5px}
+.gh{border:1.5px solid #5D5B78;border-radius:20px;padding:16px 18px;margin-top:12px}
+.gh b{display:block;font-size:18px}
+.gh span{color:var(--soft);font-size:15px}
+.lc{background:#F7F6FB;color:#1A1838;border-radius:20px;padding:16px 18px;margin-top:12px}
+.lc b{display:block;font-size:18px;color:#16143F}
+.lc span{font-size:15px;color:#3E3C5C}
+.lc i{font-style:normal;color:#C21A62;font-weight:700}
+.tg{margin:26px 0 0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.warn{margin-top:18px;background:#fff;color:#16143F;border-left:8px solid var(--mag);border-radius:14px;padding:16px 18px}
+.sim{margin-top:0;padding:18px 18px 22px}
+.sim svg{display:block;width:100%;height:auto}
+.sim .rd{stroke:#5D5B78;stroke-width:3;stroke-linecap:round}
+.sim .dt{fill:#3E3A8C;transition:fill .4s}
+.sim .dt.on{fill:#D6206E}
+.sim #sV{transition:transform .9s var(--ease)}
+.sim .cap{min-height:92px;margin-top:6px}
+.sim .cap b{display:block;font-size:22px;margin-top:4px}
+.sim .cap span{color:var(--soft)}
+@keyframes ping{0%{r:7;opacity:.9}100%{r:22;opacity:0}}
+.sim .pg{fill:none;stroke:#D6206E;stroke-width:2;animation:ping 1.6s ease-out infinite}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(15,14,45,.92) 40%,rgba(15,14,45,0))}
+nav .t{display:flex;gap:2px;width:100%;max-width:520px;padding:6px;border-radius:26px;background:rgba(40,36,110,.72);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;border:0;border-radius:20px;background:none;font:inherit;font-size:12px;color:var(--soft);cursor:pointer;transition:background .3s var(--ease),color .3s}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:rgba(255,255,255,.14);color:#fff}
+body.out nav{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.wrap>*:not(#v-guide),nav,.noprint{display:none!important}#v-guide>*:not(#cert){display:none!important}.cert{color:#111;border-color:#111;background:#fff}.cert .lead{color:#333}}
+</style></head>
+<body class="out">
+<div class="wrap">
+<div class="mark"><span>SUTHERLAND</span><button class="lnk hide" id="so">Sign out</button></div>
+
+<section class="view on" id="v-auth">
+<h1 id="aH">Your ride, sorted.</h1>
+<p class="lead" id="aP">Sign in with your employee ID or mobile number and your PIN.</p>
+<form id="fa" autocomplete="on">
+<label class="f"><span>Employee ID or mobile</span><input id="lg" autocomplete="username" autocapitalize="characters" placeholder="000123, SGS12A or 01012345678" required></label>
+<label class="f"><span>PIN</span><input id="pn" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4 to 8 digits" required></label>
+<button class="btn" id="ba">Sign in</button>
+<div class="msg" id="ma" role="alert"></div>
+<p class="lead" style="font-size:15px">New here? Enter the ID and PIN you want and we will ask for your details.</p>
+</form>
+<form id="fr" class="hide" autocomplete="on">
+<label class="f"><span>Employee ID</span><input id="rI" autocapitalize="characters" required></label>
+<label class="f"><span>Full name</span><input id="rN" autocomplete="name" required></label>
+<label class="f"><span>Mobile (Egypt)</span><input id="rP" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></label>
+<label class="f"><span>Job title</span><select id="rT" required></select></label>
+<label class="f"><span>City</span><select id="rC"><option>Cairo</option><option>Alexandria</option><option>Other</option></select></label>
+<label class="f"><span>Choose a PIN (4 to 8 digits)</span><input id="rK" type="password" inputmode="numeric" autocomplete="new-password" required></label>
+<label class="chk"><input type="checkbox" id="rO"><span>I am in a training wave</span></label>
+<div class="hide" id="rW"><label class="f"><span>Training account</span><select id="rA"></select></label><label class="f"><span>Wave number</span><input id="rV" inputmode="numeric" placeholder="1 to 999"></label></div>
+<button class="btn" id="br">Create account</button>
+<div class="msg" id="mr" role="alert"></div>
+<button type="button" class="lnk" id="rB">Back to sign in</button>
+</form>
+</section>
+
+<section class="view" id="v-home">
+<p class="eye">Transport Level Up</p>
+<h1 id="hG">Hello</h1>
+<div class="card ride">
+<small id="hS">Your transport</small>
+<div class="big" id="hP">Pickup time not set</div>
+<small id="hQ"></small>
+<svg class="road" viewBox="0 0 300 46" aria-hidden="true"><line class="d" x1="0" y1="38" x2="300" y2="38" stroke="#8ED1FC" stroke-width="2" stroke-linecap="round"/><g class="v"><rect x="6" y="14" width="40" height="20" rx="6" fill="#fff"/><rect x="30" y="18" width="12" height="9" rx="2" fill="#16143F"/><rect x="10" y="18" width="16" height="9" rx="2" fill="#8ED1FC"/><circle cx="16" cy="36" r="4.5" fill="#D6206E"/><circle cx="36" cy="36" r="4.5" fill="#D6206E"/></g></svg>
+<div class="row"><a class="btn g" id="hW" target="_blank" rel="noopener">Share my trip</a><a class="btn g" href="tel:01000094944">Call the hotline</a></div>
+</div>
+<div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call your driver</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>6</b><small>simple steps for every ride</small></div></div>
+<div class="sec"><h3>Your guide to every ride</h3><p class="lead" id="hT" style="font-size:16px"></p><div class="row"><button class="btn s" id="hI">Explore the guide</button></div></div>
+</section>
+
+<section class="view" id="v-guide">
+<p class="eye">Transport Level Up</p>
+<h2>Your guide to <b>every ride</b></h2>
+<div class="chips" id="gC"><button data-s="ind" class="on">Inductions</button><button data-s="jny">Journey</button><button data-s="rid">How to ride</button><button data-s="com">Communicate</button><button data-s="pol">Policy</button></div>
+
+<div class="sv on" id="sv-ind">
+<div id="tL">
+<h2>Inductions</h2><p class="lead">Six short lessons, then a ten question quiz. You need 8 to pass.</p>
+<div id="tList"></div>
+<button class="btn" id="tQ">Start the quiz</button>
+</div>
+<div id="tQz" class="hide">
+<small id="qN" style="color:var(--soft)"></small><div class="bar"><i id="qB"></i></div>
+<h2 id="qT" style="font-size:26px"></h2><div id="qO"></div>
+<button class="btn" id="qX" disabled>Next</button>
+</div>
+<div id="tR" class="hide"></div>
+
+</div>
+
+<div class="sv" id="sv-jny">
+<div class="card sim"><svg viewBox="0 0 330 100" aria-label="Ride simulation"><line class="rd" x1="20" y1="76" x2="310" y2="76"/><g id="sD"></g><circle class="pg" id="sP" cx="25" cy="76" r="7"/><g id="sV" style="transform:translateX(0)"><rect x="8" y="36" width="44" height="26" rx="7" fill="#fff"/><rect x="34" y="41" width="13" height="11" rx="2" fill="#16143F"/><rect x="12" y="41" width="18" height="11" rx="2" fill="#8ED1FC"/><circle cx="20" cy="64" r="5.5" fill="#D6206E"/><circle cx="40" cy="64" r="5.5" fill="#D6206E"/></g></svg>
+<div class="cap"><small id="sN" style="color:var(--soft)"></small><b id="sT"></b><span id="sX"></span></div>
+<div class="row"><button class="btn g s" id="sB">Back</button><button class="btn s" id="sA">Play</button><button class="btn g s" id="sF">Next</button></div></div>
+<div id="jL"></div>
+</div>
+
+<div class="sv" id="sv-rid"><h3>How to ride with us</h3><p class="lead" style="font-size:16px">Every trip, in this order.</p><div id="rL"></div>
+<a class="btn g" href="https://tinyurl.com/SutherlandTransportMap" target="_blank" rel="noopener">Open the live map</a></div>
+
+<div class="sv" id="sv-com"><h3>How to communicate</h3><p class="lead" style="font-size:16px">One number for everything: 01000094944.</p>
+<p class="tg">Step 1 · Your location</p>
+<div class="gh"><b>Press 1 for Alexandria</b></div><div class="gh"><b>Press 2 for Cairo</b></div>
+<p class="tg">Step 2 · What you need</p>
+<div class="lc"><b><i>1</i> · Questions and information</b><span>Routes, timings and the live map.</span></div>
+<div class="lc"><b><i>2</i> · Complaints and recommendations</b><span>Tell us what to fix or improve.</span></div>
+<div class="lc"><b><i>3</i> · Trip tracking</b><span>Trip delayed? After 15 minutes, Uber access is validated.</span></div>
+<div class="lc"><b><i>4</i> · Urgent matters</b><span>Speak directly to a transport admin.</span></div>
+<p class="tg">Prefer to write?</p>
+<div class="gh"><b>Chat with the team</b><span>Message us here or on the support chat at 01000094944. Reports get a response within 48 hours at most.</span></div>
+<div class="row"><a class="btn" href="tel:01000094944">Call the hotline</a><button class="btn g" id="gH">Message the team</button></div></div>
+
+<div class="sv" id="sv-pol"><h3>Trip rules and policy</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
+<p class="tg">In the car, not allowed</p>
+<div class="gh"><b>No smoking</b><span>For drivers and employees.</span></div>
+<div class="gh"><b>No food or drinks</b><span>Inside the vehicle.</span></div>
+<div class="gh"><b>No rubbish</b><span>Keep the car clean and clear.</span></div>
+<div class="gh"><b>No personal favours</b><span>Friendly requests are not accepted.</span></div>
+<div class="gh"><b>Trip numbers only</b><span>Shared numbers can't be saved as personal contacts.</span></div>
+<div class="gh"><b>No personal questions</b><span>Between riders and drivers, both ways.</span></div>
+<p class="tg">Always</p>
+<div class="lc"><b>Show your Sutherland ID</b><span>At every pickup and drop-off.</span></div>
+<div class="lc"><b>Press Board</b><span>Confirm boarding in the app.</span></div>
+<div class="lc"><b>Call 15 minutes before</b><span>Contact your driver before the trip starts.</span></div>
+<p class="tg">Responsibility</p>
+<div class="gh"><b>Lost items</b><span>Vendor and Logistics teams are not responsible for items left in the vehicle.</span></div>
+<div class="gh"><b>Availability mode</b><span>Ride in availability mode with help from the Logistics admins; otherwise we are not responsible.</span></div>
+<div class="gh"><b>Off-schedule requests</b><span>We are not responsible for pickups or drops you request outside your scheduled trip.</span></div>
+<div class="lc"><b>Disagreement with the driver?</b><span>Don't argue. Contact the team on the spot and let us handle it.</span></div>
+<div class="lc"><b>Feedback within 48 hours</b><span>Report in the SMART Transport app: open the Feedback window and choose your category and subject.</span></div>
+<p class="warn"><b>Misconduct goes to HR within 48 hours.</b> Misconduct toward the support team, or while using the program, is referred to HR, and your transport service is on hold until the investigation ends.</p></div>
+</section>
+
+<section class="view" id="v-ref">
+<p class="eye">Transport Level Up</p>
+<h2>Refund request</h2><p class="lead">Late cab or no cab came? Send the trip within 7 days.</p>
+<form id="ff">
+<label class="f"><span>What happened</span><select id="fW"></select></label>
+<div class="f"><span style="font-size:14px;color:var(--soft)">Trip</span><div class="seg" id="fS"><button type="button" class="on" data-v="Pickup">Pickup</button><button type="button" data-v="Drop">Drop</button></div></div>
+<label class="f"><span>Trip date</span><input type="date" id="fD" required></label>
+<label class="f"><span>Amount you paid (EGP)</span><input id="fA" inputmode="decimal" required></label>
+<label class="f"><span>Get paid by</span><select id="fM"></select></label>
+<label class="f" id="gI"><span>InstaPay address or linked mobile</span><input id="fI" placeholder="name@instapay"></label>
+<label class="f hide" id="gV"><span>Vodafone Cash number</span><input id="fV" inputmode="tel" placeholder="010xxxxxxxx"></label>
+<div class="hide" id="gB"><label class="f"><span>Bank name</span><input id="fB"></label><label class="f"><span>Last 4 digits of the card only</span><input id="f4" inputmode="numeric" maxlength="4"></label></div>
+<label class="f"><span>Details</span><textarea id="fT" placeholder="What happened and when?"></textarea></label>
+<label class="f"><span>Photos of your receipt or ride (up to 3)</span><input type="file" id="fP" accept="image/*" multiple></label><div class="ph" id="fH"></div>
+<label class="chk"><input type="checkbox" id="fG"><span>I confirm these details are true and accept the refund terms.</span></label>
+<button class="btn" id="fX">Send request</button><div class="msg" id="fMg" role="alert"></div>
+</form>
+<div class="sec"><h3>Your requests</h3><div id="fL"></div></div>
+</section>
+
+<section class="view" id="v-help">
+<p class="eye">Transport Level Up</p>
+<h2>Help</h2><p class="lead">Message the Logistics team. For anything urgent, call 01000094944.</p>
+<div class="chat" id="cH"></div>
+<div class="comp"><button class="ic" id="cP" aria-label="Attach photo">+</button><input type="file" id="cF" accept="image/*" class="hide"><textarea id="cT" placeholder="Write a message"></textarea><button class="ic p" id="cS" aria-label="Send">&#8593;</button></div>
+<div class="msg" id="cM" role="alert"></div>
+</section>
+</div>
+
+<nav><div class="t">
+<button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+<button data-t="guide"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7"/></svg>Guide</button>
+<button data-t="ref"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Refund</button>
+<button data-t="help"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>Help</button>
+</div></nav>
+
+<script>
+var U="https://nplrkrpovsiflkqnvejr.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg";
+var BF={refundMine:1,refundSubmit:1,supportList:1,supportSend:1,empMedia:1};
+function api(fn,a){return fetch(U+"/rest/v1/rpc/"+(BF[fn]?"sgs_call_b":"sgs_call"),{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:a})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No connection. Check your internet and try again.")})}
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
+var me=null,cr=null,tr=null,titles=[],accts=[],tab="home",last=0,poll=null,photos=[];
+function save(){try{sessionStorage.setItem("sgs",JSON.stringify({u:me,c:cr}))}catch(e){}}
+function show(t){tab=t;document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0});clearInterval(poll);if(t==="help"){loadChat();poll=setInterval(loadChat,8000)}if(t==="ref")loadRef();if(t==="guide"&&!tr)loadTrain()}
+function enter(u,pin){me=u;cr={login:u.id,pin:pin};save();document.body.classList.remove("out");$("#so").classList.remove("hide");home();show("home")}
+function home(){var h=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getHours(),g=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";$("#hG").textContent=g+", "+esc(me.name.split(" ")[0]);$("#hP").textContent=me.pickup?"Pickup "+me.pickup:"Pickup time not set";$("#hQ").textContent=(me.program==="Training"?"Training · "+me.account+" wave "+me.wave:"Production")+" · "+me.city;$("#hW").href="https://wa.me/?text="+encodeURIComponent("I am on my way with SGS transport. Employee "+me.id+(me.pickup?", pickup "+me.pickup:"")+".");$("#hT").textContent=me.passed?"Passed. Your certificate is ready.":"Not passed yet. It takes about five minutes."}
+function opts(sel,list,ph){sel.innerHTML=(ph?'<option value="">'+ph+"</option>":"")+list.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")}
+
+/* sign in and register */
+$("#fa").onsubmit=function(e){e.preventDefault();var b=$("#ba"),lg=$("#lg").value.trim(),pin=$("#pn").value.trim();b.disabled=true;say($("#ma"),"");api("userSignIn",[{login:lg,pin:pin}]).then(function(r){b.disabled=false;
+if(r.status==="ok")return enter(r.user,pin);
+if(r.status==="wrong")return say($("#ma"),"Wrong ID or PIN. "+r.left+" tries left.");
+if(r.status==="locked")return say($("#ma"),"Too many tries. Wait 15 minutes, then try again.");
+if(r.status==="blocked")return say($("#ma"),"This account is blocked. Call the Tech Desk.");
+titles=r.titles||[];opts($("#rT"),titles,"Choose");$("#rI").value=lg.toUpperCase();$("#rK").value=pin;if(r.user){$("#rN").value=r.user.name||""}
+api("getTraining",[]).then(function(t){accts=t.accounts;opts($("#rA"),accts)});
+$("#fa").classList.add("hide");$("#fr").classList.remove("hide");$("#aH").textContent="Create your account";$("#aP").textContent="Four quick details. Your PIN stays private."}).catch(function(x){b.disabled=false;say($("#ma"),x.message)})};
+$("#rB").onclick=function(){$("#fr").classList.add("hide");$("#fa").classList.remove("hide");$("#aH").textContent="Your ride, sorted.";$("#aP").textContent="Sign in with your employee ID or mobile number and your PIN."};
+$("#rO").onchange=function(){$("#rW").classList.toggle("hide",!this.checked)};
+$("#fr").onsubmit=function(e){e.preventDefault();var b=$("#br"),pin=$("#rK").value.trim();b.disabled=true;say($("#mr"),"");api("userRegister",[{id:$("#rI").value,name:$("#rN").value,phone:$("#rP").value,title:$("#rT").value,city:$("#rC").value,pin:pin,training:{on:$("#rO").checked,account:$("#rA").value,wave:$("#rV").value}}]).then(function(r){b.disabled=false;enter(r.user,pin)}).catch(function(x){b.disabled=false;say($("#mr"),x.message)})};
+$("#so").onclick=function(){me=cr=tr=null;last=0;try{sessionStorage.removeItem("sgs")}catch(e){}document.body.classList.add("out");$("#so").classList.add("hide");$("#pn").value="";$("#fr").classList.add("hide");$("#fa").classList.remove("hide");show("auth")};
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+$("#hI").onclick=function(){show("guide")};
+$("#gH").onclick=function(){show("help")};
+var SUB=function(k){document.querySelectorAll("#gC button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k!=="jny")simStop();if(k==="jny")simGo(0)};
+document.querySelectorAll("#gC button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
+var JS=[["Open the app","Check your trip info and driver details."],["Call your driver","At least 15 minutes before the trip starts."],["Be at your point","Your collection point, on time."],["Show and board","Show your trip info and Sutherland ID, then press Board."],["Ride and track","Seatbelt on. Follow the live map."],["Arrive safely","Drop-off as per the drop-off process."]];
+var RS=[["Open your app","Show your trip info to the driver."],["Show your Sutherland ID","At every pickup and drop-off."],["Press Board","Confirm your boarding in the app."],["Call your driver 15 minutes before","At least 15 minutes before the trip starts."],["Driver details changed?","Pull down to refresh, or restart the app."],["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],["Follow the live map","It guides you to your point and the office."]];
+function stp(a){return a.map(function(x,i){return'<div class="st"><div class="bd">'+(i+1)+"</div><div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div></div>"}).join("")}
+$("#jL").innerHTML='<p class="tg">Your ride in six steps</p>'+stp(JS);
+$("#rL").innerHTML=stp(RS);
+/* ride simulation */
+var si=0,st=null,SX=[25,72,118,165,212,285];
+(function(){var g="";SX.forEach(function(x,i){g+='<circle class="dt" cx="'+x+'" cy="76" r="5"/>'});$("#sD").innerHTML=g})();
+function simShow(i){si=i;var d=document.querySelectorAll("#sD .dt");d.forEach(function(c,k){c.classList.toggle("on",k<=i)});var p=$("#sP");p.setAttribute("cx",SX[i]);var v=$("#sV");var tx=i<2?0:Math.max(0,SX[i]-60);v.style.transform="translateX("+Math.min(tx,240)+"px)";$("#sN").textContent="Step "+(i+1)+" of "+JS.length;$("#sT").textContent=JS[i][0];$("#sX").textContent=JS[i][1]}
+function simStop(){clearInterval(st);st=null;var a=$("#sA");if(a)a.textContent="Play"}
+function simGo(i){simStop();simShow(i)}
+$("#sA").onclick=function(){if(st){simStop();return}this.textContent="Pause";if(si>=JS.length-1)simShow(0);st=setInterval(function(){if(si>=JS.length-1)return simStop();simShow(si+1)},2600)};
+$("#sF").onclick=function(){simStop();simShow(Math.min(JS.length-1,si+1))};
+$("#sB").onclick=function(){simStop();simShow(Math.max(0,si-1))};
+simShow(0);
+
+/* inductions */
+function loadTrain(){api("getTraining",[]).then(function(t){tr=t;$("#tList").innerHTML=t.lessons.map(function(l,i){return'<details class="card les"><summary><span>'+(i+1)+". "+esc(l.t)+"</span></summary><div class=in>"+(l.v?'<video src="'+esc(l.v)+'" controls playsinline preload="none"></video>':"")+"<ul>"+l.p.map(function(p){return"<li>"+esc(p)+"</li>"}).join("")+"</ul>"+(l.k?'<div class="key">'+esc(l.k)+"</div>":"")+(l.s?'<details class="try"><summary>Try it: what would you do?</summary><p><b>'+esc(l.s.q)+"</b></p><p>"+esc(l.s.a)+"</p></details>":"")+"</div></details>"}).join("")}).catch(function(x){$("#tList").textContent=x.message})}
+var qi=0,ans=[];
+$("#tQ").onclick=function(){qi=0;ans=[];$("#tL").classList.add("hide");$("#tR").classList.add("hide");$("#tQz").classList.remove("hide");ask()};
+function ask(){var q=tr.quiz[qi];$("#qN").textContent="Question "+(qi+1)+" of "+tr.quiz.length;$("#qB").style.width=(qi/tr.quiz.length*100)+"%";$("#qT").textContent=q.q;$("#qO").innerHTML=q.o.map(function(o,i){return'<button class="opt" data-i="'+i+'">'+esc(o)+"</button>"}).join("");$("#qX").disabled=true;$("#qX").textContent=qi===tr.quiz.length-1?"Finish":"Next";document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){document.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");ans[qi]=+b.dataset.i;$("#qX").disabled=false}})}
+$("#qX").onclick=function(){if(qi<tr.quiz.length-1){qi++;return ask()}var b=this;b.disabled=true;api("submitTraining",[{login:cr.login,pin:cr.pin,answers:ans}]).then(function(r){$("#qB").style.width="100%";$("#tQz").classList.add("hide");var R=$("#tR");R.classList.remove("hide");if(r.passed){me.passed=true;home();var c=r.cert;R.innerHTML='<div class="card cert" id="cert"><small class="lead">Certificate of completion</small><h2>'+esc(c.name)+'</h2><p class="lead">Passed Sutherland Transport Inductions with '+c.score+" out of "+r.total+"</p><p class='lead' style='font-size:15px'>"+esc(c.title)+" · ID "+esc(c.id)+(c.account?" · "+esc(c.account)+" wave "+esc(c.wave):"")+" · "+esc(c.date)+'</p></div><button class="btn noprint" onclick="window.print()">Save or print</button>'}else{R.innerHTML="<h2>"+r.score+" out of "+r.total+"</h2><p class=lead>You need "+tr.pass+" to pass. Review these lessons and try again.</p>"+'<button class="btn" id="tA">Try again</button>';$("#tA").onclick=function(){R.classList.add("hide");$("#tL").classList.remove("hide")}}}).catch(function(x){b.disabled=false;alert(x.message)})};
+
+/* refund */
+var meth=[],trip="Pickup";
+function loadRef(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")},f=function(x){return x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())};$("#fD").max=f(d);var o=new Date(d.getTime()-7*864e5);$("#fD").min=f(o);api("refundMine",[cr]).then(function(r){if(!$("#fW").options.length){opts($("#fW"),r.reasons);opts($("#fM"),r.methods);meth=r.methods}list(r.items)}).catch(function(x){say($("#fMg"),x.message)})}
+function list(it){$("#fL").innerHTML=it.length?it.map(function(r){var c=r.status==="Paid"?"ok":r.status==="Rejected"?"b":"w";return'<div class="card req"><b>'+esc(r.amount)+" EGP</b> <span class='chip "+c+"'>"+esc(r.status)+"</span><small>"+esc(r.ref)+" · "+esc(r.trip)+" on "+esc(r.tripDate)+" · "+esc(r.reason)+"</small>"+(r.note?"<small>"+esc(r.note)+"</small>":"")+"</div>"}).join(""):'<p class="lead" style="font-size:16px">No requests yet.</p>'}
+$("#fS").onclick=function(e){var b=e.target.closest("button");if(!b)return;trip=b.dataset.v;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)})};
+$("#fM").onchange=function(){var m=this.value;$("#gI").classList.toggle("hide",m!=="InstaPay");$("#gV").classList.toggle("hide",m!=="Vodafone Cash");$("#gB").classList.toggle("hide",m!=="Bank card")};
+function shrink(f){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))};im.onerror=function(){rej(new Error("Attach a photo (JPG or PNG)."))};im.src=u})}
+$("#fP").onchange=function(){var fs=[].slice.call(this.files,0,3);Promise.all(fs.map(shrink)).then(function(a){photos=a;$("#fH").innerHTML=a.map(function(s){return'<img alt="" src="'+s+'">'}).join("")}).catch(function(x){say($("#fMg"),x.message)})};
+$("#ff").onsubmit=function(e){e.preventDefault();var b=$("#fX");b.disabled=true;say($("#fMg"),"");api("refundSubmit",[{login:cr.login,pin:cr.pin,reason:$("#fW").value,trip:trip,tripDate:$("#fD").value,amount:$("#fA").value,method:$("#fM").value,instapay:$("#fI").value,wallet:$("#fV").value,bank:$("#fB").value,card4:$("#f4").value,details:$("#fT").value,photos:photos,agree:$("#fG").checked}]).then(function(r){b.disabled=false;say($("#fMg"),"Sent. Your reference is "+r.ref+".",true);list(r.items);$("#ff").reset();$("#fH").innerHTML="";photos=[];trip="Pickup"}).catch(function(x){b.disabled=false;say($("#fMg"),x.message)})};
+
+/* help chat */
+var cimg=null;
+function bub(m){var mine=m.by===me.id;return'<div class="bub '+(mine?"me":"o")+'">'+(m.img?'<button class="lnk ldp" data-id="'+esc(m.img)+'">Show photo</button><br>':"")+esc(m.text)+"<small>"+(mine?"You":esc(m.name||"Logistics"))+" · "+new Date(m.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"})+"</small></div>"}
+function paint(items,add){var h=$("#cH");if(!add)h.innerHTML="";if(!items.length&&!add&&!h.innerHTML){h.innerHTML='<p class="lead" style="font-size:16px">No messages yet. Write the first one below.</p>';return}if(items.length&&h.querySelector("p.lead"))h.innerHTML="";h.insertAdjacentHTML("beforeend",items.map(bub).join(""));items.forEach(function(m){last=Math.max(last,m.row)});h.querySelectorAll(".ldp").forEach(function(b){b.onclick=function(){b.textContent="Loading…";api("empMedia",[{login:cr.login,pin:cr.pin,id:b.dataset.id}]).then(function(s){if(!s){b.textContent="Photo not available";return}var i=new Image();i.src=s;b.replaceWith(i)}).catch(function(){b.textContent="Photo not available"})}})}
+function loadChat(){api("supportList",[{login:cr.login,pin:cr.pin,after:last}]).then(function(r){if(last===0)paint(r.items,false);else if(r.items.length)paint(r.items,true);else return}).catch(function(){})}
+$("#cP").onclick=function(){$("#cF").click()};
+$("#cF").onchange=function(){var f=this.files[0];if(!f)return;shrink(f).then(function(s){cimg=s;$("#cP").textContent="✓"}).catch(function(x){say($("#cM"),x.message)})};
+$("#cS").onclick=function(){var t=$("#cT").value.trim();if(!t&&!cimg)return say($("#cM"),"Write a message or attach a photo.");var b=this;b.disabled=true;say($("#cM"),"");api("supportSend",[{login:cr.login,pin:cr.pin,text:t,img:cimg||"",after:last}]).then(function(r){b.disabled=false;$("#cT").value="";cimg=null;$("#cP").textContent="+";$("#cF").value="";paint(r.items,last>0)}).catch(function(x){b.disabled=false;say($("#cM"),x.message)})};
+
+/* resume this tab session */
+try{var s=JSON.parse(sessionStorage.getItem("sgs")||"null");if(s&&s.u&&s.c){api("userSignIn",[{login:s.c.login,pin:s.c.pin}]).then(function(r){if(r.status==="ok")enter(r.user,s.c.pin)}).catch(function(){})}}catch(e){}
+</script>
+</body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0E2D">
+<title>SGS Logistics Egypt · Employee portal</title>
+<style>
+:root{--navy:#16143F;--deep:#0F0E2D;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--card:#1D1A52;--ok:#5EE0A0;--bad:#FF7A98;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
 body{min-height:100dvh;color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(120% 70% at 50% -10%,#2b2772 0%,var(--navy) 40%,var(--deep) 100%) fixed}
 a{color:var(--sky)}
 h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.08}
