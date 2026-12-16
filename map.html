@@ -206,10 +206,19 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 .xd button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:width .4s var(--ease),background .3s}
 .xd button.on{width:28px;border-radius:6px;background:var(--mag)}
 .xd button::after{display:none}
+
+.hl{display:block;height:26px;width:auto}
+.sf{margin-top:56px;padding:34px 0 26px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+.sf img{height:24px;width:auto;opacity:.95}
+.sf .sl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px}
+.sf a{color:#F7F6FB;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s}
+.sf a:hover{color:var(--sky)}
+.sf .sg a{font-weight:400;font-size:13px;color:var(--soft)}
+.sf small{display:block;margin-top:18px;color:var(--soft);font-size:13px}
 </style></head>
 <body>
 <div class="wrap">
-<div class="mark"><a class="lnk" href="portal.html">&#8592; Portal</a><span>SUTHERLAND MAP</span></div>
+<div class="mark"><a class="lnk" href="portal.html">&#8592; Portal</a><a href="https://www.sutherlandglobal.com/" target="_blank" rel="noopener" aria-label="Sutherland"><img class="hl" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="169" height="26" onerror="this.replaceWith(document.createTextNode('SUTHERLAND'))"></a></div>
 <h1>Map</h1><p class="lead">Routes, offices, live traffic and emergency help.</p>
 <div class="chips" id="gC"><button data-s="rt" class="on">Routes</button><button data-s="of">Offices</button><button data-s="lv">Live map</button><button data-s="em">Emergency</button></div>
 
@@ -234,6 +243,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="sv" id="sv-em"><div class="card" style="border-color:#FF7A98"><h3>Emergency</h3><p class="lead" style="font-size:15px">In danger, call first. Then share where you are.</p>
 <div class="row"><a class="btn" href="tel:123">Ambulance 123</a><a class="btn" href="tel:122">Police 122</a></div>
 <div class="row"><a class="btn g" href="tel:01000094944">Transport hotline</a><button class="btn g" id="gE">Send my location</button></div></div></div>
+<footer class="sf"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="156" height="24"><div class="sl"><a href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">About Us</a><a href="https://www.sutherlandglobal.com/contact-us" target="_blank" rel="noopener">Contact Us</a><a href="https://www.sutherlandglobal.com/locations" target="_blank" rel="noopener">Locations</a><a href="https://www.jobs.sutherlandglobal.com/" target="_blank" rel="noopener">Careers</a></div><div class="sl sg"><a href="https://www.sutherlandglobal.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a><a href="https://www.sutherlandglobal.com/cookie-policy" target="_blank" rel="noopener">Cookies Policy</a><a href="https://www.sutherlandglobal.com/terms-of-use" target="_blank" rel="noopener">Terms of Use</a><a href="https://www.sutherlandglobal.com/sitemap" target="_blank" rel="noopener">Sitemap</a></div><small>Sutherland &copy; 2026 All Rights Reserved.</small></footer>
 </div>
 <script>
 function $(s){return document.querySelector(s)}
