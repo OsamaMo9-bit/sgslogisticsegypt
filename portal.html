@@ -177,6 +177,7 @@ body.out nav{display:none}
 <svg class="road" viewBox="0 0 300 46" aria-hidden="true"><line class="d" x1="0" y1="38" x2="300" y2="38" stroke="#8ED1FC" stroke-width="2" stroke-linecap="round"/><g class="v"><rect x="6" y="14" width="40" height="20" rx="6" fill="#fff"/><rect x="30" y="18" width="12" height="9" rx="2" fill="#16143F"/><rect x="10" y="18" width="16" height="9" rx="2" fill="#8ED1FC"/><circle cx="16" cy="36" r="4.5" fill="#D6206E"/><circle cx="36" cy="36" r="4.5" fill="#D6206E"/></g></svg>
 <div class="row"><a class="btn g" id="hW" target="_blank" rel="noopener">Share my trip</a><a class="btn g" href="tel:01000094944">Call the hotline</a></div>
 </div>
+<div class="card hide" id="hN" style="margin-top:18px;padding:18px 20px"></div>
 <div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call your driver</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>6</b><small>simple steps for every ride</small></div></div>
 <div class="sec"><h3>Your guide to every ride</h3><p class="lead" id="hT" style="font-size:16px"></p><div class="row"><button class="btn s" id="hI">Explore the guide</button></div></div>
 </section>
@@ -290,8 +291,9 @@ function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
 var me=null,cr=null,tr=null,titles=[],accts=[],tab="home",last=0,poll=null,photos=[];
 function save(){try{sessionStorage.setItem("sgs",JSON.stringify({u:me,c:cr}))}catch(e){}}
 function show(t){tab=t;document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0});clearInterval(poll);if(t==="help"){loadChat();poll=setInterval(loadChat,8000)}if(t==="ref")loadRef();if(t==="guide"&&!tr)loadTrain()}
-function enter(u,pin){me=u;cr={login:u.id,pin:pin};save();document.body.classList.remove("out");$("#so").classList.remove("hide");home();show("home")}
+function enter(u,pin){me=u;cr={login:u.id,pin:pin};save();document.body.classList.remove("out");$("#so").classList.remove("hide");home();note();show("home")}
 function home(){var h=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getHours(),g=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";$("#hG").textContent=g+", "+esc(me.name.split(" ")[0]);$("#hP").textContent=me.pickup?"Pickup "+me.pickup:"Pickup time not set";$("#hQ").textContent=(me.program==="Training"?"Training · "+me.account+" wave "+me.wave:"Production")+" · "+me.city;$("#hW").href="https://wa.me/?text="+encodeURIComponent("I am on my way with SGS transport. Employee "+me.id+(me.pickup?", pickup "+me.pickup:"")+".");$("#hT").textContent=me.passed?"Passed. Your certificate is ready.":"Not passed yet. It takes about five minutes."}
+function note(){fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:"getAnnouncement",a:[]})}).then(function(r){return r.json()}).then(function(j){var n=$("#hN");if(j&&j.text){n.textContent=j.text;n.classList.remove("hide")}else n.classList.add("hide")}).catch(function(){})}
 function opts(sel,list,ph){sel.innerHTML=(ph?'<option value="">'+ph+"</option>":"")+list.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")}
 
 /* sign in and register */
