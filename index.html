@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGS Logistics Egypt</title>
+<style>
+:root{--navy:#16143F;--deep:#0F0E2D;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#2A2268 0%,var(--navy) 45%,var(--deep) 100%)}
+.bg .l{position:absolute;will-change:transform;transition:transform .25s ease-out}
+.blob{border-radius:50%;filter:blur(70px);opacity:.55}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#A51E59}
+.b2{width:38vmax;height:38vmax;right:-10vmax;top:18vh;background:#3D78B8}
+.b3{width:30vmax;height:30vmax;left:30vw;bottom:-14vmax;background:#5B2266}
+.route{inset:0;width:100%;height:100%}
+.route path{fill:none;stroke:var(--sky);stroke-opacity:.35;stroke-width:2;stroke-dasharray:6 14;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(16px,4vw);background:rgba(15,14,45,.72);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav b{font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+nav .links a{text-decoration:none}nav .links a:hover{color:#fff}
+@media (max-width:640px){nav .links{display:none}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.wmk{display:flex;justify-content:center;padding:24px 16px 36px}
+.wmk img{width:min(220px,50vw);height:auto;opacity:.85}
+.hero{padding:72px max(16px,4vw) 56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1.02;font-weight:700}
+.hero h1 span{background:linear-gradient(90deg,var(--sky),#fff 45%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(18px,2.2vw,26px);color:var(--soft);max-width:640px}
+.doors{display:flex;gap:clamp(20px,5vw,72px);margin-top:28px;flex-wrap:wrap;justify-content:center}
+.door{position:relative;width:clamp(210px,30vw,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.door::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g)}
+.door::after{content:"";position:absolute;inset:-30%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.28),transparent 30%);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.door:hover,.door:focus-visible{transform:scale(1.06);box-shadow:0 40px 100px rgba(214,32,110,.35)}
+.door:active{transform:scale(.97)}
+.door .in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
+.door svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door strong{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.01em}
+.door small{font-size:14px;opacity:.9}
+.door.emp{--g:linear-gradient(145deg,#D6206E,#7A1E73)}
+.door.adm{--g:linear-gradient(145deg,#3D78B8,#1D2A6B)}
+.hint{font-size:14px;color:var(--soft)}
+.inst{padding:56px max(16px,4vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.inst h2{font-size:clamp(30px,4vw,44px)}.lead2{color:var(--soft);font-size:18px}
+.icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:min(960px,100%);margin-top:14px}
+.ic{background:rgba(30,27,82,.7);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ic b{font-size:20px}.ic span{color:var(--soft);font-size:16px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="l blob b1" data-d="14"></div><div class="l blob b2" data-d="-20"></div><div class="l blob b3" data-d="26"></div>
+<svg class="l route" data-d="-8" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C220 520 330 700 560 560 S900 380 1220 470"/><path d="M-20 700 C260 600 380 760 620 640 S940 470 1220 560"/><path d="M-20 540 C200 430 360 600 580 470 S880 300 1220 380"/></svg>
+</div>
+<nav><b>SGS Logistics Egypt</b><div class="links"><a href="#top">Portal</a><a href="#install">Install app</a></div></nav>
+<main>
+<section class="hero" id="top">
+<p class="eyebrow">Your Gate to Your way</p>
+<h1>SGS Logistics <span>Egypt</span></h1>
+<p class="lead">Every request is welcome, without limit. We keep going 24/7 and we hope you support us on the way.</p>
+<div class="doors">
+<a class="door emp" href="https://script.google.com/macros/s/AKfycbwMM6ZF46EtTMGYCZwdH272_fleDOKKE2hTJwW2AiDd-MeHIM8yeXz81Umf-smIk9YcBA/exec" target="_blank" rel="noopener" aria-label="Employee sign-in">
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6.2 7-6.2s7 2.2 7 6.2"/></svg><strong>Employee</strong><small>Everything related to you</small></span></a>
+<a class="door adm" href="https://script.google.com/macros/s/AKfycbwMM6ZF46EtTMGYCZwdH272_fleDOKKE2hTJwW2AiDd-MeHIM8yeXz81Umf-smIk9YcBA/exec?app=admin" target="_blank" rel="noopener" aria-label="Admin sign-in">
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><strong>Admin</strong></span></a>
+</div>
+<p class="hint">Choose how you are signing in, then use your employee ID and personal PIN. Never share your PIN.</p>
+</section>
+<section class="inst" id="install"><h2>Install app</h2><p class="lead2">Keep the portal one tap away on your phone or computer.</p>
+<div class="icards">
+<div class="ic"><b>Android</b><span>Open the portal in Chrome, tap the menu, then Add to Home screen.</span></div>
+<div class="ic"><b>iPhone</b><span>Open the portal in Safari, tap Share, then Add to Home Screen.</span></div>
+<div class="ic"><b>Computer</b><span>Open the portal in Chrome or Edge, then use Install in the address bar.</span></div>
+</div></section>
+<div class="wmk"><img src="data:image/png;base64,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" alt="Sutherland" width="165"></div>
+</main>
+<script>
+(function(){
+var L=document.querySelectorAll('.bg .l'),x=0,y=0,s=0,raf=0;
+function paint(){raf=0;for(var i=0;i<L.length;i++){var d=+L[i].getAttribute('data-d')||10;L[i].style.transform='translate3d('+(x*d)+'px,'+(y*d+s*d*-.04)+'px,0)'}}
+function q(){if(!raf)raf=requestAnimationFrame(paint)}
+addEventListener('pointermove',function(e){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;q()},{passive:true});
+addEventListener('scroll',function(){s=scrollY;q()},{passive:true});
+})();
+</script>
+</body>
+</html>
