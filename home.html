@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060f">
+<title>SGS Logistics Egypt · Your ride, door to door</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.143.0/build/three.module.js","three/examples/jsm/":"https://unpkg.com/three@0.143.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#04060f;--bg-2:#060a18;--ink:#f3f6ff;--muted:#b4b9db;--muted-2:#8389b0;--line:rgba(160,170,230,.14);--line-strong:rgba(160,170,230,.26);--accent:#D6206E;--accent-2:#A51E59;--sky:#8ED1FC;--glass:rgba(14,14,44,.58);--glass-2:rgba(22,20,63,.68);--radius:18px;--radius-lg:26px;--maxw:1180px;--shadow:0 30px 80px -30px rgba(0,0,0,.75);--font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--rd,0ms);will-change:opacity,transform}
+[data-reveal].in{opacity:1;transform:none}
+.planet-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
+.section{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:clamp(80px,12vw,160px) 24px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--sky);margin-bottom:18px}
+.section-head{max-width:680px;margin:0 auto clamp(48px,6vw,80px);text-align:center}
+.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.6)}
+.section-head p{margin-top:18px;color:var(--muted);font-size:18px;line-height:1.65;text-shadow:0 1px 24px rgba(0,0,0,.55)}
+.btn{display:inline-flex;align-items:center;gap:9px;font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease,border-color .2s ease;white-space:nowrap;color:var(--ink)}
+.btn svg{width:17px;height:17px}
+.btn-primary{color:#fff;background:linear-gradient(180deg,#E8307C,var(--accent-2));box-shadow:0 10px 30px -8px rgba(214,32,110,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(214,32,110,.8)}
+.btn-outline{background:rgba(255,255,255,.05);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line-strong);padding:9px 18px}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn:active{transform:scale(.95)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%,rgba(4,6,15,.84) 0%,rgba(4,6,15,.3) 44%,transparent 68%)}
+.nav{width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand img{display:block;height:26px;width:auto}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;transform:translateY(-10vh)}
+.hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
+.hero-title em{font-style:normal;background:linear-gradient(90deg,var(--sky),#E8307C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:24px;max-width:580px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted)}
+.hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.logos{text-align:center;padding:0 24px clamp(36px,6vw,64px)}
+.logos-label{font-size:13px;letter-spacing:.1em;color:var(--muted-2)}
+.logos-row{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,48px)}
+.logo{font-size:17px;font-weight:700;color:var(--muted-2);opacity:.85;transition:color .2s,opacity .2s}
+.logo:hover{color:var(--ink);opacity:1}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;padding:30px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.22,.7,.2,1),border-color .3s,background .3s,opacity .7s,transform .7s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 120% at 0% 0%,rgba(214,32,110,.12),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--line-strong);background:var(--glass-2)}
+.card:hover::before{opacity:1}
+.card-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--sky);background:rgba(142,209,252,.1);border:1px solid rgba(142,209,252,.2);margin-bottom:18px}
+.card h3{font-size:19px;font-weight:700}
+.card p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted)}
+.showcase-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,72px);align-items:center}
+.showcase-copy p{margin:18px 0 28px;color:var(--muted);font-size:18px;line-height:1.65;text-shadow:0 1px 24px rgba(0,0,0,.55)}
+.dashboard{position:relative;padding:24px;border-radius:var(--radius-lg);background:var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:700}
+.dash-live{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--sky)}
+.dash-live i{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky)}
+.dash-bars{display:flex;align-items:flex-end;gap:5px;height:150px;padding:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px}
+.dash-bar{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#E8307C,rgba(165,30,89,.25));transform-origin:bottom;animation:grow .9s cubic-bezier(.22,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dash-rows{margin-top:18px;display:grid;gap:12px}
+.dash-row{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;font-size:13.5px;color:var(--muted)}
+.dash-track{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.dash-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2),var(--sky));animation:fill 1.2s .3s cubic-bezier(.22,.7,.2,1) both}
+@keyframes fill{from{width:0}to{width:var(--w)}}
+.stats{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{text-align:center;padding:30px 18px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat-value{font-size:clamp(30px,4vw,44px);font-weight:800;background:linear-gradient(180deg,#fff,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{margin-top:8px;font-size:14px;color:var(--muted)}
+.cta-card{max-width:760px;margin:0 auto;text-align:center;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%,rgba(214,32,110,.18),transparent 55%),var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cta-card p{margin:18px 0 34px;color:var(--muted);font-size:18px;line-height:1.65}
+.cta-card .hero-actions{margin-top:0}
+.cta-note{margin:24px 0 0!important;font-size:14px!important;color:var(--muted-2)!important}
+.footer{margin-top:clamp(64px,9vw,110px);padding-top:48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.footer-brand p{margin-top:14px;max-width:300px;font-size:15px;line-height:1.6;color:var(--muted)}
+.footer-brand img{height:24px;width:auto;display:block}
+.footer-cols{display:flex;gap:56px;flex-wrap:wrap}
+.footer-cols h4{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted-2);margin-bottom:14px}
+.footer-cols a,.footer-cols button{display:block;background:none;border:0;padding:0;margin:0 0 10px;font:inherit;font-size:15px;color:var(--muted);cursor:pointer;text-align:left;transition:color .2s}
+.footer-cols a:hover,.footer-cols button:hover{color:var(--ink)}
+.copyright{margin-top:56px;text-align:center;font-size:13px;color:var(--muted-2)}
+.mo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:rgba(10,9,32,0);transition:background .5s,backdrop-filter .5s}
+.mo[hidden]{display:none}
+.mo.on{background:rgba(10,9,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mc{position:relative;width:min(520px,100%);overflow:hidden;border-radius:30px;padding:30px 26px 28px;color:#F7F6FB;background:linear-gradient(160deg,#2A1B58,#1B1848 60%,#16143F);border:1px solid #34306E;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(60px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1.1),opacity .5s}
+.mo.on .mc{transform:none;opacity:1}
+#mb{max-height:calc(88vh - 60px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.mx{position:absolute;top:14px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mx:hover{transform:rotate(90deg)}
+.mc small{color:#C9C6E6;font-size:13px}
+.mc h2{margin:8px 0 0;font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:700;padding-right:40px}
+.mc h2 i{font-style:normal;background:linear-gradient(90deg,#8ED1FC,#D6206E,#8ED1FC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mshim 3.5s linear infinite}
+@keyframes mshim{to{background-position:-200% 0}}
+.mc p{margin:12px 0 0;color:#C9C6E6;font-size:17px;line-height:1.45}
+.mc h3{margin:22px 0 0;font-size:17px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mg div{padding:14px;border-radius:18px;background:rgba(255,255,255,.08)}
+.mg b{display:block;font-size:26px;letter-spacing:-.02em}
+.mg span{font-size:13px;color:#C9C6E6}
+.ml{margin:12px 0 0;padding:0;list-style:none}
+.ml li{padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px;color:#E6E3F7}
+.mn{display:block;margin-top:20px;font-size:clamp(30px,8vw,40px);font-weight:700;color:#fff;text-align:center}
+.mb2{display:flex;gap:10px;margin-top:20px}
+.mb2 a{flex:1;display:flex;align-items:center;justify-content:center;padding:15px;border-radius:999px;font-weight:650;font-size:16px;color:#fff;background:#D6206E}
+.mb2 a.g{background:#1FA855}
+.mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
+@media (min-width:640px){.mo{align-items:center}}
+@media (max-width:980px){.feature-grid{grid-template-columns:repeat(2,1fr)}.showcase-grid{grid-template-columns:1fr;text-align:center}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.nav-links{display:none}.nav{padding:18px 20px}.section{padding:clamp(64px,16vw,110px) 20px}}
+@media (max-width:560px){.feature-grid{grid-template-columns:1fr}.dash-row{grid-template-columns:96px 1fr}.hero-actions .btn{flex:1;justify-content:center}.cta-card{padding:40px 22px}.footer{flex-direction:column}}
+@media (max-width:380px){.stats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.dash-bar,.dash-fill{animation:none}.mc h2 i{animation:none}}
+</style></head>
+<body>
+<canvas class="planet-canvas" id="planet" aria-hidden="true"></canvas>
+<div class="page" id="top">
+<header class="hero">
+<nav class="nav"><a class="brand" href="#top" aria-label="Sutherland"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="169" height="26"></a>
+<div class="nav-links"><a href="#features">Routes</a><a href="#solutions">Service</a><a href="#cta">Support</a></div>
+<a class="btn btn-ghost" href="map.html">Map app</a></nav>
+<div class="hero-inner">
+<h1 class="hero-title" data-reveal style="--rd:60ms">Every road,<br>every <em>ride</em></h1>
+<p class="hero-sub" data-reveal style="--rd:180ms">Sutherland Egypt transport. Routes and pickup points across Cairo and Alexandria, door to door for women, and one hotline for everything.</p>
+<div class="hero-actions" data-reveal style="--rd:300ms"><a class="btn btn-primary" href="portal.html">Employee sign in <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="admin.html">Admin sign in</a></div>
+</div>
+<div class="logos" data-reveal style="--rd:420ms"><p class="logos-label">Our offices</p><div class="logos-row"><span class="logo">Cairo TAW</span><span class="logo">Alexandria Matajer</span><span class="logo">Alexandria Post Office</span></div></div>
+</header>
+
+<section class="section features" id="features">
+<div class="section-head"><span class="eyebrow" data-reveal>Everywhere you work</span><h2 data-reveal style="--rd:80ms">One service that reaches every employee</h2><p data-reveal style="--rd:160ms">Routes, pickup points and drop-off areas built around where our people live and where they work.</p></div>
+<div class="feature-grid" id="fg"></div>
+</section>
+
+<section class="section showcase" id="solutions">
+<div class="showcase-grid">
+<div class="showcase-copy"><span class="eyebrow" data-reveal>Built around Egypt's roads</span><h2 data-reveal style="--rd:90ms">See every route at a glance</h2><p data-reveal style="--rd:180ms">Pick a route, watch the van run it, and check every pickup and drop-off point in the Map app. Live traffic and emergency help are one tap away.</p><a class="btn btn-primary" href="map.html" data-reveal style="--rd:270ms">Open the Map app <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+<div class="dashboard" data-reveal style="--rd:160ms">
+<div class="dash-top"><span>Pickup points per route · Cairo</span><span class="dash-live"><i></i>FY27</span></div>
+<div class="dash-bars" id="dBars"></div>
+<div class="dash-rows">
+<div class="dash-row"><span>Route 13 · 6 stops</span><span class="dash-track"><span class="dash-fill" style="--w:100%"></span></span></div>
+<div class="dash-row"><span>Route 2 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
+<div class="dash-row"><span>Route 11 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
+<div class="dash-row"><span>Route 7 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
+</div></div></div>
+<div class="stats" id="st"></div>
+</section>
+
+<section class="section cta" id="cta">
+<div class="cta-card"><span class="eyebrow" data-reveal style="--rd:60ms">Ready when you are</span><h2 data-reveal style="--rd:140ms">Your ride is one tap away</h2><p data-reveal style="--rd:220ms">Sign in with your employee ID and PIN, or call 01000094944. Never share your PIN.</p>
+<div class="hero-actions" data-reveal style="--rd:300ms"><a class="btn btn-primary" href="portal.html">Employee sign in <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-outline" href="admin.html">Admin sign in</a></div>
+<p class="cta-note" data-reveal style="--rd:380ms">Forgot your PIN? Contact the transport team on 01000094944.</p></div>
+<footer class="footer"><div class="footer-brand"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="156" height="24"><p>Egypt transport: door to door, route by route.</p></div>
+<div class="footer-cols"><div><h4>Service</h4><a href="#features">Routes</a><a href="map.html">Map app</a><a href="tel:01000094944">Hotline</a></div><div><h4>Team</h4><button type="button" data-p="about">Egypt Logistics Team</button><button type="button" data-p="contact">Contact</button></div><div><h4>Sign in</h4><a href="portal.html">Employee</a><a href="admin.html">Admin</a></div></div></footer>
+<p class="copyright" id="cp"></p>
+</section>
+</div>
+
+<div class="mo" id="mo" hidden><div class="mc" role="dialog" aria-modal="true" aria-label="Details"><button class="mx" aria-label="Close" type="button">&times;</button><div id="mb"></div></div></div>
+
+<script type="x-shader/x-glsl" id="sh-snoise">
+vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+float snoise(vec3 v){
+  const vec2 C = vec2(1.0/6.0, 1.0/3.0); const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy)); vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz); vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy); vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + 1.0 * C.xxx; vec3 x2 = x0 - i2 + 2.0 * C.xxx; vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+  i = mod(i, 289.0);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 1.0/7.0; vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z *ns.z);
+  vec4 x_ = floor(j * ns.z); vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ *ns.x + ns.yyyy; vec4 y = y_ *ns.x + ns.yyyy; vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy); vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0)*2.0 + 1.0; vec4 s1 = floor(b1)*2.0 + 1.0; vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy; vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+  vec3 p0 = vec3(a0.xy,h.x); vec3 p1 = vec3(a0.zw,h.y); vec3 p2 = vec3(a1.xy,h.z); vec3 p3 = vec3(a1.zw,h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.5 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0); m = m * m;
+  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-planet-uni">
+uniform float time; uniform float noiseScale; uniform float speedX; uniform float speedY; uniform float speedZ;
+uniform vec3 rimColor; uniform float rimPower; uniform sampler2D nightBlendTexture; uniform float nightLights;
+uniform float terrainDepth; uniform float terrainShade; uniform float oceanGlint; uniform float oceanDeep;
+uniform float oceanFlow; uniform float oceanFlowSpeed; uniform float oceanFlowScale;
+</script>
+<script type="x-shader/x-glsl" id="sh-planet-body">
+vec3 normalizedNormal = normalize(vNormal);
+vec3 viewDir = normalize(vViewPosition);
+float rim = 1.0 - max(dot(viewDir, normalizedNormal), 0.0);
+rim = pow(rim, rimPower); rim = pow(rim, 1.5); rim *= 0.7;
+vec3 currentColor = gl_FragColor.rgb;
+float blueDom = currentColor.b - max(currentColor.r, currentColor.g);
+float waterMask = clamp(smoothstep(-0.005, 0.03, blueDom), 0.0, 1.0);
+float shimmer = snoise(vec3(vCustomUv.x * noiseScale + time * speedX, vCustomUv.y * noiseScale - time * speedY, time * speedZ));
+gl_FragColor.rgb += waterMask * shimmer * 0.025;
+float fT = time * oceanFlowSpeed * 4.0;
+float fS = 4.0 * oceanFlowScale;
+float warp = snoise(vec3(vCustomUv.x * fS - fT * 0.5, vCustomUv.y * fS + fT * 0.4, fT * 0.5));
+float flow = snoise(vec3(vCustomUv.x * fS * 2.0 + fT * 0.6 + warp, vCustomUv.y * fS * 2.0 - fT * 0.5, fT * 0.7));
+flow = warp * 0.6 + flow * 0.4;
+gl_FragColor.rgb += waterMask * flow * 0.12 * oceanFlow;
+gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.01, 0.06, 0.16), waterMask * oceanDeep);
+vec3 finalColor = mix(gl_FragColor.rgb, rimColor, rim);
+gl_FragColor = vec4(finalColor, 1.0);
+vec3 surfPos = -vViewPosition;
+float terrH = dot(texture2D(map, vCustomUv).rgb, vec3(0.299, 0.587, 0.114));
+vec3 sigX = dFdx(surfPos), sigY = dFdy(surfPos);
+vec3 vR1 = cross(sigY, normalizedNormal), vR2 = cross(normalizedNormal, sigX);
+float fDet = dot(sigX, vR1);
+vec3 vGrad = sign(fDet) * (dFdx(terrH) * vR1 + dFdy(terrH) * vR2);
+vec3 bumpedNormal = normalize(abs(fDet) * normalizedNormal - terrainDepth * vGrad);
+vec3 shadeNormal = mix(bumpedNormal, normalizedNormal, waterMask);
+vec3 cityLights = texture2D(nightBlendTexture, vCustomUv).rgb * gl_FragColor.rgb * nightLights;
+vec3 viewSunDir = normalize(vec3(-0.9, 0.18, 0.4));
+float ndl = dot(normalizedNormal, viewSunDir);
+float dayAmt = smoothstep(-0.05, 0.35, ndl);
+float relief = dot(shadeNormal, viewSunDir) - ndl;
+gl_FragColor.rgb *= clamp(1.0 + relief * terrainShade * dayAmt, 0.55, 1.6);
+float nightFactor  = smoothstep(0.18, -0.30, ndl);
+float lightsFactor = smoothstep(0.30, -0.35, ndl);
+gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * 0.08, nightFactor);
+gl_FragColor.rgb += cityLights * lightsFactor;
+vec3 halfDir = normalize(viewSunDir + viewDir);
+float ripple = snoise(vec3(vCustomUv * 240.0, time * 4.0));
+float ndh = max(dot(normalizedNormal, halfDir) + ripple * 0.02, 0.0);
+float glint = pow(ndh, 140.0);
+gl_FragColor.rgb += glint * waterMask * dayAmt * oceanGlint * vec3(1.0, 0.97, 0.88);
+</script>
+<script type="x-shader/x-glsl" id="sh-cloud-uni">
+uniform float uTime; uniform float noiseScale; uniform float uSpeedX; uniform float uSpeedY; uniform float uSpeedZ; uniform float uOpacity; uniform float uPhase;
+</script>
+<script type="x-shader/x-glsl" id="sh-cloud-body">
+gl_FragColor.rgb = vec3(1.0);
+float cloudNoise = snoise(vec3(vCloudUv.x * noiseScale + uTime * uSpeedX + uPhase, vCloudUv.y * noiseScale - uTime * uSpeedY + uPhase, uTime * uSpeedZ + uPhase));
+float cloudNdv = max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0);
+float cloudEdge = pow(1.0 - cloudNdv, 3.0);
+float cloudMod = mix(cloudNoise, 1.0, cloudEdge);
+float cloudNdl = dot(normalize(vNormal), normalize(vec3(-0.9, 0.18, 0.4)));
+float cloudDay = 1.0 - smoothstep(0.30, -0.30, cloudNdl) * 0.9;
+gl_FragColor.a *= cloudMod * uOpacity * cloudDay;
+</script>
+<script type="x-shader/x-glsl" id="sh-final-vert">varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }</script>
+<script type="x-shader/x-glsl" id="sh-final-frag">
+uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;
+uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt;
+varying vec2 vUv;
+vec3 warp3d(vec3 pos, float t){ float curv=.8,a=1.9,b=0.7; pos*=2.;
+  pos.x+=curv*sin(t+a*pos.y)+t*b; pos.y+=curv*cos(t+a*pos.x);
+  pos.y+=curv*sin(t+a*pos.z)+t*b; pos.z+=curv*cos(t+a*pos.y);
+  pos.z+=curv*sin(t+a*pos.x)+t*b; pos.x+=curv*cos(t+a*pos.z);
+  return 0.5+0.5*cos(pos.xyz+vec3(1,2,4)); }
+void main(){
+  vec2 uv = 2.*vUv - 1.;
+  vec3 w = pow(warp3d(vec3(uv.x, sin(uv.y), uv.y), iTime*1.5), vec3(1.5));
+  vec3 flame = 1.5*uFlameA*w.x; flame*=w.y; flame += uFlameB*w.z;
+  flame *= smoothstep(0.25, 1., abs(uv.y));
+  float md = smoothstep(-0.7, 1., -uv.y*uv.x); flame *= md*md;
+  vec3 bg = uBg * (1.0 - 0.4 * length(uv));
+  vec3 halo = texture2D(haloTexture, vUv).xyz;
+  gl_FragColor = vec4(bg + flame*uFlameAmt + texture2D(bloomTexture, vUv).xyz + texture2D(torusTexture, vUv).xyz + texture2D(tDiffuse, vUv).xyz + halo, 1.);
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-glow-vert">varying vec2 vUv; void main(){ vUv=uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }</script>
+<script type="x-shader/x-glsl" id="sh-glow-frag">
+uniform vec3 uGlow; uniform float uIntensity; varying vec2 vUv;
+void main(){
+  float d = length(vUv - 0.5) * 2.0;
+  float a = pow(clamp(1.0 - d, 0.0, 1.0), 2.2);
+  gl_FragColor = vec4(uGlow * a * uIntensity, a);
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-mote-vert">
+attribute float size; attribute float seed; uniform float uTime; uniform vec2 uRes;
+varying float vA;
+vec3 warp(vec3 p, float t){ float c=0.9,a=1.9,b=0.02,s=0.05; p*=2.;
+  p.x+=c*sin(s*t+a*p.y)+t*b; p.y+=c*cos(s*t+a*p.x); p.y+=c*sin(s*t+a*p.z)+t*b;
+  p.z+=c*cos(s*t+a*p.y); p.z+=c*sin(s*t+a*p.x)+t*b; p.x+=c*cos(s*t+a*p.z);
+  return cos(p+vec3(1,2,4)); }
+void main(){
+  vec3 v = position*4.0 + warp(position, uTime)*1.2;
+  vec4 mv = modelViewMatrix * vec4(v, 1.0);
+  float r = length(v); float farF = 1.0 - smoothstep(5.0, 6.5, r); float nearF = smoothstep(0.0, 0.5, -mv.z);
+  vA = farF * nearF;
+  gl_PointSize = size * uRes.y / 900.0 / -mv.z; gl_PointSize = max(gl_PointSize, 1.0);
+  gl_Position = projectionMatrix * mv;
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-mote-frag">
+uniform vec3 uColor; varying float vA;
+void main(){ vec2 p = gl_PointCoord - 0.5; float l = length(p); if (l > 0.5) discard;
+  float tex = smoothstep(0.5, 0.0, l); gl_FragColor = vec4(uColor * tex, tex * vA * 0.55); }
+</script>
+<script type="x-shader/x-glsl" id="sh-star-vert">
+attribute float seed; attribute float bright;
+uniform float uTime; uniform float uSize; uniform float uFlicker; uniform vec2 uRes;
+varying float vTw;
+void main(){
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  float tw = 0.6 + 0.4 * sin(uTime * uFlicker + seed);
+  vTw = bright * tw;
+  gl_PointSize = max(uSize * uRes.y / 900.0 * (90.0 / max(-mv.z, 1.0)), 1.0);
+  gl_Position = projectionMatrix * mv;
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-star-frag">
+uniform vec3 uColor; varying float vTw;
+void main(){
+  vec2 p = gl_PointCoord - 0.5; float l = length(p); if (l > 0.5) discard;
+  float core = smoothstep(0.5, 0.0, l);
+  gl_FragColor = vec4(uColor, core * vTw);
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-mark-vert">
+attribute float seed; uniform float uSize; uniform vec2 uRes;
+varying float vSeed; varying float vFade;
+void main(){
+  vSeed = seed;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec3 vn = normalize(normalMatrix * normalize(position));
+  vec3 vd = normalize(-mv.xyz);
+  vFade = smoothstep(0.15, 0.5, dot(vn, vd));
+  gl_PointSize = max(uSize * uRes.y / 900.0 * (7.0 / max(-mv.z, 1.0)), 2.0);
+  gl_Position = projectionMatrix * mv;
+}
+</script>
+<script type="x-shader/x-glsl" id="sh-mark-frag">
+uniform vec3 uColor; uniform float uTime; uniform float uSpeed;
+varying float vSeed; varying float vFade;
+void main(){
+  if (vFade <= 0.001) discard;
+  vec2 p = gl_PointCoord - 0.5;
+  float d = length(p) * 2.0;
+  if (d > 1.0) discard;
+  float core = smoothstep(0.30, 0.0, d) * 1.2;
+  float ph = fract(uTime * uSpeed + vSeed);
+  float ring = smoothstep(0.07, 0.0, abs(d - ph)) * (1.0 - ph);
+  gl_FragColor = vec4(uColor, clamp(core + ring, 0.0, 1.0) * vFade);
+}
+</script>
+
+<script>
+(function(){
+var ICO={workflow:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h3"/>',analytics:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-4"/><path d="M13 16V8"/><path d="M18 16v-7"/>',leads:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/>'};
+var F=[['workflow','19 routes','Planned around real roads, with 59 pickup points in order from the first stop to the office.'],['globe','35 drop-off areas','Every drop-off area is linked to its route, so you always know where the ride ends.'],['shield','Door to door for women','Female employees are collected from and dropped at their door.'],['bolt','Overnight service','Overnight shifts: 1 km service for male employees.'],['analytics','Live map and traffic','Follow the roads on Google Maps, check traffic, and share your location in an emergency.'],['leads','One hotline','Call 01000094944 for questions, complaints, trip tracking and urgent matters.']];
+document.getElementById('fg').innerHTML=F.map(function(f,i){return '<div class="card" data-reveal style="--rd:'+(i*90)+'ms"><div class="card-icon"><svg class="i" viewBox="0 0 24 24">'+ICO[f[0]]+'</svg></div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('');
+var S=[['19','Routes'],['59','Pickup points'],['35','Drop-off areas'],['6K+','Egypt employees']];
+document.getElementById('st').innerHTML=S.map(function(s,i){return '<div class="stat" data-reveal style="--rd:'+(i*80)+'ms"><div class="stat-value">'+s[0]+'</div><div class="stat-label">'+s[1]+'</div></div>'}).join('');
+var B=[3,1,5,2,5,4,2,2,3,2,5,1,3,3,5,4,6,2,1];
+document.getElementById('dBars').innerHTML=B.map(function(n,i){return '<span class="dash-bar" style="height:'+Math.round(n/6*100)+'%;animation-delay:'+(i*60)+'ms"></span>'}).join('');
+document.getElementById('cp').textContent='Sutherland © '+new Date().getFullYear()+' All Rights Reserved.';
+var P={about:'<small>About</small><h2>Egypt Logistics <i>Team</i></h2><p>The transport team behind your ride in Cairo and Alexandria.</p><h3>Sutherland at a glance</h3><div class="mg"><div style="grid-column:1/-1"><b>6K+</b><span>Egypt employees</span></div><div><b>1987</b><span>Operating since</span></div><div><b>40K+</b><span>Employees worldwide</span></div><div><b>50%+</b><span>Of the Fortune 500 served</span></div><div><b>14</b><span>Countries Great Place To Work certified</span></div></div><h3>What we run for you</h3><ul class="ml"><li>Pickup and drop-off routes across Cairo</li><li>Door to door service for women</li><li>One hotline for Cairo and Alexandria</li><li>Every report answered within 48 hours</li></ul><a class="ext" href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">Read more on sutherlandglobal.com</a>',contact:'<small>Hotline service</small><h2>New experience <i>will come to you</i></h2><p>We are building something new for the hotline. For now, the number you know is still the one to call.</p><span class="mn">01000094944</span><div class="mb2"><a href="tel:01000094944">Call</a><a class="g" href="https://wa.me/201000094944?text=Hello%20Egypt%20Logistics%20Team" target="_blank" rel="noopener">WhatsApp</a></div>'};
+var mo=document.getElementById('mo'),mb=document.getElementById('mb');
+function openM(k){mb.innerHTML=P[k];mo.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add('on')})})}
+function closeM(){mo.classList.remove('on');setTimeout(function(){mo.hidden=true},500)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){openM(b.dataset.p);return}if(e.target===mo||e.target.closest('.mx'))closeM()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mo.hidden)closeM()});
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('[data-reveal]');
+if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
+window.__RM=RM;
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import {GammaCorrectionShader} from 'three/examples/jsm/shaders/GammaCorrectionShader.js';
+import {CopyShader} from 'three/examples/jsm/shaders/CopyShader.js';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+const RM=window.__RM;
+if(!RM){import('https://unpkg.com/lenis@1.3.23/dist/lenis.mjs').then(function(m){var lenis=new m.default({duration:1.15,smoothWheel:true,touchMultiplier:1.5});function r(t){lenis.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r)}).catch(function(){})}
+const sh=function(id){return document.getElementById(id).textContent};
+const SNOISE=sh('sh-snoise');
+const BASE='https://api.getlayers.ai/storage/v1/object/public/public/assets/ascend-d9857ad1f2';
+const CONFIG={rimColor:'#c1faff',rimPower:2.4,nightLights:10,terrainDepth:0.33,terrainShade:1.3,oceanGlint:0.45,oceanDeep:0.12,oceanFlow:3,oceanFlowSpeed:0.8,oceanFlowScale:2.1,glowColor:'#3a6cff',glowIntensity:3.35,planetRadius:1.95,spin:0.03,initRotation:2.07,tilt:0.37,autoRotate:0,cloud1Height:1.005,cloud1Opacity:0.6,cloud1Spin:0.06,cloud2Height:1.03,cloud2Opacity:0.5,cloud2Spin:0.14,cloud3Height:1.075,cloud3Opacity:0.5,cloud3Spin:0.1,bgColor:'#040a1e',flameColor:'#3a6cff',flameColor2:'#c1faff',flameAmt:0.15,atmoColor:'#9fc4ff',atmoCount:320,atmoSize:22,atmoSpeed:0.8,starColor:'#cfe0ff',starCount:1400,starSize:1.6,starFlicker:1,markerColor:'#ffd27a',markerCount:60,markerSize:16,markerSpeed:0.5};
+const LAYERS={NONE:0,TORUS_SCENE:1,BLOOM_SCENE:2,ENTIRE_SCENE:3};
+const clamp=function(v,lo,hi){return Math.min(hi,Math.max(lo,v))};
+const hexToVec3=function(h){var n=parseInt(h.slice(1),16);return new THREE.Vector3(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255)};
+function sample(stops,p){if(p<=stops[0].p)return stops[0].v;for(var i=0;i<stops.length-1;i++){var a=stops[i],b=stops[i+1];if(p<=b.p){var t=(p-a.p)/(b.p-a.p);t=t*t*(3-2*t);return a.v+(b.v-a.v)*t}}return stops[stops.length-1].v}
+function bothLayers(o){o.traverse(function(x){x.layers.enable(LAYERS.BLOOM_SCENE);x.layers.enable(LAYERS.ENTIRE_SCENE)})}
+try{
+const canvas=document.getElementById('planet');
+const renderer=new THREE.WebGL1Renderer({canvas:canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight,false);
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x000000);
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.1,200);camera.position.set(0,0,8);
+camera.layers.enable(LAYERS.TORUS_SCENE);camera.layers.enable(LAYERS.BLOOM_SCENE);camera.layers.enable(LAYERS.ENTIRE_SCENE);scene.add(camera);
+const amb=new THREE.AmbientLight(0xffffff,1.8);const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(0,10,2);scene.add(amb,dl);bothLayers(amb);bothLayers(dl);
+const W=innerWidth,Hh=innerHeight;
+const torusComposer=new EffectComposer(renderer);torusComposer.renderToScreen=false;
+torusComposer.addPass(new RenderPass(scene,camera));torusComposer.addPass(new ShaderPass(GammaCorrectionShader));torusComposer.addPass(new UnrealBloomPass(new THREE.Vector2(W,Hh),0.22,0.2,0));torusComposer.addPass(new ShaderPass(CopyShader));
+const bloomComposer=new EffectComposer(renderer);bloomComposer.renderToScreen=false;
+bloomComposer.addPass(new RenderPass(scene,camera));bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(W,Hh),0.5,0.6,0));bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
+const FinalPass={uniforms:{iTime:{value:0},tDiffuse:{value:null},torusTexture:{value:null},bloomTexture:{value:null},haloTexture:{value:null},uBg:{value:hexToVec3(CONFIG.bgColor)},uFlameA:{value:hexToVec3(CONFIG.flameColor)},uFlameB:{value:hexToVec3(CONFIG.flameColor2)},uFlameAmt:{value:CONFIG.flameAmt}},vertexShader:sh('sh-final-vert'),fragmentShader:sh('sh-final-frag')};
+const finalComposer=new EffectComposer(renderer);finalComposer.addPass(new RenderPass(scene,camera));
+const finalPass=new ShaderPass(FinalPass);finalPass.uniforms.bloomTexture.value=bloomComposer.renderTarget1.texture;finalPass.uniforms.torusTexture.value=torusComposer.renderTarget1.texture;finalComposer.addPass(finalPass);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.06;controls.enablePan=false;controls.enabled=false;controls.autoRotate=true;controls.autoRotateSpeed=CONFIG.autoRotate;controls.minDistance=3.5;controls.maxDistance=16;controls.target.set(0,0,0);
+const STOPS_X=[{p:0,v:0},{p:0.32,v:-3.1},{p:0.64,v:3.2},{p:1,v:0}];
+const STOPS_Y=[{p:0,v:-4.5},{p:0.32,v:0.55},{p:0.64,v:0.45},{p:1,v:0.15}];
+const STOPS_S=[{p:0,v:2.15},{p:0.32,v:1.0},{p:0.64,v:0.92},{p:1,v:1.12}];
+const worldGroup=new THREE.Group();const planetGroup=new THREE.Group();const cloudGroup=new THREE.Group();
+planetGroup.rotation.z=CONFIG.tilt;cloudGroup.rotation.z=CONFIG.tilt;cloudGroup.visible=false;
+worldGroup.add(planetGroup);worldGroup.add(cloudGroup);scene.add(worldGroup);
+worldGroup.position.set(STOPS_X[0].v,STOPS_Y[0].v,0);worldGroup.scale.setScalar(STOPS_S[0].v);
+const res=new THREE.Vector2(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio());
+const planetTime={value:0},cloudTime={value:0},starTime={value:0},markerTime={value:0};
+const glowMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uGlow:{value:hexToVec3(CONFIG.glowColor)},uIntensity:{value:CONFIG.glowIntensity}},vertexShader:sh('sh-glow-vert'),fragmentShader:sh('sh-glow-frag')}));
+glowMesh.scale.setScalar(CONFIG.planetRadius*2.3);worldGroup.add(glowMesh);bothLayers(glowMesh);
+// motes
+const mp=new Float32Array(CONFIG.atmoCount*3),ms=new Float32Array(CONFIG.atmoCount),mseed=new Float32Array(CONFIG.atmoCount);
+for(let i=0;i<CONFIG.atmoCount;i++){mp[i*3]=Math.random()*2-1;mp[i*3+1]=Math.random()*2-1;mp[i*3+2]=Math.random()*2-1;ms[i]=CONFIG.atmoSize*(0.4+Math.random());mseed[i]=Math.random()*100}
+const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));mg.setAttribute('size',new THREE.BufferAttribute(ms,1));mg.setAttribute('seed',new THREE.BufferAttribute(mseed,1));
+const moteMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uRes:{value:res},uColor:{value:hexToVec3(CONFIG.atmoColor)}},vertexShader:sh('sh-mote-vert'),fragmentShader:sh('sh-mote-frag')});
+const motes=new THREE.Points(mg,moteMat);motes.frustumCulled=false;scene.add(motes);bothLayers(motes);
+// stars
+const sp=new Float32Array(CONFIG.starCount*3),ss=new Float32Array(CONFIG.starCount),sb=new Float32Array(CONFIG.starCount);
+for(let i=0;i<CONFIG.starCount;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);sp[i*3]=90*r*Math.cos(a);sp[i*3+1]=90*u;sp[i*3+2]=90*r*Math.sin(a);ss[i]=Math.random()*100;sb[i]=0.35+Math.random()*0.65}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('seed',new THREE.BufferAttribute(ss,1));sg.setAttribute('bright',new THREE.BufferAttribute(sb,1));
+const starMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,uniforms:{uTime:starTime,uSize:{value:CONFIG.starSize},uFlicker:{value:CONFIG.starFlicker},uColor:{value:hexToVec3(CONFIG.starColor)},uRes:{value:res}},vertexShader:sh('sh-star-vert'),fragmentShader:sh('sh-star-frag')});
+const stars=new THREE.Points(sg,starMat);stars.frustumCulled=false;scene.add(stars);bothLayers(stars);
+// clouds
+const cloudMeshes=[];
+new THREE.TextureLoader().setCrossOrigin('anonymous').load(BASE+'/planet-clouds.png',function(tex){
+ tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(5,5);
+ [{h:'cloud1Height',o:'cloud1Opacity',s:'cloud1Spin',ry:0.0,phase:0.0},{h:'cloud2Height',o:'cloud2Opacity',s:'cloud2Spin',ry:2.2,phase:13.0},{h:'cloud3Height',o:'cloud3Opacity',s:'cloud3Spin',ry:4.3,phase:27.0}].forEach(function(L){
+  const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,depthWrite:false});
+  mat.onBeforeCompile=function(shader){
+   shader.uniforms.uTime=cloudTime;shader.uniforms.noiseScale={value:20};shader.uniforms.uSpeedX={value:1};shader.uniforms.uSpeedY={value:2};shader.uniforms.uSpeedZ={value:2};shader.uniforms.uOpacity={value:CONFIG[L.o]};shader.uniforms.uPhase={value:L.phase};
+   shader.vertexShader='varying vec2 vCloudUv;\n'+shader.vertexShader.replace(/void\s+main\s*\(\s*\)\s*\{/,'void main(){\nvCloudUv = uv;');
+   shader.fragmentShader='varying vec2 vCloudUv;\n'+sh('sh-cloud-uni')+'\n'+SNOISE+'\n'+shader.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+sh('sh-cloud-body'));
+  };
+  const m=new THREE.Mesh(new THREE.SphereGeometry(CONFIG.planetRadius*CONFIG[L.h],64,64),mat);m.rotation.y=L.ry;m.renderOrder=2;m.userData.spin=L.s;cloudGroup.add(m);cloudMeshes.push(m);bothLayers(m)});
+},undefined,function(){});
+// planet
+const dracoLoader=new DRACOLoader();dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.5/');
+const gltfLoader=new GLTFLoader();gltfLoader.setDRACOLoader(dracoLoader);
+const loadG=function(u){return new Promise(function(ok,no){gltfLoader.load(u,ok,undefined,no)})};
+let nightTex=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1,THREE.RGBAFormat);nightTex.needsUpdate=true;
+let loadedAt=0;
+loadG(BASE+'/planet-lights.glb').then(function(g){g.scene.traverse(function(o){if(o.isMesh&&o.material&&o.material.map&&nightTex.image.width===1)nightTex=o.material.map})}).catch(function(){}).then(function(){return loadG(BASE+'/planet.glb')}).then(function(g){
+ let mesh=null;g.scene.traverse(function(o){if(o.isMesh&&!mesh)mesh=o});if(!mesh)return;
+ mesh.geometry.computeBoundingSphere();mesh.scale.setScalar(CONFIG.planetRadius/mesh.geometry.boundingSphere.radius);
+ const mat=mesh.material.clone();mat.metalness=0;mat.roughness=1;mat.envMapIntensity=0;mat.extensions={derivatives:true};
+ mat.onBeforeCompile=function(shader){
+  const U=shader.uniforms;U.time=planetTime;U.noiseScale={value:30};U.speedX={value:1.5};U.speedY={value:2.0};U.speedZ={value:2.5};U.rimColor={value:hexToVec3(CONFIG.rimColor)};U.rimPower={value:CONFIG.rimPower};U.nightBlendTexture={value:nightTex};U.nightLights={value:CONFIG.nightLights};U.terrainDepth={value:CONFIG.terrainDepth};U.terrainShade={value:CONFIG.terrainShade};U.oceanGlint={value:CONFIG.oceanGlint};U.oceanDeep={value:CONFIG.oceanDeep};U.oceanFlow={value:CONFIG.oceanFlow};U.oceanFlowSpeed={value:CONFIG.oceanFlowSpeed};U.oceanFlowScale={value:CONFIG.oceanFlowScale};
+  shader.vertexShader='varying vec2 vCustomUv;\n'+shader.vertexShader.replace(/void\s+main\s*\(\s*\)\s*\{/,'void main(){\nvCustomUv = uv;');
+  shader.fragmentShader='varying vec2 vCustomUv;\n'+sh('sh-planet-uni')+'\n'+SNOISE+'\n'+shader.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+sh('sh-planet-body'));
+ };
+ mesh.material=mat;mesh.parent&&mesh.parent.remove(mesh);planetGroup.add(mesh);
+ // land markers
+ try{
+  const im=mat.map&&mat.map.image;if(im){
+   const w=im.width,h=im.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(im,0,0);const data=cx.getImageData(0,0,w,h).data;
+   const geo=mesh.geometry,pos=geo.attributes.position,uv=geo.attributes.uv,idx=geo.index;const tri=idx?idx.count/3:pos.count/3;const ia=function(i){return idx?idx.getX(i):i};
+   const cum=new Float32Array(tri);let tot=0;const A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),t1=new THREE.Vector3(),t2=new THREE.Vector3();
+   for(let t=0;t<tri;t++){A.fromBufferAttribute(pos,ia(t*3));B.fromBufferAttribute(pos,ia(t*3+1));C.fromBufferAttribute(pos,ia(t*3+2));t1.subVectors(B,A);t2.subVectors(C,A);tot+=t1.cross(t2).length()*0.5;cum[t]=tot}
+   const pts=[],seeds=[];let guard=0;
+   while(seeds.length<CONFIG.markerCount&&guard++<30000){
+    const r=Math.random()*tot;let lo=0,hi=tri-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<r)lo=m+1;else hi=m}
+    const a=ia(lo*3),b=ia(lo*3+1),c=ia(lo*3+2);let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}const w0=1-u-v;
+    const uu=uv.getX(a)*w0+uv.getX(b)*u+uv.getX(c)*v,vv=uv.getY(a)*w0+uv.getY(b)*u+uv.getY(c)*v;
+    const px=clamp(Math.floor(uu*w),0,w-1),py=clamp(Math.floor(vv*h),0,h-1),o=(py*w+px)*4;const cr=data[o],cg=data[o+1],cb=data[o+2];
+    if(cb>cr+6&&cb>cg+6)continue;
+    A.fromBufferAttribute(pos,a);B.fromBufferAttribute(pos,b);C.fromBufferAttribute(pos,c);
+    const x=(A.x*w0+B.x*u+C.x*v)*1.012,y=(A.y*w0+B.y*u+C.y*v)*1.012,z=(A.z*w0+B.z*u+C.z*v)*1.012;pts.push(x,y,z);seeds.push(Math.random())}
+   if(seeds.length){const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pts),3));gg.setAttribute('seed',new THREE.BufferAttribute(new Float32Array(seeds),1));
+    const mm=new THREE.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:markerTime,uColor:{value:hexToVec3(CONFIG.markerColor)},uSize:{value:CONFIG.markerSize},uSpeed:{value:CONFIG.markerSpeed},uRes:{value:res}},vertexShader:sh('sh-mark-vert'),fragmentShader:sh('sh-mark-frag')});
+    const pm=new THREE.Points(gg,mm);pm.frustumCulled=false;mesh.add(pm)}
+  }
+ }catch(e){}
+ bothLayers(mesh);cloudGroup.visible=true;loadedAt=performance.now();
+}).catch(function(){});
+// scroll + loop
+let curP=0,curX=STOPS_X[0].v,curY=STOPS_Y[0].v,curS=STOPS_S[0].v,spinPhase=0;const ENTRY_DUR=1.9,ENTRY_START_Y=-6.5;
+let last=performance.now();
+function frame(now){
+ requestAnimationFrame(frame);const dt=Math.min(0.05,(now-last)/1000);last=now;
+ planetTime.value+=dt/12;cloudTime.value+=dt/20;starTime.value+=dt;markerTime.value+=dt;
+ const maxS=document.documentElement.scrollHeight-innerHeight;const pT=maxS>0?clamp(scrollY/maxS,0,1):0;
+ curP+=(pT-curP)*Math.min(1,dt*4.5);const side=clamp(innerWidth/1200,0.5,1);
+ const k=Math.min(1,dt*3.2);curX+=(sample(STOPS_X,curP)*side-curX)*k;curY+=(sample(STOPS_Y,curP)-curY)*k;curS+=(sample(STOPS_S,curP)-curS)*k;
+ let entryY=0;if(loadedAt&&!window.__RM){const t=clamp((now-loadedAt)/1000/ENTRY_DUR,0,1);entryY=ENTRY_START_Y*Math.pow(1-t,3)}else if(!loadedAt&&!window.__RM){entryY=ENTRY_START_Y}
+ worldGroup.position.set(curX,curY+entryY,0);worldGroup.scale.setScalar(curS);
+ spinPhase+=dt*CONFIG.spin;planetGroup.rotation.y=CONFIG.initRotation+spinPhase+curP*Math.PI*1.6;
+ cloudMeshes.forEach(function(m){m.rotation.y+=dt*CONFIG[m.userData.spin]});
+ glowMesh.quaternion.copy(camera.quaternion);motes.position.copy(camera.position);moteMat.uniforms.uTime.value=now/1000*CONFIG.atmoSpeed*8;finalPass.uniforms.iTime.value=now/1000;
+ controls.update();
+ camera.layers.set(LAYERS.TORUS_SCENE);torusComposer.render();
+ camera.layers.set(LAYERS.BLOOM_SCENE);bloomComposer.render();
+ camera.layers.set(LAYERS.ENTIRE_SCENE);finalComposer.render();
+}
+requestAnimationFrame(frame);
+addEventListener('resize',function(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio,2);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(pr);renderer.setSize(w,h,false);[torusComposer,bloomComposer,finalComposer].forEach(function(c){c.setPixelRatio(pr);c.setSize(w,h)});res.set(w*pr,h*pr)});
+}catch(e){console.warn('planet disabled',e)}
+</script>
+</body></html>
