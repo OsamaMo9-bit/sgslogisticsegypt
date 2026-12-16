@@ -215,6 +215,43 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 .sf a:hover{color:var(--sky)}
 .sf .sg a{font-weight:400;font-size:13px;color:var(--soft)}
 .sf small{display:block;margin-top:18px;color:var(--soft);font-size:13px}
+
+.sf button{background:none;border:0;padding:0;color:#F7F6FB;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sf button:hover{color:#8ED1FC;transform:translateY(-2px)}
+.mo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:rgba(10,9,32,.0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s}
+.mo[hidden]{display:none}
+.mo.on{background:rgba(10,9,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mc{position:relative;width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:30px;padding:30px 26px 28px;color:#F7F6FB;background:linear-gradient(160deg,#3A1F63,#1D1A52 55%,#16143F);border:1px solid #34306E;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(60px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1.1),opacity .5s}
+.mo.on .mc{transform:none;opacity:1}
+.mc::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(214,32,110,.35),transparent 40%,rgba(142,209,252,.3),transparent 80%);animation:mspin 9s linear infinite;pointer-events:none}
+.mc::after{content:"";position:absolute;inset:1px;border-radius:29px;background:linear-gradient(160deg,#2A1B58,#1B1848 60%,#16143F);pointer-events:none}
+.mc>*{position:relative;z-index:1}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mx{position:absolute;top:14px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.mx:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
+.mc small{color:#C9C6E6;font-size:13px;letter-spacing:.04em}
+.mc h2{margin:8px 0 0;font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.mc h2 i{font-style:normal;background:linear-gradient(90deg,#8ED1FC,#D6206E,#8ED1FC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mshim 3.5s linear infinite}
+@keyframes mshim{to{background-position:-200% 0}}
+.mc p{margin:12px 0 0;color:#C9C6E6;font-size:17px;line-height:1.45}
+.mc h3{margin:22px 0 0;font-size:17px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mg div{padding:14px;border-radius:18px;background:rgba(255,255,255,.08)}
+.mg b{display:block;font-size:26px;letter-spacing:-.02em}
+.mg span{font-size:13px;color:#C9C6E6}
+.ml{margin:12px 0 0;padding:0;list-style:none}
+.ml li{padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px;color:#E6E3F7;opacity:0;transform:translateX(-14px);animation:mli .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mli{to{opacity:1;transform:none}}
+.mn{display:block;margin-top:20px;font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:.02em;color:#fff;text-align:center;animation:mpul 2.2s ease-in-out infinite}
+@keyframes mpul{50%{text-shadow:0 0 28px rgba(214,32,110,.9)}}
+.mb2{display:flex;gap:10px;margin-top:20px}
+.mb2 a{flex:1;display:flex;align-items:center;justify-content:center;padding:15px;border-radius:999px;font-weight:650;font-size:16px;color:#fff;text-decoration:none;background:#D6206E;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.mb2 a.g{background:#1FA855}
+.mb2 a:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(214,32,110,.45)}
+.mb2 a:active{transform:scale(.95)}
+.mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
+@media (min-width:640px){.mo{align-items:center}}
+@media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -243,7 +280,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="sv" id="sv-em"><div class="card" style="border-color:#FF7A98"><h3>Emergency</h3><p class="lead" style="font-size:15px">In danger, call first. Then share where you are.</p>
 <div class="row"><a class="btn" href="tel:123">Ambulance 123</a><a class="btn" href="tel:122">Police 122</a></div>
 <div class="row"><a class="btn g" href="tel:01000094944">Transport hotline</a><button class="btn g" id="gE">Send my location</button></div></div></div>
-<footer class="sf"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="156" height="24"><div class="sl"><a href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">About Us</a><a href="https://www.sutherlandglobal.com/contact-us" target="_blank" rel="noopener">Contact Us</a><a href="https://www.sutherlandglobal.com/locations" target="_blank" rel="noopener">Locations</a><a href="https://www.jobs.sutherlandglobal.com/" target="_blank" rel="noopener">Careers</a></div><div class="sl sg"><a href="https://www.sutherlandglobal.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a><a href="https://www.sutherlandglobal.com/cookie-policy" target="_blank" rel="noopener">Cookies Policy</a><a href="https://www.sutherlandglobal.com/terms-of-use" target="_blank" rel="noopener">Terms of Use</a><a href="https://www.sutherlandglobal.com/sitemap" target="_blank" rel="noopener">Sitemap</a></div><small>Sutherland &copy; 2026 All Rights Reserved.</small></footer>
+<footer class="sf"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="156" height="24"><div class="sl"><button type="button" data-p="about">Egypt Logistics Team</button><button type="button" data-p="contact">Contact</button></div><small>Sutherland &copy; 2026 All Rights Reserved.</small></footer>
 </div>
 <script>
 function $(s){return document.querySelector(s)}
@@ -267,4 +304,16 @@ $("#gE").onclick=function(){locate(function(){window.open("https://wa.me/?text="
 
 $("#mC").onclick=function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});cc=b.dataset.c;gm()};
 document.querySelectorAll("#gC button").forEach(function(b){b.onclick=function(){var k=b.dataset.s;document.querySelectorAll("#gC button").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".sv").forEach(function(v){v.classList.toggle("on",v.id==="sv-"+k)});if(k==="lv")gm()}});
-</script></body></html>
+</script><div class="mo" id="mo" hidden><div class="mc" role="dialog" aria-modal="true" aria-label="Details"><button class="mx" aria-label="Close" type="button">&times;</button><div id="mb"></div></div></div>
+<script>
+(function(){
+var P={about:'<small>About</small><h2>Egypt Logistics <i>Team</i></h2><p>The transport team behind your ride in Cairo and Alexandria.</p><h3>Sutherland at a glance</h3><div class="mg"><div><b>1987</b><span>Operating since</span></div><div><b>40K+</b><span>Employees worldwide</span></div><div><b>50%+</b><span>Of the Fortune 500 served</span></div><div><b>14</b><span>Countries Great Place To Work certified</span></div></div><h3>What we run for you</h3><ul class="ml"><li style="animation-delay:.15s">Pickup and drop-off routes across Cairo</li><li style="animation-delay:.3s">One hotline for Cairo and Alexandria</li><li style="animation-delay:.45s">Delayed trip? After 15 minutes, Uber access is validated</li><li style="animation-delay:.6s">Every report answered within 48 hours</li></ul><a class="ext" href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">Read more on sutherlandglobal.com</a>',
+contact:'<small>Hotline service</small><h2>New experience <i>will come to you</i></h2><p>We are building something new for the hotline. For now, the number you know is still the one to call.</p><span class="mn">01000094944</span><div class="mb2"><a href="tel:01000094944">Call</a><a class="g" href="https://wa.me/201000094944?text=Hello%20Egypt%20Logistics%20Team" target="_blank" rel="noopener">WhatsApp</a></div>'};
+var mo=document.getElementById("mo"),mb=document.getElementById("mb");
+function open(k){mb.innerHTML=P[k];mo.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add("on")})})}
+function close(){mo.classList.remove("on");setTimeout(function(){mo.hidden=true},500)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b){open(b.dataset.p);return}if(e.target===mo||e.target.closest(".mx"))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)close()});
+})();
+</script>
+</body></html>
