@@ -329,5 +329,33 @@ function reveal(){var roots=[".view.on",".sv.on",".lv.on","#pf","#pr","#mpB"].ma
 roots.forEach(function(r){if(r.offsetParent===null)return;[].slice.call(r.children).slice(0,14).forEach(function(ch,i){ch.style.setProperty("--i",i);ch.classList.remove("tin");void ch.offsetWidth;ch.classList.add("tin")})})}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#gC button,#lC button,#fbC button,#mpC button,nav button"))setTimeout(reveal,30)},true)}
 
-[guide,spoc,feedback,buildMap,buildContact,bar,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+
+/* Second bottom bar for the Guide, and new tab shapes */
+function subbar(){var gC=$("#gC");if(!gC)return;
+var ICO={faq:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",ind:"M9 11l3 3 8-8M20 12v7H4V5h10",jny:"M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6",rid:"M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1",spg:"M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9",spf:"M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1-1.5 2.2M12 17h.01",lib:"M7 3h10v18H7zM11 18h2",pol:"M4 6h16M4 12h16M4 18h10",com:"M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z",map:"M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z"};
+var LB={faq:"Policy",ind:"Quiz",jny:"Journey",rid:"How to ride",spg:"SPOC",spf:"SPOC FAQ",lib:"How to start",pol:"Trip rules",com:"Communicate",map:"Map app"},ORD=["faq","jny","rid","spg","ind","spf","lib","pol","com","map"];
+var keys=$$("#gC button").map(function(b){return b.dataset.s});
+var s=document.createElement("style");s.textContent=[
+"#sbar{position:fixed;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 78px);z-index:5;display:flex;justify-content:center;padding:0 14px;pointer-events:none}",
+"#sbar[hidden]{display:none}",
+"#sbar .sb{pointer-events:auto;display:flex;gap:8px;max-width:760px;width:100%;overflow-x:auto;padding:8px 10px;border-radius:28px;background:rgba(28,24,86,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);scrollbar-width:none;box-shadow:0 16px 40px rgba(0,0,0,.45)}",
+"#sbar .sb::-webkit-scrollbar{display:none}",
+"#sbar button{flex:0 0 auto;min-width:76px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 10px;border:1.5px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.05);color:var(--soft);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s,color .3s}",
+"#sbar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
+"#sbar button.on,nav .t button.on{background:linear-gradient(160deg,#D6206E,#7a2a8f);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(214,32,110,.55),inset 0 1px 0 rgba(255,255,255,.35);transform:translateY(-4px) scale(1.04)}",
+"#sbar button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}",
+"nav .t{border-radius:30px;gap:6px;padding:7px}",
+"nav .t button{border-radius:20px;min-height:56px}",
+"nav .t button svg{width:24px;height:24px}",
+"#v-guide{padding-bottom:120px}",
+"@media(min-width:720px){#sbar .sb{justify-content:center}#sbar button{min-width:92px}}"].join("\n");document.head.appendChild(s);
+var bar=document.createElement("div");bar.id="sbar";bar.hidden=true;var h='<div class="sb">';
+ORD.forEach(function(k){if(keys.indexOf(k)<0)return;h+='<button type="button" data-s="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICO[k]+'"/></svg>'+LB[k]+"</button>"});
+bar.innerHTML=h+"</div>";document.body.appendChild(bar);gC.style.display="none";
+function mark(k){$$("#sbar button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)})}
+var oS=window.SUB;window.SUB=function(k){oS(k);mark(k);var a=$('#sbar [data-s="'+k+'"]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})};
+$$("#sbar button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s);window.scrollTo({top:0,behavior:"smooth"})}});
+var oh=window.show;window.show=function(t){oh(t);bar.hidden=t!=="guide"};mark("faq")}
+
+[guide,spoc,feedback,buildMap,buildContact,bar,subbar,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
