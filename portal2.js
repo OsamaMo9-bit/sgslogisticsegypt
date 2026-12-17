@@ -407,5 +407,18 @@ fb.onclick=function(){cur="fb";show("ref");ap()};rf.onclick=function(){cur="rf";
 var oh=window.show;window.show=function(x){oh(x);if(x==="ref")ap();else rf.classList.remove("on")};
 var st=document.createElement("style");st.textContent="nav .t{overflow-x:auto;scrollbar-width:none}nav .t::-webkit-scrollbar{display:none}nav .t button{flex:1 0 auto;min-width:62px}";document.head.appendChild(st)}
 
-[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,gridnav,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+
+/* Guest mode: browse the platform without signing in; logos go to the main page */
+function guestmode(){var b=document.body,nav=$("nav .t"),scn=$("#scn");if(!nav||!scn)return;
+var s=document.createElement("style");s.textContent=["body.out nav{display:block!important;z-index:60}","body.out:not(.gst) nav{display:none!important}","body.out.gst #scn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}","body.out [data-t=help],body.out [data-t=ref],body.out [data-t=refund]{display:none!important}","#gstB{margin-top:12px;width:100%}","#gstN{margin:8px 2px 0;font-size:14px;opacity:.8}"].join("\n");document.head.appendChild(s);
+var sb=$$("button",scn).filter(function(x){return /^\s*Sign in\s*$/i.test(x.textContent)})[0];
+if(sb){sb.insertAdjacentHTML("afterend",'<button type="button" class="btn g" id="gstB">Continue as a guest</button><p id="gstN">No account needed to read the guide, see the routes map and find our contacts.</p>');
+$("#gstB").onclick=function(){b.classList.add("gst");show("guide")}}
+var hm=$('[data-t="home"]',nav);
+if(hm){hm.onclick=function(){if(b.classList.contains("out")){b.classList.remove("gst");window.scrollTo(0,0)}else show("home")};
+function lab(){var out=b.classList.contains("out");if(!out&&b.classList.contains("gst"))b.classList.remove("gst");var g=out&&b.classList.contains("gst"),w=hm.lastChild;if(w&&w.nodeType===3){var n=g?"Sign in":"Home";if(w.nodeValue!==n)w.nodeValue=n}}
+new MutationObserver(lab).observe(b,{attributes:true,attributeFilter:["class"]});lab()}
+$$('img[src*="sutherland-logo"]').forEach(function(i){var a=i.closest("a");if(a){a.href="index.html";a.removeAttribute("target");a.removeAttribute("rel")}else{i.style.cursor="pointer";i.onclick=function(){location.href="index.html"}}})}
+
+[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,gridnav,guestmode,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
