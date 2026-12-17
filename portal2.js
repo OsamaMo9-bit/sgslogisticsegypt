@@ -381,7 +381,7 @@ SUB("jny")}
 function gridnav(){var gC=$("#gC"),g0=$("#v-guide");if(!gC||!g0)return;
 var D={jny:["M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6","Journey","6 steps"],rid:["M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1","How to ride","Board safely"],spg:["M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9","SPOC","For SPOCs"],ind:["M9 11l3 3 8-8M20 12v7H4V5h10","Quiz","10 questions"],lib:["M7 3h10v18H7zM11 18h2","How to start","Get the app"],pol:["M4 6h16M4 12h16M4 18h10","Trip rules","Do and dont"],com:["M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z","Communicate","Talk to us"],map:["M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z","Map app","Open map"]};
 var s=document.createElement("style");s.textContent=[
-"#sbar{display:none!important}",
+"#sbar,#gC{display:none!important}",
 "#gG{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}",
 "#gG button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:98px;padding:12px 4px;border-radius:24px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--soft);font:inherit;font-size:12px;font-weight:600;line-height:1.15;text-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}",
 "#gG .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(142,209,252,.14);color:var(--sky);transition:background .3s,color .3s}",
