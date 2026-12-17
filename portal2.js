@@ -34,8 +34,8 @@ var css=[
 ".av{width:52px;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--mag);margin-bottom:10px}",
 ".cc.dl{border-color:var(--mag);background:rgba(214,32,110,.12)}@media(min-width:760px){.cc.dl{grid-column:1/-1}}",
 ".tkt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05)}.tkt small{color:var(--soft);display:block}",
-"@media(min-width:900px){.wrap{max-width:1040px}nav .t{max-width:780px}body{font-size:18px}}",
-"@media(min-width:1280px){.wrap{max-width:1180px}}"
+"@media(min-width:720px){.wrap{max-width:900px}nav .t{max-width:760px}body{font-size:18px}.chips{margin-left:0;margin-right:0;padding-left:0;flex-wrap:wrap;overflow:visible}}",
+"@media(min-width:1180px){.wrap{max-width:1140px}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -109,7 +109,7 @@ var ld=$("#tL .lead");if(ld)ld.textContent="Open each lesson, then take the ten 
 var q=$("#tQ");if(q)q.textContent="Start your quiz";
 $$("#gC button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
 var fs=$("#fqS");fs.oninput=function(){var t=fs.value.trim().toLowerCase(),n=0;$$("#fqL details").forEach(function(d){var ok=!t||d.textContent.toLowerCase().indexOf(t)>-1;d.style.display=ok?"":"none";if(ok)n++;if(t&&ok)d.open=true;if(!t)d.open=false});$("#fqN").hidden=n>0};
-if(lib){var h3=$("h3",lib);if(h3){h3.textContent="How to start";var lead=$(".lead",lib);if(lead)lead.textContent="Scan, install, sign in. Tap a code to open the download.";h3.insertAdjacentHTML("afterend",scene("start")+'<div class="qrs">'+qc("ios","iPhone","SMT Employee on the App Store","Open the App Store")+qc("and","Android","SMT Employee on Google Play","Open Google Play")+qc("site","This portal","SGS Logistics Egypt","Open the portal")+"</div>")}}
+if(lib){var h3=$("h3",lib);if(h3){h3.textContent="How to start";var lead=$(".lead",lib);if(lead)lead.textContent="Scan, install, sign in. Tap a code to open the download.";(lead||h3).insertAdjacentHTML("afterend",scene("start")+'<div class="qrs">'+qc("ios","iPhone","SMT Employee on the App Store","Open the App Store")+qc("and","Android","SMT Employee on Google Play","Open Google Play")+qc("site","This portal","SGS Logistics Egypt","Open the portal")+"</div>")}}
 }
 
 /* Feedback tickets and refund */
@@ -168,7 +168,7 @@ function fit(P,W,H,pad){var la=P.map(function(p){return p[0]}),ln=P.map(function
 var hue=function(i){return "hsl("+((i*37)%360)+",85%,62%)"};
 function cairoSVG(sel){var W=640,H=460,P=[];CR.forEach(function(r){r[2].forEach(function(s){P.push([s[2],s[3]])})});var f=fit(P,W,H,34),o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Map of the Cairo pickup points and routes"><rect width="'+W+'" height="'+H+'" fill="#070a1c"/>';
 for(var g=1;g<8;g++)o+='<line x1="'+g*80+'" y1="0" x2="'+g*80+'" y2="'+H+'" stroke="#fff" opacity=".04"/>';
-CR.forEach(function(r,i){var on=sel===null||sel===i,c=hue(i),pts=r[2].map(function(s){return f([s[2],s[3]])}),op=on?1:.14;
+CR.forEach(function(r,i){var on=sel===null||sel===i,c=hue(i),pts=r[2].map(function(s){return f([s[2],s[3]])}),op=on?1:.2;
 if(pts.length>1)o+='<polyline points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+(sel===i?3.5:2)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(sel===i?"":"6 5")+'" opacity="'+op+'"/>';
 r[2].forEach(function(s,j){var p=pts[j];o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel===i?6.5:5)+'" fill="'+(s[4]?c:"#070a1c")+'" stroke="'+c+'" stroke-width="2" opacity="'+op+'"/>'});
 if(on&&pts[0])o+='<text x="'+(pts[0][0]+8).toFixed(1)+'" y="'+(pts[0][1]-8).toFixed(1)+'" fill="#fff" font-size="12" font-weight="700" font-family="Inter,sans-serif" opacity="'+(sel===i?1:.75)+'">'+E(r[0])+'</text>'});
