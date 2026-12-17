@@ -570,5 +570,5 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script src="bg.js" defer></script>
-<script src="portal2.js?v=1"></script>
+<script src="portal2.js?v=2"></script>
 </body></html>
