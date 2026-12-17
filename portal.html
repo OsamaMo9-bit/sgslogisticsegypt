@@ -254,7 +254,8 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
 .lv{display:none;margin-top:18px}.lv.on{display:block;animation:svin .5s var(--ease) both}
-</style></head>
+</style><link rel="stylesheet" href="theme.css">
+</head>
 <body class="out">
 <div id="scn" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1C52"/><stop offset=".45" stop-color="#7A2468"/><stop offset=".75" stop-color="#D6206E"/><stop offset="1" stop-color="#F59E6C"/></linearGradient>
@@ -568,4 +569,5 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 </script>
 <style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
+<script src="bg.js" defer></script>
 </body></html>
