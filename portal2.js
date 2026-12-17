@@ -376,5 +376,36 @@ var sb=$('[data-t="spoc"]',t);
 sb.onclick=function(){show("guide");SUB("spg");window.scrollTo({top:0,behavior:"smooth"})};
 var oS=window.SUB;window.SUB=function(k){oS(k);sb.classList.toggle("on",k==="spg");if(k==="spg")gd.classList.remove("on");else if(!document.getElementById("v-guide").hidden&&document.getElementById("v-guide").classList.contains("on"))gd.classList.add("on")};
 SUB("jny")}
-[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+
+/* Guide card grid replaces the second bar; Refund gets its own main-bar button */
+function gridnav(){var gC=$("#gC"),g0=$("#v-guide");if(!gC||!g0)return;
+var D={jny:["M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6","Journey","6 steps"],rid:["M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1","How to ride","Board safely"],spg:["M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9","SPOC","For SPOCs"],ind:["M9 11l3 3 8-8M20 12v7H4V5h10","Quiz","10 questions"],lib:["M7 3h10v18H7zM11 18h2","How to start","Get the app"],pol:["M4 6h16M4 12h16M4 18h10","Trip rules","Do and dont"],com:["M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z","Communicate","Talk to us"],map:["M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z","Map app","Open map"]};
+var s=document.createElement("style");s.textContent=[
+"#sbar{display:none!important}",
+"#gG{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}",
+"#gG button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:98px;padding:12px 4px;border-radius:24px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--soft);font:inherit;font-size:12px;font-weight:600;line-height:1.15;text-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}",
+"#gG .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgba(142,209,252,.14);color:var(--sky);transition:background .3s,color .3s}",
+"#gG svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
+"#gG small{display:none;font-weight:400;opacity:.75;font-size:12px}",
+"#gG button.on{background:rgba(214,32,110,.16);border-color:rgba(214,32,110,.7);color:#fff;transform:translateY(-3px);box-shadow:0 12px 30px rgba(214,32,110,.4)}",
+"#gG button.on .ic{background:linear-gradient(160deg,#D6206E,#7a2a8f);color:#fff}",
+"#gG button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}",
+"@media(min-width:720px){#gG{gap:14px}#gG button{min-height:124px;font-size:14px}#gG small{display:block}#gG .ic{width:56px;height:56px}#gG svg{width:30px;height:30px}}"].join("\n");document.head.appendChild(s);
+var keys=$$("#gC button").map(function(b){return b.dataset.s}),g=document.createElement("div");g.id="gG";g.setAttribute("role","tablist");
+g.innerHTML=Object.keys(D).filter(function(k){return keys.indexOf(k)>-1}).map(function(k){return '<button type="button" data-s="'+k+'"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+D[k][0]+'"/></svg></span>'+D[k][1]+"<small>"+D[k][2]+"</small></button>"}).join("");
+gC.insertAdjacentElement("beforebegin",g);
+function mk(k){$$("#gG button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)})}
+$$("#gG button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
+var oS=window.SUB;window.SUB=function(k){oS(k);mk(k)};mk("jny");
+var t=$("nav .t"),fb=$('[data-t="ref"]',t),cur="fb";if(!fb)return;
+fb.insertAdjacentHTML("afterend",'<button data-t="refund"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM14.5 9.5c-.6-.8-1.5-1-2.5-1-1.4 0-2.3.7-2.3 1.7 0 2.3 5 1.1 5 3.4 0 1-1 1.8-2.7 1.8-1.1 0-2-.4-2.6-1.2M12 6.5v1.8M12 15.7v1.8"/></svg>Refund</button>');
+var rf=$('[data-t="refund"]',t),fc=$("#fbC");if(fc)fc.style.display="none";
+function ap(){var h=$("#v-ref h2");if(h)h.textContent=cur==="rf"?"Refund":"Feedback";
+$$("#fbC button").forEach(function(b){if(new RegExp("^"+(cur==="rf"?"Refund":"Feedback")).test(b.textContent.trim()))b.click()});
+var on=document.getElementById("v-ref").classList.contains("on");fb.classList.toggle("on",on&&cur==="fb");rf.classList.toggle("on",on&&cur==="rf")}
+fb.onclick=function(){cur="fb";show("ref");ap()};rf.onclick=function(){cur="rf";show("ref");ap()};
+var oh=window.show;window.show=function(x){oh(x);if(x==="ref")ap();else rf.classList.remove("on")};
+var st=document.createElement("style");st.textContent="nav .t{overflow-x:auto;scrollbar-width:none}nav .t::-webkit-scrollbar{display:none}nav .t button{flex:1 0 auto;min-width:62px}";document.head.appendChild(st)}
+
+[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,gridnav,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
