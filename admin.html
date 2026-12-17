@@ -86,7 +86,8 @@ button{font:inherit;cursor:pointer}
 .mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
-</style></head><body><div class="w">
+</style><link rel="stylesheet" href="theme.css">
+</head><body><div class="w">
 <div class="top"><span style="display:flex;align-items:center;gap:14px"><a href="https://www.sutherlandglobal.com/" target="_blank" rel="noopener" aria-label="Sutherland"><img class="hl" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="169" height="26" onerror="this.replaceWith(document.createTextNode('SUTHERLAND'))"></a><b>ADMIN</b></span><button class="b g hide" id="so">Sign out</button></div>
 
 <section id="in"><h1>Admin sign in</h1>
@@ -147,4 +148,5 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 </script>
 <style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
+<script src="bg.js" defer></script>
 </body></html>
