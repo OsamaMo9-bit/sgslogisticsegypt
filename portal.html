@@ -253,6 +253,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 .mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
+.lv{display:none;margin-top:18px}.lv.on{display:block;animation:svin .5s var(--ease) both}
 </style></head>
 <body class="out">
 <div id="scn" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -323,7 +324,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <section class="view" id="v-guide">
 <p class="eye">Transport Level Up</p>
 <h2>Your guide to <b>every ride</b></h2>
-<div class="chips" id="gC"><button data-s="ind" class="on">Policy</button><button data-s="jny">Journey</button><button data-s="rid">How to ride</button><button data-s="com">Communicate</button><button data-s="pol">Trip rules</button><button data-s="map">Map</button></div>
+<div class="chips" id="gC"><button data-s="ind" class="on">Policy</button><button data-s="jny">Journey</button><button data-s="rid">How to ride</button><button data-s="com">Communicate</button><button data-s="pol">Trip rules</button><button data-s="map">Map</button><button data-s="lib">Library</button></div>
 
 <div class="sv on" id="sv-ind">
 <div id="tL">
@@ -365,6 +366,43 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="row"><a class="btn" href="tel:01000094944">Call the hotline</a><button class="btn g" id="gH">Message the team</button></div></div>
 
 <div class="sv" id="sv-map"><h3>Map app</h3><p class="lead" style="font-size:16px">Routes, offices, live traffic and emergency help now live in their own app.</p><a class="btn" href="map.html">Open the Map app</a></div>
+
+<div class="sv" id="sv-lib"><h3>Library</h3><p class="lead" style="font-size:16px">Everything you need to install and use the transport app.</p>
+<div class="chips" id="lC"><button data-l="ins" class="on">Install the app</button><button data-l="run">How the app runs</button><button data-l="use">Use the site</button><button data-l="new">What is new</button></div>
+<div class="lv on" id="lv-ins"><p class="tg">No store download needed</p>
+<div class="gh"><b>It is a web app</b><span>You add it to your phone's home screen. It opens full screen like an app, and updates itself.</span></div>
+<p class="tg">Android, Chrome</p>
+<div class="gh"><b>1. Open the link</b><span>Go to is.gd/sgslogisticsegypt in Chrome.</span></div>
+<div class="gh"><b>2. Open the menu</b><span>Tap the three dots at the top right.</span></div>
+<div class="gh"><b>3. Add to home screen</b><span>Tap Add to Home screen (or Install app if you see it), then Add.</span></div>
+<p class="tg">iPhone, Safari</p>
+<div class="gh"><b>1. Open the link in Safari</b><span>Go to is.gd/sgslogisticsegypt. Other browsers cannot add it to the home screen.</span></div>
+<div class="gh"><b>2. Tap Share</b><span>It is the square with an arrow at the bottom.</span></div>
+<div class="gh"><b>3. Add to Home Screen</b><span>Scroll down, tap Add to Home Screen, then Add.</span></div>
+<p class="warn"><b>Never share your PIN.</b> Sign out on a shared phone.</p></div>
+<div class="lv" id="lv-run"><p class="tg">Sign in</p>
+<div class="gh"><b>Employee ID and PIN</b><span>Use them every time you sign in. Never share your PIN with anyone.</span></div>
+<p class="tg">The four tabs at the bottom</p>
+<div class="gh"><b>Home</b><span>Your starting point and shortcuts.</span></div>
+<div class="gh"><b>Guide</b><span>Policy, Journey, How to ride, Communicate, Trip rules, Map and this Library.</span></div>
+<div class="gh"><b>Refund</b><span>Late cab or no cab came? Send the trip within 7 days.</span></div>
+<div class="gh"><b>Help</b><span>Message the Logistics team and attach a photo. For anything urgent, call 01000094944.</span></div>
+<p class="tg">Map app</p>
+<div class="gh"><b>Routes, offices, traffic, emergency</b><span>Open it from the Guide, or from the Map app button on the home page.</span></div></div>
+<div class="lv" id="lv-use"><p class="tg">The three doors</p>
+<div class="gh"><b>Employee sign in</b><span>Your portal: guide, refunds and help.</span></div>
+<div class="gh"><b>Admin sign in</b><span>For the Logistics team only.</span></div>
+<div class="gh"><b>Map app</b><span>See the routes and pickup points, then open Cairo or Alexandria from above.</span></div>
+<p class="tg">Need a person</p>
+<div class="gh"><b>Contact</b><span>The footer Contact button shows the hotline 01000094944 and the Smart ticket button.</span></div>
+<div class="gh"><b>Egypt Logistics Team</b><span>Who we are and what we run for you.</span></div></div>
+<div class="lv" id="lv-new"><p class="tg">New in this version</p>
+<div class="gh"><b>Policy explainer</b><span>A short animated walk through the transport policy, then the quiz.</span></div>
+<div class="gh"><b>Map app</b><span>Routes with pickup and drop-off points, offices, live traffic and emergency help.</span></div>
+<div class="gh"><b>Dot map of Egypt</b><span>Tap Zoom into Egypt on the home page, then Cairo or Alexandria to see the city from above.</span></div>
+<div class="gh"><b>Smart ticket</b><span>Raise a request from the Contact button.</span></div>
+<div class="gh"><b>This Library</b><span>Install steps and how to use the app.</span></div></div>
+</div>
 
 <div class="sv" id="sv-pol"><h3>Trip rules</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
 <p class="tg">In the car, not allowed</p>
@@ -520,5 +558,8 @@ function close(){mo.classList.remove("on");setTimeout(function(){mo.hidden=true}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b){open(b.dataset.p);return}if(e.target===mo||e.target.closest(".mx"))close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)close()});
 })();
+</script>
+<script>
+(function(){var c=document.getElementById('lC');if(!c)return;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-l');c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.lv').forEach(function(v){v.classList.toggle('on',v.id==='lv-'+k)})})})();
 </script>
 </body></html>
