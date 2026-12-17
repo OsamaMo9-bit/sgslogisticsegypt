@@ -409,16 +409,41 @@ var st=document.createElement("style");st.textContent="nav .t{overflow-x:auto;sc
 
 
 /* Guest mode: browse the platform without signing in; logos go to the main page */
-function guestmode(){var b=document.body,nav=$("nav .t"),scn=$("#scn");if(!nav||!scn)return;
-var s=document.createElement("style");s.textContent=["body.out nav{display:block!important;z-index:60}","body.out:not(.gst) nav{display:none!important}","body.out.gst #scn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}","body.out [data-t=help],body.out [data-t=ref],body.out [data-t=refund]{display:none!important}","#gstB{margin-top:12px;width:100%}","#gstN{margin:8px 2px 0;font-size:14px;opacity:.8}"].join("\n");document.head.appendChild(s);
-var sb=$$("button",scn).filter(function(x){return /^\s*Sign in\s*$/i.test(x.textContent)})[0];
+function guestmode(){var b=document.body,nav=$("nav .t"),scn=$("#scn");if(!nav)return;
+var s=document.createElement("style");s.textContent=["body.out nav{display:block!important;z-index:60}","body.out [data-t=help],body.out [data-t=ref],body.out [data-t=refund]{display:none!important}","#gstB{margin-top:12px;width:100%}","#gstN{margin:8px 2px 0;font-size:14px;opacity:.8}"].join("\n");document.head.appendChild(s);
+var sb=$("#ba");
 if(sb){sb.insertAdjacentHTML("afterend",'<button type="button" class="btn g" id="gstB">Continue as a guest</button><p id="gstN">No account needed to read the guide, see the routes map and find our contacts.</p>');
 $("#gstB").onclick=function(){b.classList.add("gst");show("guide")}}
 var hm=$('[data-t="home"]',nav);
-if(hm){hm.onclick=function(){if(b.classList.contains("out")){b.classList.remove("gst");window.scrollTo(0,0)}else show("home")};
-function lab(){var out=b.classList.contains("out");if(!out&&b.classList.contains("gst"))b.classList.remove("gst");var g=out&&b.classList.contains("gst"),w=hm.lastChild;if(w&&w.nodeType===3){var n=g?"Sign in":"Home";if(w.nodeValue!==n)w.nodeValue=n}}
+if(hm){hm.onclick=function(){if(b.classList.contains("out"))show("auth");else show("home")};
+function lab(){var out=b.classList.contains("out");if(!out&&b.classList.contains("gst"))b.classList.remove("gst");var g=out,w=hm.lastChild;if(w&&w.nodeType===3){var n=g?"Sign in":"Home";if(w.nodeValue!==n)w.nodeValue=n}}
 new MutationObserver(lab).observe(b,{attributes:true,attributeFilter:["class"]});lab()}
 $$('img[src*="sutherland-logo"]').forEach(function(i){var a=i.closest("a");if(a){a.href="index.html";a.removeAttribute("target");a.removeAttribute("rel")}else{i.style.cursor="pointer";i.onclick=function(){location.href="index.html"}}})}
 
-[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,gridnav,guestmode,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+
+/* Our offices on the Contact tab: each card opens the real location */
+function offices(){var cg=$("#v-contact .cg");if(!cg)return;
+var OF=[["Cairo TAW office","64 Banks Center St, New Cairo 1, Cairo","Cairo","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("64 Banks Center St, New Cairo 1, Cairo, Egypt")],
+["Alexandria Matajer office","Matajer Mall, 51 Mohamed Fawzy Moaz St, Smouha, Alexandria","Alexandria","https://maps.app.goo.gl/mx8UoaSUcmfL6NiEA"],
+["Alexandria Post Office site","7th floor, Main Post Building, 1 Mahmoud Said St, Mahatet Misr, Shohada Square, Alexandria","Alexandria","https://maps.app.goo.gl/wG6JqMgXdJa2YB4UA"]];
+var s=document.createElement("style");s.textContent=[
+".ofs{margin:26px 0 8px}.ofs h3{margin:0 0 4px}.ofg{display:grid;gap:14px;grid-template-columns:1fr;margin-top:12px}",
+"@media(min-width:720px){.ofg{grid-template-columns:repeat(3,1fr)}}",
+".of{position:relative;display:block;overflow:hidden;padding:18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}",
+".of:hover,.of:focus-visible{transform:translateY(-4px);border-color:rgba(214,32,110,.7);box-shadow:0 14px 34px rgba(214,32,110,.3)}",
+".of:focus-visible{outline:3px solid var(--sky);outline-offset:2px}",
+".of .pn{position:relative;height:84px;margin-bottom:10px;border-radius:16px;background:radial-gradient(circle,rgba(142,209,252,.18) 1.2px,transparent 1.6px) 0 0/12px 12px,rgba(15,14,45,.6);display:grid;place-items:center;overflow:hidden}",
+".of .pn i{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid #D6206E;opacity:0;animation:ofr 2.4s ease-out infinite}.of .pn i+i{animation-delay:1.2s}",
+"@keyframes ofr{0%{transform:scale(.4);opacity:.9}100%{transform:scale(5);opacity:0}}",
+".of svg.pin{position:relative;width:34px;height:34px;fill:#D6206E;stroke:#fff;stroke-width:1.6;animation:ofb 2.4s ease-in-out infinite}",
+"@keyframes ofb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}",
+".of.go svg.pin{animation:ofd .6s cubic-bezier(.34,1.56,.64,1)}@keyframes ofd{0%{transform:translateY(-40px) scale(.6)}100%{transform:none}}",
+".of b{display:block;font-size:17px;color:var(--ink)}.of span.ad{display:block;margin:6px 0 12px;font-size:14px;opacity:.8}.of span.go2{font-weight:700;color:var(--sky)}",
+"@media(prefers-reduced-motion:reduce){.of .pn i,.of svg.pin{animation:none}}"].join("\n");document.head.appendChild(s);
+var h='<div class="ofs"><h3>Our offices</h3><p class="lead" style="font-size:16px">Tap an office to open its real location in Google Maps.</p><div class="ofg">';
+OF.forEach(function(x){h+='<a class="of" href="'+x[3]+'" target="_blank" rel="noopener" aria-label="Open '+x[0]+' in Google Maps"><div class="pn"><i></i><i></i><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4" fill="#fff" stroke="none"/></svg></div><b>'+x[0]+'</b><span class="ad">'+x[1]+'</span><span class="go2">Open in Google Maps</span></a>'});
+cg.insertAdjacentHTML("afterend",h+"</div></div>");
+$$(".of").forEach(function(a){a.addEventListener("click",function(){a.classList.remove("go");void a.offsetWidth;a.classList.add("go")})})}
+
+[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,gridnav,guestmode,offices,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
