@@ -312,5 +312,22 @@ $("#gsg").onclick=function(e){e.preventDefault();SUB("spg")};$("#gsf").onclick=f
 var w=document.createTreeWalker($("#v-guide"),NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/\bSE (\+|plus)/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\bSE (\+|plus)/g,"SL $1")}
 }
 
-[guide,spoc,feedback,buildMap,buildContact,bar].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+
+/* Click motion: ripple on press, staggered reveal when a tab opens */
+function motion(){
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;
+var s=document.createElement("style");s.textContent=[
+".rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:rip .65s ease-out forwards}",
+"@keyframes rip{to{transform:scale(1);opacity:0}}",
+"@keyframes tin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}",
+".tin{animation:tin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}",
+"#gC button,nav button,.btn,.rb,.qc,.seg button{position:relative;overflow:hidden}",
+"nav button.on svg{animation:navp .5s cubic-bezier(.34,1.56,.64,1)}@keyframes navp{from{transform:scale(.6) translateY(4px)}to{transform:none}}"].join("\n");document.head.appendChild(s);
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("#gC button,#lC button,#fbC button,#mpC button,nav button,.btn,.rb,.seg button,.qc");if(!b)return;
+var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,x=document.createElement("span");x.className="rip";x.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";b.appendChild(x);setTimeout(function(){x.remove()},700)},true);
+function reveal(){var roots=[".view.on",".sv.on",".lv.on","#pf","#pr","#mpB"].map(function(q){return $$(q)}).reduce(function(a,b){return a.concat(b)},[]);
+roots.forEach(function(r){if(r.offsetParent===null)return;[].slice.call(r.children).slice(0,14).forEach(function(ch,i){ch.style.setProperty("--i",i);ch.classList.remove("tin");void ch.offsetWidth;ch.classList.add("tin")})})}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#gC button,#lC button,#fbC button,#mpC button,nav button"))setTimeout(reveal,30)},true)}
+
+[guide,spoc,feedback,buildMap,buildContact,bar,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
