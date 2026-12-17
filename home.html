@@ -125,11 +125,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .gp:hover{background:rgba(30,28,80,.9)}
 .footer-cols a,.footer-cols button{min-height:44px;display:flex;align-items:center;margin:0}
 .nav-links a{padding:12px 4px}
+.ae{display:none;position:fixed;inset:0;z-index:60;background:#04060f;flex-direction:column}body.aerial .ae{display:flex}body.aerial .gc,body.aerial .zc{display:none}.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap;background:rgba(14,14,44,.9);border-bottom:1px solid var(--line-strong)}.ah b{font-size:18px}.ah div{display:flex;gap:8px;flex-wrap:wrap}.ae iframe{flex:1;border:0;width:100%;background:#0a0a22}
 </style></head>
 <body>
 <a class="skip" href="#features">Skip to content</a>
 <div class="gc"><button class="gp" id="gz" type="button" aria-pressed="false">Zoom into Egypt</button><button class="gp" id="gp" type="button" aria-pressed="false">Pause motion</button></div>
-<div class="zc" id="zc" role="region" aria-label="Egypt map zoomed to Cairo and Alexandria"><b>Cairo and Alexandria</b><span>Main road corridors, schematic view. Tap the map to zoom out.</span><div class="za"><a class="btn btn-primary" href="map.html">Open the Map app</a><button class="btn btn-outline" id="zo" type="button">Zoom out</button></div></div>
+<div class="zc" id="zc" role="region" aria-label="Egypt map zoomed to Cairo and Alexandria"><b>Cairo and Alexandria</b><span>Tap Cairo or Alexandria on the map, or a button, for the view from above.</span><div class="za"><button class="btn btn-primary" type="button" data-city="0">Cairo from above</button><button class="btn btn-primary" type="button" data-city="1">Alexandria from above</button><a class="btn btn-outline" href="map.html">Open the Map app</a><button class="btn btn-outline" id="zo" type="button">Zoom out</button></div></div>
 <canvas class="planet-canvas" id="planet" aria-hidden="true"></canvas>
 <div class="page" id="top">
 <header class="hero">
@@ -174,6 +175,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 </section>
 </div>
 
+<div class="ae" id="ae" role="dialog" aria-modal="true" aria-label="City seen from above"><div class="ah"><b id="at"></b><div><a id="ao" class="btn btn-outline" target="_blank" rel="noopener" href="#">Open in Google Maps</a><button class="btn btn-primary" id="ax" type="button">Back to map</button></div></div><iframe id="af" title="Satellite view of the city" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 <div class="mo" id="mo" hidden><div class="mc" role="dialog" aria-modal="true" aria-label="Details"><button class="mx" aria-label="Close" type="button">&times;</button><div id="mb"></div></div></div>
 
 <script>
@@ -248,10 +250,10 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden)return;var d
  var k=Math.min(1,dt*(zoomed?3:4));cam.lon+=(tl-cam.lon)*k;cam.lat+=(tt-cam.lat)*k;cam.z=Math.exp(Math.log(cam.z)+(Math.log(tz)-Math.log(cam.z))*k);cam.ox+=(tx-cam.ox)*k;cam.oy+=(ty-cam.oy)*k;
  draw()}
 requestAnimationFrame(frame);
-var gz=document.getElementById('gz'),zo=document.getElementById('zo');
+var gz=document.getElementById('gz'),zo=document.getElementById('zo');var AE=[['Cairo','Cairo,Egypt','Cairo+Egypt'],['Alexandria','Alexandria,Egypt','Alexandria+Egypt']],aeLast=null;function openAe(i){aeLast=document.activeElement;document.getElementById('at').textContent=AE[i][0]+' from above';document.getElementById('af').src='https://www.google.com/maps?q='+AE[i][1]+'&t=k&z=12&output=embed';document.getElementById('ao').href='https://www.google.com/maps/search/?api=1&query='+AE[i][2];document.body.classList.add('aerial');setTimeout(function(){document.getElementById('ax').focus()},60)}function closeAe(){document.body.classList.remove('aerial');document.getElementById('af').src='about:blank';if(aeLast&&aeLast.focus)aeLast.focus()}document.getElementById('ax').addEventListener('click',closeAe);document.querySelectorAll('[data-city]').forEach(function(b){b.addEventListener('click',function(){openAe(+b.getAttribute('data-city'))})});
 function setZoom(on){zoomed=on;document.body.classList.toggle('zoomed',on);cv.style.pointerEvents=on?'auto':'none';gz.setAttribute('aria-pressed',on?'true':'false');gz.textContent=on?'Zoom out':'Zoom into Egypt';setTimeout(function(){(on?zo:gz).focus()},60)}
-gz.addEventListener('click',function(){setZoom(!zoomed)});zo.addEventListener('click',function(){setZoom(false)});cv.addEventListener('click',function(){if(zoomed)setZoom(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&zoomed&&document.getElementById('mo').hidden)setZoom(false)});
+gz.addEventListener('click',function(){setZoom(!zoomed)});zo.addEventListener('click',function(){setZoom(false)});cv.addEventListener('click',function(e){if(!zoomed)return;for(var i=0;i<CITIES.length;i++){var p=P(CITIES[i][1],CITIES[i][2]);if(Math.hypot(e.clientX-p[0],e.clientY-p[1])<40){openAe(i);return}}setZoom(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('aerial')){closeAe();return}if(e.key==='Escape'&&zoomed&&document.getElementById('mo').hidden)setZoom(false)});
 document.addEventListener('click',function(e){if(zoomed)return;var t=e.target;if(t.closest&&t.closest('button,a'))return;var c=typeof t.className==='string'?t.className:'';if(t===document.body||/(^|\s)(page|hero|section|hero-inner|section-head|showcase-grid|feature-grid|logos|logos-row|cta)(\s|$)/.test(c))setZoom(true)});
 })();
 </script>
