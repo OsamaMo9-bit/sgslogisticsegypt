@@ -333,7 +333,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 /* Second bottom bar for the Guide, and new tab shapes */
 function subbar(){var gC=$("#gC");if(!gC)return;
 var ICO={faq:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",ind:"M9 11l3 3 8-8M20 12v7H4V5h10",jny:"M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6",rid:"M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1",spg:"M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9",spf:"M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1-1.5 2.2M12 17h.01",lib:"M7 3h10v18H7zM11 18h2",pol:"M4 6h16M4 12h16M4 18h10",com:"M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z",map:"M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12a2 2 0 100-4 2 2 0 000 4z"};
-var LB={faq:"Policy",ind:"Quiz",jny:"Journey",rid:"How to ride",spg:"SPOC",spf:"SPOC FAQ",lib:"How to start",pol:"Trip rules",com:"Communicate",map:"Map app"},ORD=["faq","jny","rid","spg","ind","spf","lib","pol","com","map"];
+var LB={faq:"Policy",ind:"Quiz",jny:"Journey",rid:"How to ride",spg:"SPOC",spf:"SPOC FAQ",lib:"How to start",pol:"Trip rules",com:"Communicate",map:"Map app"},ORD=["jny","rid","spg","ind","lib","pol","com","map"];
 var keys=$$("#gC button").map(function(b){return b.dataset.s});
 var s=document.createElement("style");s.textContent=[
 "#sbar{position:fixed;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 78px);z-index:5;display:flex;justify-content:center;padding:0 14px;pointer-events:none}",
@@ -355,7 +355,26 @@ bar.innerHTML=h+"</div>";document.body.appendChild(bar);gC.style.display="none";
 function mark(k){$$("#sbar button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)})}
 var oS=window.SUB;window.SUB=function(k){oS(k);mark(k);var a=$('#sbar [data-s="'+k+'"]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})};
 $$("#sbar button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s);window.scrollTo({top:0,behavior:"smooth"})}});
-var oh=window.show;window.show=function(t){oh(t);bar.hidden=t!=="guide"};mark("faq")}
+var oh=window.show;window.show=function(t){oh(t);bar.hidden=t!=="guide"};mark("jny")}
 
-[guide,spoc,feedback,buildMap,buildContact,bar,subbar,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
+/* FAQ moved to Help, SPOC button in main bar, Map opens the Map app */
+function relocate(){
+var v=$("#v-help"),cH=$("#cH"),f=$("#sv-faq"),sp=$("#sv-spf");if(!v||!cH)return;
+var s=document.createElement("style");s.textContent=".hp{display:none}.hp.on{display:block}#hC{margin:10px 0 14px}nav .t button{min-width:0;padding-left:2px;padding-right:2px;font-size:10.5px}";document.head.appendChild(s);
+var comp=$(".comp",v),cm=$("#cM"),lead=$(".lead",v);
+var pc=document.createElement("div");pc.id="hpC";pc.className="hp on";pc.appendChild(cH);pc.appendChild(comp);pc.appendChild(cm);
+var ch=document.createElement("div");ch.className="chips";ch.id="hC";
+var P=[["hpC","Message us"],["sv-faq","Policy FAQ"],["sv-spf","SPOC FAQ"]];
+ch.innerHTML=P.map(function(p,i){return '<button type="button" data-h="'+p[0]+'"'+(i?"":' class="on"')+">"+p[1]+"</button>"}).join("");
+lead.insertAdjacentElement("afterend",ch);ch.insertAdjacentElement("afterend",pc);
+[f,sp].forEach(function(e){if(e){e.className="hp";v.appendChild(e)}});
+$$("#hC button").forEach(function(b){b.onclick=function(){$$("#hC button").forEach(function(x){x.classList.toggle("on",x===b)});P.forEach(function(p){var e=document.getElementById(p[0]);if(e)e.classList.toggle("on",p[0]===b.dataset.h)})}});
+var t=$("nav .t"),mp=$('[data-t="map"]',t),gd=$('[data-t="guide"]',t);
+if(mp)mp.onclick=function(){location.href="map.html"};
+gd.insertAdjacentHTML("afterend",'<button data-t="spoc"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOC</button>');
+var sb=$('[data-t="spoc"]',t);
+sb.onclick=function(){show("guide");SUB("spg");window.scrollTo({top:0,behavior:"smooth"})};
+var oS=window.SUB;window.SUB=function(k){oS(k);sb.classList.toggle("on",k==="spg");if(k==="spg")gd.classList.remove("on");else if(!document.getElementById("v-guide").hidden&&document.getElementById("v-guide").classList.contains("on"))gd.classList.add("on")};
+SUB("jny")}
+[guide,spoc,feedback,buildMap,buildContact,bar,subbar,relocate,motion].forEach(function(fn){try{fn()}catch(e){console.error("portal2",fn.name,e)}});
 })();
