@@ -351,7 +351,7 @@ var s=document.createElement("style");s.textContent=[
 "@media(min-width:720px){#sbar .sb{justify-content:center}#sbar button{min-width:92px}}"].join("\n");document.head.appendChild(s);
 var bar=document.createElement("div");bar.id="sbar";bar.hidden=true;var h='<div class="sb">';
 ORD.forEach(function(k){if(keys.indexOf(k)<0)return;h+='<button type="button" data-s="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICO[k]+'"/></svg>'+LB[k]+"</button>"});
-bar.innerHTML=h+"</div>";document.body.appendChild(bar);gC.style.display="none";
+bar.innerHTML=h+"</div>";$$("#gC [data-s=\"faq\"],#gC [data-s=\"spf\"]").forEach(function(b){b.style.display="none"});
 function mark(k){$$("#sbar button").forEach(function(b){b.classList.toggle("on",b.dataset.s===k)})}
 var oS=window.SUB;window.SUB=function(k){oS(k);mark(k);var a=$('#sbar [data-s="'+k+'"]');if(a&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})};
 $$("#sbar button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s);window.scrollTo({top:0,behavior:"smooth"})}});
