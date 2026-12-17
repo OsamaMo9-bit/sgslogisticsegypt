@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--card:rgba(16,15,52,.72);--line:rgba(160,170,230,.24);--ink:#f3f6ff;--soft:#b4b9db}
+html{background:#04060f}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;background:transparent !important}
+#bgm{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.55}
+#scn,.scene{display:none !important}
+h1,h2,h3{letter-spacing:-.03em;font-weight:800}
+.btn,button{font-family:inherit}
