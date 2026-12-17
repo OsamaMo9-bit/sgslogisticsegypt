@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGS Logistics Egypt</title>
+<style>
+:root{--navy:#16143F;--deep:#0F0E2D;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#2A2268 0%,var(--navy) 45%,var(--deep) 100%)}
+.bg .l{position:absolute;will-change:transform;transition:transform .25s ease-out}
+.blob{border-radius:50%;filter:blur(70px);opacity:.55}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#A51E59}
+.b2{width:38vmax;height:38vmax;right:-10vmax;top:18vh;background:#3D78B8}
+.b3{width:30vmax;height:30vmax;left:30vw;bottom:-14vmax;background:#5B2266}
+.route{inset:0;width:100%;height:100%}
+.route path{fill:none;stroke:var(--sky);stroke-opacity:.35;stroke-width:2;stroke-dasharray:6 14;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+nav{display:none}
+nav b{font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+nav .links{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+nav .links a{text-decoration:none}nav .links a:hover{color:#fff}
+@media (max-width:640px){nav .links{display:none}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.wmk{display:flex;justify-content:center;padding:24px 16px 36px}
+.wmk img{width:min(220px,50vw);height:auto;opacity:.85}
+.hero{padding:72px max(16px,4vw) 56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1.02;font-weight:700}
+.hero h1 span{background:linear-gradient(90deg,var(--sky),#fff 45%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(18px,2.2vw,26px);color:var(--soft);max-width:640px}
+.doors{display:flex;gap:clamp(20px,5vw,72px);margin-top:28px;flex-wrap:wrap;justify-content:center}
+.door{position:relative;width:clamp(210px,30vw,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.door::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g)}
+.door::after{content:"";position:absolute;inset:-30%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.28),transparent 30%);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.door:hover,.door:focus-visible{transform:scale(1.06);box-shadow:0 40px 100px rgba(214,32,110,.35)}
+.door:active{transform:scale(.97)}
+.door .in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px}
+.door svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door strong{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.01em}
+.door small{font-size:14px;opacity:.9}
+.door.emp{--g:linear-gradient(145deg,#D6206E,#7A1E73)}
+.door.adm{--g:linear-gradient(145deg,#3D78B8,#1D2A6B)}
+.hint{font-size:14px;color:var(--soft)}
+.inst{padding:56px max(16px,4vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.inst h2{font-size:clamp(30px,4vw,44px)}.lead2{color:var(--soft);font-size:18px}
+.icards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:min(960px,100%);margin-top:14px}
+.ic{background:rgba(30,27,82,.7);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ic b{font-size:20px}.ic span{color:var(--soft);font-size:16px}
+.logo{display:block;margin:0 auto 22px;width:min(230px,56vw);height:auto;animation:lgin 1.1s cubic-bezier(.2,.8,.2,1) both}@keyframes lgin{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+
+.sf{width:min(760px,92vw);margin:0 auto;padding:34px 0 30px;border-top:1px solid rgba(255,255,255,.18);text-align:center}
+.sf img{height:24px;width:auto;opacity:.95}
+.sf .sl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px}
+.sf a{color:#F7F6FB;text-decoration:none;font-size:15px;font-weight:600;transition:color .25s}
+.sf a:hover{color:#8ED1FC}
+.sf .sg a{font-weight:400;font-size:13px;color:#C9C6E6}
+.sf small{display:block;margin-top:18px;color:#C9C6E6;font-size:13px}
+
+.sf button{background:none;border:0;padding:0;color:#F7F6FB;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sf button:hover{color:#8ED1FC;transform:translateY(-2px)}
+.mo{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:rgba(10,9,32,.0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .5s,backdrop-filter .5s}
+.mo[hidden]{display:none}
+.mo.on{background:rgba(10,9,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mc{position:relative;width:min(520px,100%);overflow:hidden;border-radius:30px;padding:30px 26px 28px;color:#F7F6FB;background:linear-gradient(160deg,#3A1F63,#1D1A52 55%,#16143F);border:1px solid #34306E;box-shadow:0 30px 80px rgba(0,0,0,.55);transform:translateY(60px) scale(.94);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.2,1.1),opacity .5s}
+.mo.on .mc{transform:none;opacity:1}
+.mc::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(214,32,110,.35),transparent 40%,rgba(142,209,252,.3),transparent 80%);animation:mspin 9s linear infinite;pointer-events:none}
+.mc::after{content:"";position:absolute;inset:1px;border-radius:29px;background:linear-gradient(160deg,#2A1B58,#1B1848 60%,#16143F);pointer-events:none}
+.mc>*{position:relative;z-index:1}
+#mb{max-height:calc(88vh - 60px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mx{position:absolute;top:14px;right:16px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.mx:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
+.mc small{color:#C9C6E6;font-size:13px;letter-spacing:.04em}
+.mc h2{margin:8px 0 0;font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+.mc h2 i{font-style:normal;background:linear-gradient(90deg,#8ED1FC,#D6206E,#8ED1FC);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mshim 3.5s linear infinite}
+@keyframes mshim{to{background-position:-200% 0}}
+.mc p{margin:12px 0 0;color:#C9C6E6;font-size:17px;line-height:1.45}
+.mc h3{margin:22px 0 0;font-size:17px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mg div{padding:14px;border-radius:18px;background:rgba(255,255,255,.08)}
+.mg b{display:block;font-size:26px;letter-spacing:-.02em}
+.mg span{font-size:13px;color:#C9C6E6}
+.ml{margin:12px 0 0;padding:0;list-style:none}
+.ml li{padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px;color:#E6E3F7;opacity:0;transform:translateX(-14px);animation:mli .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mli{to{opacity:1;transform:none}}
+.mn{display:block;margin-top:20px;font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:.02em;color:#fff;text-align:center;animation:mpul 2.2s ease-in-out infinite}
+@keyframes mpul{50%{text-shadow:0 0 28px rgba(214,32,110,.9)}}
+.mb2{display:flex;gap:10px;margin-top:20px}
+.mb2 a{flex:1;display:flex;align-items:center;justify-content:center;padding:15px;border-radius:999px;font-weight:650;font-size:16px;color:#fff;text-decoration:none;background:#D6206E;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.mb2 a.g{background:#1FA855}
+.mb2 a:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(214,32,110,.45)}
+.mb2 a:active{transform:scale(.95)}
+.mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
+@media (min-width:640px){.mo{align-items:center}}
+@media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="l blob b1" data-d="14"></div><div class="l blob b2" data-d="-20"></div><div class="l blob b3" data-d="26"></div>
+<svg class="l route" data-d="-8" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-20 620 C220 520 330 700 560 560 S900 380 1220 470"/><path d="M-20 700 C260 600 380 760 620 640 S940 470 1220 560"/><path d="M-20 540 C200 430 360 600 580 470 S880 300 1220 380"/></svg>
+</div>
+<nav><b>SGS Logistics Egypt</b><div class="links"><a href="#top">Portal</a></div></nav>
+<main>
+<section class="hero" id="top">
+<img class="logo" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="230" height="35">
+<p class="eyebrow">Your Gate to Your way</p>
+<h1>SGS Logistics <span>Egypt</span></h1>
+<p class="lead">Every request is welcome, without limit. We keep going 24/7 and we hope you support us on the way.</p>
+<div class="doors">
+<a class="door emp" href="portal.html" aria-label="Employee sign-in">
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-4 3-6.2 7-6.2s7 2.2 7 6.2"/></svg><strong>Employee</strong><small>Everything related to you</small></span></a>
+<a class="door adm" href="admin.html" aria-label="Admin sign-in">
+<span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><strong>Admin</strong></span></a>
+</div>
+<p class="hint">Choose how you are signing in, then use your employee ID and personal PIN. Never share your PIN.</p>
+</section>
+<footer class="sf"><img src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="156" height="24"><div class="sl"><button type="button" data-p="about">Egypt Logistics Team</button><button type="button" data-p="contact">Contact</button></div><small>Sutherland &copy; 2026 All Rights Reserved.</small></footer>
+</main>
+<script>
+(function(){
+var L=document.querySelectorAll('.bg .l'),x=0,y=0,s=0,raf=0;
+function paint(){raf=0;for(var i=0;i<L.length;i++){var d=+L[i].getAttribute('data-d')||10;L[i].style.transform='translate3d('+(x*d)+'px,'+(y*d+s*d*-.04)+'px,0)'}}
+function q(){if(!raf)raf=requestAnimationFrame(paint)}
+addEventListener('pointermove',function(e){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5;q()},{passive:true});
+addEventListener('scroll',function(){s=scrollY;q()},{passive:true});
+})();
+</script>
+<div class="mo" id="mo" hidden><div class="mc" role="dialog" aria-modal="true" aria-label="Details"><button class="mx" aria-label="Close" type="button">&times;</button><div id="mb"></div></div></div>
+<script>
+(function(){
+var P={about:'<small>About</small><h2>Egypt Logistics <i>Team</i></h2><p>The transport team behind your ride in Cairo and Alexandria.</p><h3>Sutherland at a glance</h3><div class="mg"><div style="grid-column:1/-1"><b>6K+</b><span>Egypt employees</span></div><div><b>1987</b><span>Operating since</span></div><div><b>40K+</b><span>Employees worldwide</span></div><div><b>50%+</b><span>Of the Fortune 500 served</span></div><div><b>14</b><span>Countries Great Place To Work certified</span></div></div><h3>What we run for you</h3><ul class="ml"><li style="animation-delay:.15s">Pickup and drop-off routes across Cairo</li><li style="animation-delay:.3s">One hotline for Cairo and Alexandria</li><li style="animation-delay:.45s">Delayed trip? After 15 minutes, Uber access is validated</li><li style="animation-delay:.6s">Every report answered within 48 hours</li></ul><a class="ext" href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">Read more on sutherlandglobal.com</a>',
+contact:'<small>Hotline service</small><h2>New experience <i>will come to you</i></h2><p>We are building something new for the hotline. For now, the number you know is still the one to call.</p><span class="mn">01000094944</span><div class="mb2"><a href="tel:01000094944">Call</a><a class="g" href="https://wa.me/201000094944?text=Hello%20Egypt%20Logistics%20Team" target="_blank" rel="noopener">WhatsApp</a></div>'};
+var mo=document.getElementById("mo"),mb=document.getElementById("mb");
+function open(k){mb.innerHTML=P[k];mo.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){mo.classList.add("on")})})}
+function close(){mo.classList.remove("on");setTimeout(function(){mo.hidden=true},500)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b){open(b.dataset.p);return}if(e.target===mo||e.target.closest(".mx"))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)close()});
+})();
+</script>
+</body>
+</html>
