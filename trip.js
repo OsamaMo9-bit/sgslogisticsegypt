@@ -41,7 +41,7 @@ sec.innerHTML=
 '<div><h3>My week</h3><p class="lead">Set your working days and shift times. We use them for your pickup and drop reminders.</p><div class="wk" id="wk"></div>'+
 '<button type="button" class="btn" id="wkS">Save my week</button><div class="msg" id="wkM" role="alert"></div></div>'+
 '<div class="al"><b>Alerts on this phone</b><p id="alT">Get a reminder before every pickup and drop, and urgent alerts from the Logistics team.</p>'+
-'<div class="tp-share"><button type="button" class="btn s" id="alB">Turn on alerts</button></div><div class="msg" id="alM" role="alert"></div></div>';
+'<div class="tp-share"><button type="button" class="btn s" id="alB">Turn on alerts</button><button type="button" class="btn s g" id="alS">Play reminder sound</button></div><div class="msg" id="alM" role="alert"></div></div>';
 home.appendChild(sec);
 
 function say2(el,t,ok){el.textContent=t||"";el.className=el.className.replace(/\b(err|ok)\b/g,"").trim()+(t?(ok?" ok":" err"):"")}
@@ -99,6 +99,23 @@ q("#alB").onclick=function(){var b=this,m=q("#alM");if(!cr)return;say(m,"");b.di
     return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(KEY)})})}).then(function(s){
     var j=s.toJSON(),o=who();o.endpoint=j.endpoint;o.p256dh=j.keys.p256dh;o.auth=j.keys.auth;return api("pushSave",[o])}).then(function(){return api("pushTest",[who()])}).then(function(){
     b.disabled=false;say(m,"Alerts are on. A test alert is on its way.",true);alStatus()},function(x){b.disabled=false;say(m,x.message||"This phone could not turn on alerts.")})};
+
+/* ---------- reminder sound ---------- */
+/* a short three-note chime, made in the browser (no sound file to download) */
+var AC=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended")AC.resume();return AC}
+["pointerdown","keydown"].forEach(function(ev){document.addEventListener(ev,function un(){ctx();document.removeEventListener(ev,un)},{once:true})});
+function chime(times){var c=ctx();if(!c)return;var t=c.currentTime+.05;
+  for(var r=0;r<(times||1);r++){[[880,0],[1175,.16],[1568,.32]].forEach(function(n){
+    var o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type="sine";o2.type="triangle";o.frequency.value=n[0];o2.frequency.value=n[0]*2;
+    var s=t+n[1];g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.32,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.9);
+    var g2=c.createGain();g2.gain.value=.12;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(c.destination);o.start(s);o2.start(s);o.stop(s+1);o2.stop(s+1)});t+=1.1}
+  if(navigator.vibrate)navigator.vibrate([300,120,300])}
+var tcss=document.createElement("style");tcss.textContent=".sgs-toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:60;transform:translate(-50%,-140%);width:min(440px,calc(100% - 28px));display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(22,20,63,.96);border:1px solid rgba(142,209,252,.4);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);color:#fff;transition:transform .5s cubic-bezier(.2,1.2,.3,1)}.sgs-toast.on{transform:translate(-50%,0)}.sgs-toast i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#D6206E,#7A2A8F);font-style:normal;font-size:20px}.sgs-toast b{display:block;font-size:15px}.sgs-toast span{font-size:14px;color:#C9C6E6}";document.head.appendChild(tcss);
+function toast(title,body){var t=document.createElement("div");t.className="sgs-toast";t.setAttribute("role","alert");t.innerHTML='<i aria-hidden="true">🔔</i><div><b></b><span></span></div>';t.querySelector("b").textContent=title;t.querySelector("span").textContent=body;
+  document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add("on")});t.onclick=function(){t.classList.remove("on")};setTimeout(function(){t.classList.remove("on");setTimeout(function(){t.remove()},600)},8000)}
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d.type!=="sgs-push")return;chime(d.reminder?2:1);toast(d.title,d.body)});
+q("#alS").onclick=function(){chime(2);toast("Pickup soon","This is the reminder sound you'll hear before every pickup and drop.")};
 
 /* show for signed-in employees only */
 function sync(){sec.classList.toggle("hide",!cr);if(cr&&!WEEK)loadWeek()}
