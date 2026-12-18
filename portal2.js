@@ -372,7 +372,7 @@ $$("#hC button").forEach(function(b){b.onclick=function(){$$("#hC button").forEa
 var t=$("nav .t"),mp=$('[data-t="map"]',t),gd=$('[data-t="guide"]',t);
 if(mp)mp.onclick=function(){location.href="map.html"};
 gd.insertAdjacentHTML("afterend",'<button data-t="spoc"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOC</button>');
-var sb=$('[data-t="spoc"]',t);
+var sb=$('[data-t="spoc"]',t);sb.remove();
 sb.onclick=function(){show("guide");SUB("spg");window.scrollTo({top:0,behavior:"smooth"})};
 var oS=window.SUB;window.SUB=function(k){oS(k);sb.classList.toggle("on",k==="spg");if(k==="spg")gd.classList.remove("on");else if(!document.getElementById("v-guide").hidden&&document.getElementById("v-guide").classList.contains("on"))gd.classList.add("on")};
 SUB("jny")}
@@ -414,6 +414,7 @@ var s=document.createElement("style");s.textContent=["body.out nav{display:block
 var sb=$("#ba");
 if(sb){sb.insertAdjacentHTML("afterend",'<button type="button" class="btn g" id="gstB">Continue as a guest</button><p id="gstN">No account needed to read the guide, see the routes map and find our contacts.</p>');
 $("#gstB").onclick=function(){b.classList.add("gst");show("guide")}}
+if(/[?&]guest=1/.test(location.search)&&b.classList.contains("out"))show("guide");
 var hm=$('[data-t="home"]',nav);
 if(hm){hm.onclick=function(){if(b.classList.contains("out"))show("auth");else show("home")};
 function lab(){var out=b.classList.contains("out");if(!out&&b.classList.contains("gst"))b.classList.remove("gst");var g=out,w=hm.lastChild;if(w&&w.nodeType===3){var n=g?"Sign in":"Home";if(w.nodeValue!==n)w.nodeValue=n}}
