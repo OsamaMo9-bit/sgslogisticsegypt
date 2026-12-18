@@ -104,7 +104,19 @@ function card(u){
   if(ll)h+='<iframe loading="lazy" title="Pickup location of '+esc(u.name||u.id)+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(bb)+'&layer=mapnik&marker='+encodeURIComponent(ll)+'"></iframe>'+
     '<a class="ma" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ll)+'">Open pickup location in Google Maps</a>';
   else h+='<p class="nopin">No pickup location saved yet.</p>';
+  h+='<div class="r"><input class="pa" maxlength="200" placeholder="Alert to this employee\'s phone, e.g. Your cab is 10 minutes away"><button class="b g pb" type="button">Send alert</button></div><div class="msg pm"></div>';
   ei.innerHTML=h;
+  var pa=ei.querySelector(".pa"),pb=ei.querySelector(".pb"),pm=ei.querySelector(".pm");
+  pb.onclick=function(){var t=pa.value.trim();if(!t)return say(pm,"Write the alert first.");pb.disabled=true;
+    api("pushSend",{id:u.id,title:"Logistics team",body:t}).then(function(r){pb.disabled=false;pa.value="";say(pm,r.phones?"Sent to "+r.phones+" phone(s).":"Saved, but this employee has not turned on alerts yet. Message them in the chat too.",!!r.phones)},function(x){pb.disabled=false;say(pm,x.message)})};
+}
+/* Notice tab: alert every phone */
+var nt=q("#t-not");
+if(nt){var ab=document.createElement("div");ab.innerHTML='<h2 style="margin-top:30px">Alert all phones</h2><p style="color:var(--soft)">Sends a notification right now to every employee who turned on alerts. <span id="apN"></span></p><textarea id="apT" maxlength="200" placeholder="For example: Heavy rain today. Cabs may be 15 minutes late."></textarea><div class="r"><button class="b" id="apS" type="button">Send to all phones</button></div><div class="msg" id="apM"></div>';
+  nt.appendChild(ab);
+  q("#apS").onclick=function(){var t=q("#apT").value.trim(),b=this;if(!t)return say(q("#apM"),"Write the alert first.");if(!confirm("Send this alert to every phone now?"))return;b.disabled=true;
+    api("pushSend",{id:"all",title:"SGS Logistics Egypt",body:t}).then(function(r){b.disabled=false;q("#apT").value="";say(q("#apM"),"Sent to "+r.phones+" phone(s).",true)},function(x){b.disabled=false;say(q("#apM"),x.message)})};
+  var oT2=window.tab;window.tab=function(t){oT2(t);if(t==="not"&&cr)api("pushStats",{}).then(function(r){q("#apN").textContent=r.people+" employee(s) have alerts on."}).catch(function(){})};
 }
 var oLT=window.loadThread;
 window.loadThread=function(quiet){
