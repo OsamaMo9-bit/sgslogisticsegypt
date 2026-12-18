@@ -83,7 +83,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 <header>
 <a class="back" href="portal.html">Back to the portal</a>
 <h1>Inductions</h1>
-<p>Six short sessions on how transport works, from your first ride to your drop home. Watch them in order, then take the quiz.</p>
+<p>Six short sessions with voice-over on how transport works, from your first ride to your drop home. Turn your sound on, watch them in order, then take the quiz.</p>
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 of 6 watched</span></div>
 </header>
 <div class="reel" id="reel"></div>
@@ -98,6 +98,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 <button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
 <div class="seg" id="seg"></div>
 <button class="ic" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="ic" id="vo" aria-label="Voice-over on" aria-pressed="true"><svg viewBox="0 0 24 24" id="voI"></svg></button>
 </div>
 <div class="check" id="check" hidden>
 <small style="color:var(--sky)">What would you do?</small>
@@ -182,6 +183,18 @@ function list(){
  $('bar').style.width=(done.length/6*100)+'%';$('count').textContent=`${done.length} of 6 watched`;
 }
 let cur=0,beat=0,timer=0,playing=true,left=DUR,started=0,lastFocus=null;
+/* voice-over: the device's own speech voice reads each scene */
+const syn=window.speechSynthesis||null;let voice=!!syn,vv=null,bt=0,tDone=false,sDone=true;
+try{if(localStorage.getItem('sle-ind-voice')==='0')voice=false}catch(e){}
+function pick(){if(!syn)return null;const vs=syn.getVoices().filter(v=>/^en/i.test(v.lang));for(const p of[/natural|neural/i,/google uk english female/i,/google us english/i,/samantha|serena|karen|daniel/i,/aria|jenny|libby|sonia|zira/i]){const f=vs.find(v=>p.test(v.name));if(f)return f}return vs[0]||null}
+if(syn){vv=pick();syn.onvoiceschanged=()=>{vv=pick()}}
+const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U');
+function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const u=new SpeechSynthesisUtterance(spoken(text));if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=.97;u.onend=u.onerror=()=>done&&done();syn.speak(u)}
+function hush(){bt++;if(syn)syn.cancel()}
+function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*430+1600):DUR}
+function speakBeat(){const my=++bt;sDone=!voice;if(!voice)return;say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},600)})}
+function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1)}
+function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>';$('vo').setAttribute('aria-pressed',voice);$('vo').setAttribute('aria-label',voice?'Turn voice-over off':'Turn voice-over on')}
 function open(i){
  lastFocus=document.activeElement;cur=i;beat=-1;
  $('player').hidden=false;document.body.style.overflow='hidden';
@@ -190,7 +203,7 @@ function open(i){
  $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
  const st=$('stage');st.className='stage';void st.offsetWidth;
  if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
- setPlay(true);clearTimeout(timer);
+ setPlay(true);clearTimeout(timer);hush();say(`Session ${i+1}. ${S[i].t}.`);
  timer=setTimeout(()=>{st.classList.add('open');timer=setTimeout(()=>{st.classList.add('rolling');go(0)},1500)},150);
  $('pp').focus();
 }
@@ -201,11 +214,13 @@ function go(b){
  $('stage').classList.add('open','rolling');
  document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
  const sub=$('sub');sub.classList.remove('in');void sub.offsetWidth;sub.textContent=LES[cur][beat];sub.classList.add('in');
- [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',DUR+'ms')});
- left=DUR;if(playing)arm();else $('seg').children[beat].classList.add('paused');
+ left=est(LES[cur][beat]);
+ [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',left+'ms')});
+ if(playing){arm();speakBeat()}else{hush();$('seg').children[beat].classList.add('paused')}
 }
-function arm(){started=Date.now();clearTimeout(timer);timer=setTimeout(()=>go(beat+1),left)}
+function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeout(()=>{tDone=true;next()},left)}
 function end(){
+ hush();say(QA[cur][0]);
  [...$('seg').children].forEach(e=>e.className='done');
  if(!done.includes(cur)){done.push(cur);save();list()}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
@@ -218,10 +233,10 @@ function setPlay(p){
 }
 function toggle(){
  if(beat<0)return;
- if(playing){clearTimeout(timer);left-=Date.now()-started;setPlay(false)}else{setPlay(true);arm()}
+ if(playing){clearTimeout(timer);left=Math.max(0,left-(Date.now()-started));setPlay(false);hush()}else{setPlay(true);arm();speakBeat()}
 }
 function close(){
- clearTimeout(timer);$('player').hidden=true;document.body.style.overflow='';
+ clearTimeout(timer);hush();$('player').hidden=true;document.body.style.overflow='';
  history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
 }
 $('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)open(+f.dataset.i)});
@@ -229,7 +244,8 @@ $('playAll').onclick=()=>open(0);
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
-$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus()};
+$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1])};
+if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();sDone=true;next()}else if(playing&&beat>=0&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
 $('go').onclick=()=>cur<5?open(cur+1):close();
 addEventListener('keydown',e=>{if($('player').hidden)return;
  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
