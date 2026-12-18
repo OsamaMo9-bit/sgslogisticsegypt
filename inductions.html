@@ -113,9 +113,14 @@ text{font-family:Archivo,system-ui,sans-serif}
 /* the guide: a real person who talks you through each session */
 .talk{width:min(900px,100%);display:flex;align-items:center;gap:clamp(12px,2.2vw,24px)}
 .host{position:relative;flex:none;margin:0;width:clamp(72px,11vw,132px);aspect-ratio:4/5}
-.host img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:22px;border:2px solid rgba(255,255,255,.14);background:var(--navy);transform-origin:50% 95%;transition:translate .16s ease-out,rotate .16s ease-out,box-shadow .45s}
-.host.on img{box-shadow:0 0 0 3px #D6206E,0 0 36px rgba(214,32,110,.55);animation:breathe 3.4s ease-in-out infinite}
-.host.nod img{translate:0 -2px;rotate:-1.4deg}
+.host .win{position:absolute;inset:0;overflow:hidden;border-radius:22px;border:2px solid rgba(255,255,255,.14);background:var(--navy);transition:box-shadow .45s}
+.host.on .win{box-shadow:0 0 0 3px #D6206E,0 0 36px rgba(214,32,110,.55)}
+.hd{position:absolute;inset:-6%;transform-origin:50% 90%;will-change:transform}
+.hd i{position:absolute;inset:0;display:block;background-repeat:no-repeat}
+.hd .mo{inset:auto;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#3a1016 0%,#5b1a22 55%,rgba(91,26,34,0) 100%);transform-origin:50% 0;transform:scaleY(0);opacity:0}
+.hd .lid{inset:auto;border-radius:50%;transform-origin:50% 0;transform:scaleY(0);filter:blur(.4px)}
+.hd.blink .lid{transform:scaleY(1);transition:transform .07s ease-in}
+.hd:not(.blink) .lid{transition:transform .11s ease-out}
 .eq{position:absolute;left:50%;bottom:-11px;translate:-50% 0;display:flex;gap:3px;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#0d0b2b;border:1px solid rgba(255,255,255,.16);opacity:0;transition:opacity .3s}
 .host.on .eq{opacity:1}
 .eq b{width:3px;height:3px;border-radius:2px;background:#8ED1FC}
@@ -147,7 +152,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 <button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="hlx" aria-live="polite"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
-<div class="talk"><figure class="host" id="host" aria-hidden="true"><img id="hostI" alt=""><i class="eq"><b></b><b></b><b></b><b></b><b></b></i></figure><div class="tk"><span class="who" id="who"></span><p class="sub" id="sub" aria-live="polite"></p></div></div>
+<div class="talk"><figure class="host" id="host" aria-hidden="true"><div class="win"><div class="hd" id="hd"><i class="base"></i><i class="mo"></i><i class="jaw"></i><i class="lid"></i><i class="lid"></i></div></div><i class="eq"><b></b><b></b><b></b><b></b><b></b></i></figure><div class="tk"><span class="who" id="who"></span><p class="sub" id="sub" aria-live="polite"></p></div></div>
 <div class="ctl">
 <button class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -401,11 +406,44 @@ function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const 
 function hush(){bt++;if(syn)syn.cancel();talk(false)}
 /* the guide for each group: real people from the BRIX Agency stock portraits (Figma Community) */
 const IMG='https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/';
-const HOSTS=[{f:'figx-6.jpg',r:'Transport policy'},{f:'figx-1.jpg',r:'SMART app'},{f:'figx-4.jpg',r:'SPOCs'}];
-let nodT=0;
-function talk(on){const h=$('host');if(h)h.classList.toggle('on',!!on)}
-function nod(){const h=$('host');if(!h)return;h.classList.add('nod');clearTimeout(nodT);nodT=setTimeout(()=>h.classList.remove('nod'),170)}
-function setHost(i){const k=Math.max(0,TR.findIndex(g=>g.r.includes(i))),g=HOSTS[k];$('hostI').src=IMG+g.f;$('who').textContent='Your guide · '+g.r}
+/* face map of each photo, as fractions of the 1600 x 960 image: face centre x, eye height and the two eye x's, mouth, chin, face width */
+const HOSTS=[
+ {f:'figx-9.jpg',r:'Transport policy',cx:.52,ey:.233,ex:[.483,.563],mx:.52,my:.321,cy:.396,fw:.13},
+ {f:'figx-1.jpg',r:'SMART app',cx:.606,ey:.257,ex:[.572,.641],mx:.606,my:.357,cy:.439,fw:.136},
+ {f:'figx-6.jpg',r:'SPOCs',cx:.566,ey:.266,ex:[.534,.601],mx:.565,my:.374,cy:.45,fw:.122}];
+let G=HOSTS[0],speaking=false,env=0,raf=0,blinkT=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function talk(on){speaking=!!on;const h=$('host');if(h)h.classList.toggle('on',speaking);if(speaking)env=Math.max(env,.7)}
+function nod(){env=1}
+/* lay the photo out so the face fills the frame, then place the mouth, jaw and eyelids on it */
+function frame(){const hd=$('hd');if(!hd)return;const W=hd.clientWidth,H=hd.clientHeight;if(!W)return;
+ const Wd=W*.46/G.fw,Hd=Wd*.6,fy=(G.ey+G.my)/2,px=W*.5-G.cx*Wd,py=H*.47-fy*Hd,P=(x,y)=>[px+x*Wd,py+y*Hd];
+ const url=`url("${IMG+G.f}")`,size=`${Wd}px ${Hd}px`,pos=`${px}px ${py}px`;
+ const [base,mo,jaw,l1,l2]=hd.children;
+ [base,jaw].forEach(e=>{e.style.backgroundImage=url;e.style.backgroundSize=size;e.style.backgroundPosition=pos});
+ const [mX,mY]=P(G.mx,G.my),[,cY]=P(G.mx,G.cy),mw=G.fw*Wd*.42;
+ Object.assign(mo.style,{left:mX-mw/2+'px',top:mY-mw*.06+'px',width:mw+'px',height:mw*.42+'px'});
+ const jy=mY+(cY-mY)*.5,rx=mw*1.05,ry=(cY-mY)*.85;
+ jaw.style.webkitMaskImage=jaw.style.maskImage=`radial-gradient(${rx}px ${ry}px at ${mX}px ${jy}px,#000 62%,transparent 100%)`;
+ const lw=G.fw*Wd*.2,lh=lw*.62;
+ [[l1,G.ex[0]],[l2,G.ex[1]]].forEach(([l,x])=>{const [X,Y]=P(x,G.ey);Object.assign(l.style,{left:X-lw/2+'px',top:Y-lh*.7+'px',width:lw+'px',height:lh+'px',background:G.skin||'#c99a80'})});
+ frame.u=W/132}
+/* eyelid colour: the skin just above each eye, read from the photo */
+function skin(){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=1600;c.height=960;const x=c.getContext('2d');x.drawImage(im,0,0,1600,960);
+ const d=x.getImageData(Math.round(((G.ex[0]+G.ex[1])/2)*1600)-4,Math.round((G.ey-.022)*960)-4,8,8).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;
+ G.skin=`rgb(${r/n|0},${g/n|0},${b/n|0})`;frame()}catch(e){}};im.src=IMG+G.f}
+function blink(){clearTimeout(blinkT);const hd=$('hd');if(!hd||$('player').hidden||still.matches){blinkT=setTimeout(blink,4000);return}
+ hd.classList.add('blink');setTimeout(()=>hd.classList.remove('blink'),120);blinkT=setTimeout(blink,2200+Math.random()*3800)}
+/* every frame: breathing sway, livelier head motion while talking, and the jaw opening with each syllable */
+function live(t){raf=requestAnimationFrame(live);const hd=$('hd');if(!hd||$('player').hidden)return;
+ const u=frame.u||1,s=t/1000;
+ if(speaking){env=Math.max(env*.965,.35)}else env*=.85;
+ const syl=Math.abs(Math.sin(s*15.5))*.7+Math.abs(Math.sin(s*9.3+1.3))*.3,open=still.matches?0:env*syl;
+ const rot=still.matches?0:.7*Math.sin(s*.7)+(speaking?.9*Math.sin(s*2.1)+.5*Math.sin(s*3.7):0),ty=still.matches?0:1.2*u*Math.sin(s*.9)+(speaking?-1.2*u*env*Math.abs(Math.sin(s*1.9)):0);
+ hd.style.transform=`translateY(${ty}px) rotate(${rot}deg) scale(${1+.012*Math.sin(s*.45)})`;
+ const [,mo,jaw]=hd.children;jaw.style.transform=`translateY(${open*3.2*u}px)`;mo.style.opacity=Math.min(1,open*1.6);mo.style.transform=`scaleY(${.25+open})`}
+function setHost(i){const k=Math.max(0,TR.findIndex(g=>g.r.includes(i)));G=HOSTS[k];$('who').textContent='Your guide · '+G.r;frame();requestAnimationFrame(frame);if(!G.skin)skin();if(!raf)raf=requestAnimationFrame(live);blink()}
+addEventListener('resize',()=>frame());
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*360+1100):DUR}
 function speakBeat(){const my=++bt;sDone=!voice;if(!voice)return;say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},280)})}
 function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1)}
