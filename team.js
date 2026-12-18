@@ -100,7 +100,8 @@ function card(u){
     row("Landmark",esc(u.landmark))+
     row("Inductions",esc(u.training||"Not taken"))+
     (miss.length?row("Missing",esc(miss.join(", "))):"")+"</dl>";
-  if(ll)h+='<iframe loading="lazy" title="Pickup location of '+esc(u.name||u.id)+'" src="https://maps.google.com/maps?q='+encodeURIComponent(ll)+'&z=16&output=embed"></iframe>'+
+  var d=.006,bb=[u.lng-d,u.lat-d,u.lng+d,u.lat+d].join(",");
+  if(ll)h+='<iframe loading="lazy" title="Pickup location of '+esc(u.name||u.id)+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(bb)+'&layer=mapnik&marker='+encodeURIComponent(ll)+'"></iframe>'+
     '<a class="ma" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ll)+'">Open pickup location in Google Maps</a>';
   else h+='<p class="nopin">No pickup location saved yet.</p>';
   ei.innerHTML=h;
