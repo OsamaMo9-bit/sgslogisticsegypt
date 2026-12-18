@@ -59,7 +59,7 @@ function seafront(){seed=23;var id="pf",bl="",gull="",i;
  '<path d="M0 278Q300 262 640 270V290H0Z" fill="#D9C9A8"/><path d="M0 268Q300 252 640 260" stroke="#EDE3CC" stroke-width="3" fill="none"/><g stroke="#EDE3CC" stroke-width="1.5" opacity=".8">'+Array.from({length:32},function(_,k){var x=k*20;return'<path d="M'+x+' '+(268-x*0.0125)+'v-10"/>'}).join("")+'</g>'+
  bl+lamps+
  '<rect y="290" width="640" height="70" fill="#2A2C36"/><path d="M0 324H640" stroke="#E8E2D2" stroke-dasharray="24 20" stroke-width="2" opacity=".55"/>'+
- taxi(70,300,.82)+taxi(470,322,.9)+van(240,318,.62,true)+finish(id)+'</svg>'}
+ taxi(330,300,.82)+taxi(250,322,.9)+van(620,314,.66,true)+finish(id)+'</svg>'}
 
 var SKY={"Alexandria Matajer":matajer(),"Alexandria Post Office":seafront()};
 var css=document.createElement("style");css.textContent=[
