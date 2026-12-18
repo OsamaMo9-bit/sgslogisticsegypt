@@ -98,6 +98,22 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 @keyframes dash{to{stroke-dashoffset:-180}}
 .frame .drive,.frame .leave,.frame .pulse,.frame .dash{animation:none}
 text{font-family:Archivo,system-ui,sans-serif}
+/* the guide: a real person who talks you through each session */
+.talk{width:min(900px,100%);display:flex;align-items:center;gap:clamp(12px,2.2vw,24px)}
+.host{position:relative;flex:none;margin:0;width:clamp(72px,11vw,132px);aspect-ratio:4/5}
+.host img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:22px;border:2px solid rgba(255,255,255,.14);background:var(--navy);transform-origin:50% 95%;transition:translate .16s ease-out,rotate .16s ease-out,box-shadow .45s}
+.host.on img{box-shadow:0 0 0 3px #D6206E,0 0 36px rgba(214,32,110,.55);animation:breathe 3.4s ease-in-out infinite}
+.host.nod img{translate:0 -2px;rotate:-1.4deg}
+.eq{position:absolute;left:50%;bottom:-11px;translate:-50% 0;display:flex;gap:3px;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#0d0b2b;border:1px solid rgba(255,255,255,.16);opacity:0;transition:opacity .3s}
+.host.on .eq{opacity:1}
+.eq b{width:3px;height:3px;border-radius:2px;background:#8ED1FC}
+.host.on .eq b{animation:eq .8s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:-.15s}.eq b:nth-child(3){animation-delay:-.4s}.eq b:nth-child(4){animation-delay:-.25s}.eq b:nth-child(5){animation-delay:-.55s}
+@keyframes eq{0%,100%{height:3px}50%{height:13px}}
+@keyframes breathe{50%{scale:1.015}}
+.tk{flex:1;min-width:0}
+.who{display:block;margin-bottom:4px;font-size:clamp(12px,1.4vw,14px);font-weight:600;color:var(--sky)}
+.talk .sub{width:auto;text-align:left;min-height:2.6em;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -119,7 +135,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 <button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="hlx" aria-live="polite"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
-<p class="sub" id="sub" aria-live="polite"></p>
+<div class="talk"><figure class="host" id="host" aria-hidden="true"><img id="hostI" alt=""><i class="eq"><b></b><b></b><b></b><b></b><b></b></i></figure><div class="tk"><span class="who" id="who"></span><p class="sub" id="sub" aria-live="polite"></p></div></div>
 <div class="ctl">
 <button class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -367,8 +383,15 @@ function pick(){if(!syn)return null;const vs=syn.getVoices().filter(v=>/^en/i.te
  return vs.find(v=>!male.test(v.name))||vs[0]||null}
 if(syn){vv=pick();syn.onvoiceschanged=()=>{vv=pick()}}
 const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSL\b/g,'S L').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
-function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const u=new SpeechSynthesisUtterance(spoken(text));if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1.06;u.pitch=1.08;u.onend=u.onerror=()=>done&&done();syn.speak(u)}
-function hush(){bt++;if(syn)syn.cancel()}
+function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const u=new SpeechSynthesisUtterance(spoken(text));if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1.06;u.pitch=1.08;u.onstart=()=>talk(true);u.onboundary=e=>{if(e.name==='word'||e.name===undefined)nod()};u.onend=u.onerror=()=>{talk(false);done&&done()};syn.speak(u)}
+function hush(){bt++;if(syn)syn.cancel();talk(false)}
+/* the guide for each group: real people from the BRIX Agency stock portraits (Figma Community) */
+const IMG='https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/';
+const HOSTS=[{f:'figx-6.jpg',r:'Transport policy'},{f:'figx-1.jpg',r:'SMART app'},{f:'figx-4.jpg',r:'SPOCs'}];
+let nodT=0;
+function talk(on){const h=$('host');if(h)h.classList.toggle('on',!!on)}
+function nod(){const h=$('host');if(!h)return;h.classList.add('nod');clearTimeout(nodT);nodT=setTimeout(()=>h.classList.remove('nod'),170)}
+function setHost(i){const k=Math.max(0,TR.findIndex(g=>g.r.includes(i))),g=HOSTS[k];$('hostI').src=IMG+g.f;$('who').textContent='Your guide · '+g.r}
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*360+1100):DUR}
 function speakBeat(){const my=++bt;sDone=!voice;if(!voice)return;say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},280)})}
 function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1)}
@@ -376,7 +399,7 @@ function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path
 function open(i){
  lastFocus=document.activeElement;cur=i;beat=-1;
  $('player').hidden=false;document.body.style.overflow='hidden';
- $('scene').innerHTML=svg(i);$('cNum').textContent=lbl(i);$('cTitle').textContent=S[i].t;
+ $('scene').innerHTML=svg(i);setHost(i);$('cNum').textContent=lbl(i);$('cTitle').textContent=S[i].t;
  $('seg').innerHTML=LES[i].map(()=>'<i><b></b></i>').join('');
  $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
  const st=$('stage');st.className='stage';void st.offsetWidth;
