@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transport inductions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0E2D;--navy:#16143F;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--black:#07061A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+header{padding:56px max(16px,5vw) 28px;max-width:1240px;margin:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:14px;color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}.back::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-right:10px}
+header h1{font-size:clamp(44px,9vw,104px);line-height:.95;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-top:16px}
+.meter{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--soft);font-size:15px}
+.meter i{flex:0 1 240px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--mag);transition:width .6s}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(16px,5vw) 28px;max-width:1240px;margin:auto;scrollbar-width:thin}
+.frame{flex:0 0 min(78vw,360px);scroll-snap-align:start;background:var(--navy);border:1px solid var(--line);border-radius:18px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.frame:hover{transform:translateY(-3px);border-color:var(--mag)}
+.frame svg{display:block;width:100%;aspect-ratio:2.39/1;background:var(--black)}
+.frame div{padding:16px 18px 18px;display:grid;gap:4px}
+.frame small{color:var(--sky);font-size:14px}
+.frame h3{font-size:22px;font-stretch:112%;font-weight:800;line-height:1.1}
+.frame span{color:var(--soft);font-size:15px}
+.frame.done small::after{content:"  Watched";color:var(--mag);font-weight:700}
+.tools{display:flex;gap:12px;flex-wrap:wrap;padding:0 max(16px,5vw) 64px;max-width:1240px;margin:auto}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:650}
+.btn.main{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn:hover{border-color:var(--sky)}
+#player{position:fixed;inset:0;z-index:9;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;overflow:auto}
+#player[hidden]{display:none}
+.stage{position:relative;width:min(1200px,100%);aspect-ratio:2.39/1;max-height:62vh;overflow:hidden;background:radial-gradient(90% 120% at 30% 0%,#241e5e,var(--navy) 55%,var(--bg))}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.lb{position:absolute;left:0;right:0;height:50%;background:var(--black);z-index:2;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.lb.t{top:0}.lb.b{bottom:0}
+.stage.open .lb.t{transform:translateY(-100%)}.stage.open .lb.b{transform:translateY(100%)}
+.card{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;gap:6px;pointer-events:none;transition:opacity .8s}
+.card small{color:var(--sky);font-size:clamp(14px,1.6vw,18px)}
+.card h2{font-size:clamp(34px,7vw,92px);font-weight:900;font-stretch:125%;line-height:.95}
+.stage.rolling .card{opacity:0}
+.sub{width:min(900px,100%);min-height:3.2em;text-align:center;font-size:clamp(18px,2.4vw,26px);line-height:1.3;font-weight:500}
+.sub.in{animation:sub .6s both}
+@keyframes sub{from{opacity:0;transform:translateY(6px)}}
+.ctl{display:flex;align-items:center;gap:10px;width:min(900px,100%)}
+.ctl .seg{flex:1;display:flex;gap:6px}
+.seg i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.seg i b{display:block;height:100%;width:0;background:var(--sky)}
+.seg i.done b{width:100%}
+.seg i.run b{animation:fill var(--dur) linear forwards}
+.seg i.run.paused b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.x{position:absolute;top:14px;right:14px}
+.check{width:min(900px,100%);background:var(--navy);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
+.check[hidden]{display:none}
+.check h3{font-size:clamp(20px,2.6vw,28px);font-stretch:110%;line-height:1.2}
+.check .ans{border-left:4px solid var(--mag);padding-left:14px;color:var(--soft)}
+.check .ans[hidden]{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+[data-on]{opacity:0;translate:0 10px;transition:opacity .7s,translate .7s}
+[data-on].on,.frame [data-on]{opacity:1;translate:none}
+.drive{animation:drive 2.4s cubic-bezier(.2,.7,.2,1) both}
+.leave{animation:leave 6s 1.5s ease-in infinite}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dash{stroke-dasharray:8 10;animation:dash 6s linear infinite}
+@keyframes drive{from{translate:-520px 0}}
+@keyframes leave{0%,30%{translate:none}100%{translate:900px 0}}
+@keyframes pulse{50%{scale:1.12}}
+@keyframes dash{to{stroke-dashoffset:-180}}
+.frame .drive,.frame .leave,.frame .pulse,.frame .dash{animation:none}
+text{font-family:Archivo,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="portal.html">Back to the portal</a>
+<h1>Inductions</h1>
+<p>Six short sessions on how transport works, from your first ride to your drop home. Watch them in order, then take the quiz.</p>
+<div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 of 6 watched</span></div>
+</header>
+<div class="reel" id="reel"></div>
+<div class="tools"><button class="btn main" id="playAll">Play from the start</button><button class="btn" id="reset">Clear watched marks</button></div>
+
+<section id="player" hidden aria-label="Induction session">
+<button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
+<p class="sub" id="sub" aria-live="polite"></p>
+<div class="ctl">
+<button class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
+<div class="seg" id="seg"></div>
+<button class="ic" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div class="check" id="check" hidden>
+<small style="color:var(--sky)">What would you do?</small>
+<h3 id="q"></h3>
+<p class="ans" id="a" hidden></p>
+<div class="row"><button class="btn" id="show">Show the answer</button><button class="btn main" id="go">Next session</button></div>
+</div>
+</section>
+
+<script>
+{
+const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||24}" font-weight="${o.w||600}" fill="${o.c||IN}" text-anchor="${o.a||'start'}" font-stretch="${o.st||'100%'}">${s}</text>`;
+const chip=(x,y,s,on,c=M)=>`<g data-on="${on}"><rect x="${x}" y="${y}" width="${s.length*12.2+36}" height="46" rx="23" fill="${c}"/>${t(x+18,y+31,s,{size:21,c:c===M?'#fff':BG,w:700})}</g>`;
+const cab=(x,y,cls='')=>`<g class="${cls}"><g transform="translate(${x} ${y})"><path d="M30 24 L52 0 H114 L136 24Z" fill="#B01A5A"/><rect x="0" y="22" width="170" height="44" rx="14" fill="${M}"/><rect x="58" y="6" width="24" height="15" rx="3" fill="${SK}" opacity=".85"/><rect x="88" y="6" width="24" height="15" rx="3" fill="${SK}" opacity=".85"/><rect x="158" y="34" width="12" height="9" rx="2" fill="#FFE7A3"/><circle cx="38" cy="66" r="15" fill="${BG}" stroke="${SO}" stroke-width="5"/><circle cx="132" cy="66" r="15" fill="${BG}" stroke="${SO}" stroke-width="5"/></g></g>`;
+const ground=`<path d="M0 352 H960" stroke="#34306E" stroke-width="3"/><path class="dash" d="M0 378 H960" stroke="${SO}" stroke-opacity=".35" stroke-width="3"/>`;
+const city=`<g fill="#1E1B52">${[[20,200,70],[100,170,60],[170,230,80],[790,190,60],[860,150,90]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${352-y}"/>`).join('')}</g>`;
+const person=(x,y,c=SK)=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="0" r="14" fill="${c}"/><path d="M-20 52 Q-20 20 0 20 Q20 20 20 52Z" fill="${c}"/></g>`;
+const pin=(x,y,c=M)=>`<g transform="translate(${x} ${y})" class="pulse"><path d="M0 0 C-26 -30 -26 -60 0 -62 C26 -60 26 -30 0 0Z" fill="${c}"/><circle cx="0" cy="-38" r="9" fill="${BG}"/></g>`;
+const clock=(x,y,lbl,on)=>`<g data-on="${on}" transform="translate(${x} ${y})"><circle r="52" fill="${NV}" stroke="${SK}" stroke-width="5"/><path d="M0 0 V-34 M0 0 L22 10" stroke="${IN}" stroke-width="5" stroke-linecap="round"/><path d="M0 -52 A52 52 0 0 1 45 -26" stroke="${M}" stroke-width="9" fill="none"/>${t(0,86,lbl,{a:'middle',size:22,c:SK,w:800})}</g>`;
+const phone=(x,y,on,lines)=>`<g data-on="${on}" transform="translate(${x} ${y})"><rect width="170" height="210" rx="22" fill="${NV}" stroke="${SO}" stroke-width="4"/><rect x="12" y="22" width="146" height="160" rx="8" fill="${BG}"/>${lines.map((l,i)=>t(85,60+i*34,l,{a:'middle',size:i?17:20,c:i?SO:SK,w:800})).join('')}</g>`;
+const no=(x,y,s,lbl,on)=>`<g data-on="${on}" transform="translate(${x} ${y})"><circle r="40" fill="none" stroke="${M}" stroke-width="6"/>${s}<path d="M-28 -28 L28 28" stroke="${M}" stroke-width="6"/>${t(0,74,lbl,{a:'middle',size:19,c:SO})}</g>`;
+
+const S=[
+{t:'Who rides',log:'Who can use transport, and what to set up first.',scene:()=>`${city}${ground}${cab(110,262,'drive')}
+${chip(40,36,'A business service, not a right',0)}
+<g data-on="1" transform="translate(560 96)"><rect width="230" height="140" rx="14" fill="${IN}"/><rect width="230" height="38" rx="14" fill="${M}"/>${t(16,27,'Sutherland ID',{size:19,c:'#fff',w:800})}<circle cx="44" cy="86" r="24" fill="${SK}"/>${t(82,80,'Active',{size:20,c:BG,w:800})}${t(82,106,'Tagged B&amp;M',{size:18,c:BG})}</g>
+${chip(40,100,'Level 5 and above: Special cab, 24 h ahead',2,SK)}
+<g data-on="3">${pin(870,300)}${t(870,200,'Address, landmark,',{a:'middle',size:18,c:SO})}${t(870,222,'mobile in 48 h',{a:'middle',size:18,c:SO})}</g>`},
+{t:'Areas and boundaries',log:'Where you get picked up, and where you walk to a point.',scene:()=>`
+<g data-on="0"><circle cx="620" cy="210" r="170" fill="${M}" fill-opacity=".08" stroke="${M}" stroke-width="3" class="dash"/><circle cx="620" cy="210" r="9" fill="${M}"/>${t(620,248,'Cairo',{a:'middle',size:22,w:800})}${t(620,64,'60 km',{a:'middle',size:24,c:M,w:900})}
+<circle cx="200" cy="190" r="110" fill="${SK}" fill-opacity=".08" stroke="${SK}" stroke-width="3" class="dash"/><circle cx="200" cy="190" r="8" fill="${SK}"/>${t(200,226,'Alexandria',{a:'middle',size:20,w:800})}${t(200,104,'35 km',{a:'middle',size:22,c:SK,w:900})}</g>
+<g data-on="1"><path d="M540 300 Q560 240 620 210" stroke="${IN}" stroke-width="3" stroke-dasharray="6 8" fill="none"/><rect x="520" y="296" width="36" height="30" fill="${IN}"/><path d="M514 298 L538 276 L562 298Z" fill="${IN}"/>${t(470,350,'Home pickup inside',{size:18,c:SO})}</g>
+<g data-on="2" transform="translate(735 300)"><path d="M0 40 V-30" stroke="${IN}" stroke-width="4"/><path d="M0 -30 H40 L32 -16 H0Z" fill="${SK}"/>${t(-10,62,'Collection point',{size:18,c:SO})}</g>
+<g data-on="3"><circle cx="880" cy="70" r="10" fill="none" stroke="${IN}" stroke-width="4"/>${t(880,40,'Boundary point',{a:'middle',size:18,c:SO})}${t(880,108,'with approval',{a:'middle',size:16,c:SO})}</g>`},
+{t:'Pickup',log:'Be early, be seen, confirm you boarded.',scene:()=>`${city}${ground}${cab(300,262,'drive')}${pin(620,350)}${person(680,272)}
+${clock(840,110,'15 min early',0)}
+${chip(40,36,'Driver waits 5 min, then 1 min at each stop',1)}
+<g data-on="2" transform="translate(720 278)"><rect width="74" height="48" rx="6" fill="${IN}"/><circle cx="20" cy="24" r="10" fill="${SK}"/><path d="M38 18 H64 M38 30 H58" stroke="${BG}" stroke-width="4"/></g>
+<g data-on="3"><g transform="translate(500 70)"><rect width="200" height="58" rx="29" fill="${SK}"/>${t(100,37,'Board or OTP',{a:'middle',size:22,c:BG,w:800})}</g></g>`},
+{t:'Drop-off',log:'When cabs leave, and how far they take you.',scene:()=>`${ground}
+<g transform="translate(40 120)"><rect width="200" height="232" fill="#1E1B52"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${22+c*60}" y="${22+r*48}" width="38" height="26" fill="${SK}" opacity="${(r+c)%2?.25:.6}"/>`).join('')).join('')}<rect x="76" y="186" width="48" height="46" fill="${M}"/>${t(100,-14,'Shift logout',{a:'middle',size:20,c:SO})}</g>
+${cab(290,262,'leave')}${clock(560,100,'Cab leaves +35 min',0)}
+${chip(670,36,'Women: door to door, 24 h',1,SK)}
+${chip(470,206,'Men: point 7 AM–7 PM, within 1 km 8 PM–6 AM',2)}
+${chip(560,290,'Shift extended? Take the next drop',3,SK)}`},
+{t:'Cancellations and no-shows',log:'The cut-off times, and what a no-show costs.',scene:()=>`
+<path d="M60 160 H900" stroke="${SO}" stroke-width="4"/>
+<g>${[[400,'Shift start'],[840,'Shift end']].map(([x,l])=>`<circle cx="${x}" cy="160" r="12" fill="${IN}"/>${t(x,132,l,{a:'middle',size:20,w:800})}`).join('')}</g>
+<g data-on="0"><rect x="160" y="176" width="240" height="14" rx="7" fill="${M}"/>${t(280,222,'Pickup: cancel 6 h before',{a:'middle',size:19,c:SO})}<rect x="760" y="176" width="80" height="14" rx="7" fill="${SK}"/>${t(800,222,'Drop: 2 h',{a:'middle',size:19,c:SO})}</g>
+${chip(40,40,'Ad hoc rides: your manager or SPOC asks',1,SK)}
+<g data-on="2">${[1,2,3,4].map(n=>`<g transform="translate(${120+(n-1)*130} 290)"><circle r="34" fill="${n>2?M:NV}" stroke="${n>2?M:SO}" stroke-width="3"/>${t(0,9,n,{a:'middle',size:26,w:900})}${t(0,60,n>2?'100 EGP':'Free',{a:'middle',size:17,c:n>2?M:SO,w:700})}</g>`).join('')}</g>
+${chip(660,262,'Disagree? Tell us within 24 h',3)}`},
+{t:'Help, respect and safety',log:'Who to call, and how to ride together.',scene:()=>`
+${phone(30,80,0,['01000094944','Press 1','Alexandria','Press 2 Cairo'])}
+<g data-on="1"><path d="M240 70 H560 Q580 70 580 90 V140 Q580 160 560 160 H300 L270 186 L276 160 H240 Q220 160 220 140 V90 Q220 70 240 70Z" fill="${SK}"/>${t(400,124,'Call the hotline, not an argument',{a:'middle',size:19,c:BG,w:800})}</g>
+${no(330,280,`<path d="M-22 6 H18 M18 0 V12" stroke="${IN}" stroke-width="7"/>`,'No smoking',2)}
+${no(470,280,`<path d="M-14 -16 V18 M10 -16 V18 M-4 -16 V0" stroke="${IN}" stroke-width="5"/>`,'No food or drinks',2)}
+<g data-on="3">${person(720,230,M)}${person(800,230,SK)}<path d="M740 268 Q760 252 780 268" stroke="${IN}" stroke-width="6" fill="none"/>${t(760,340,'One team',{a:'middle',size:26,w:900,st:'125%'})}</g>`}
+];
+const LES=[
+['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials.'],
+['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
+['Be at your pickup point 15 minutes early and contact your driver at least 15 minutes before the trip.','The driver waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the driver. No confirmation counts as a no-show.'],
+['Cabs leave 35 minutes after shift logout. Be at the drop parking 15 minutes before.','Female employees: door-to-door, 24 hours a day.','Male employees: collection point 7 AM to 7 PM, within 1 km of home 8 PM to 6 AM.','If your shift is extended, you take the next available drop.'],
+['Cancel a pickup at least 6 hours before shift start, a drop at least 2 hours before shift end (app or IVR).','Ad hoc pickups need 6 hours notice, ad hoc drops 2 hours, requested by your manager or SPOC.','Two no-shows a month carry no penalty. From the third, 100 EGP applies to every no-show that month.','Raise a no-show concern within 24 hours.'],
+['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the driver. Call the hotline on the spot, then report in the app within the next business day.','No smoking, food or drinks in the vehicle. No personal questions or requests to drivers.','Drivers and the Logistics team are one team with you: respect their time and they respect yours.']];
+const QA=[
+['You are a Level 5 employee and need a ride. What do you do?','Use the Special cab request. Free group transport is for B&M employees up to Level 4.5 and contract staff.'],
+['Your home is in a restricted area. Where do you board?','At the designated collection point, not at your door.'],
+['Your driver has not arrived and the trip time has passed. What next?','Stay at your point and call the driver. At 15 minutes late call the hotline and press 3 so the transport admin can validate another cab.'],
+['Your shift ends late. Will the cab leave without you?','Tell your manager or SPOC and the hotline. The cab leaves 35 minutes after logout, so plan to be at the drop parking on time.'],
+['You cannot work tomorrow and your pickup is in 3 hours. Can you still cancel?','No. The cut-off is 6 hours before shift start, so it counts as a no-show. Cancel early next time.'],
+['The driver is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within the next business day.']];
+
+const $=i=>document.getElementById(i),KEY='sle-inductions-done',DUR=6500;
+let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const svg=(i)=>`<svg viewBox="0 0 960 400" aria-hidden="true">${S[i].scene()}</svg>`;
+function list(){
+ $('reel').innerHTML=S.map((s,i)=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>Session ${i+1} of 6</small><h3>${s.t}</h3><span>${s.log}</span></div></button>`).join('');
+ $('bar').style.width=(done.length/6*100)+'%';$('count').textContent=`${done.length} of 6 watched`;
+}
+let cur=0,beat=0,timer=0,playing=true,left=DUR,started=0,lastFocus=null;
+function open(i){
+ lastFocus=document.activeElement;cur=i;beat=-1;
+ $('player').hidden=false;document.body.style.overflow='hidden';
+ $('scene').innerHTML=svg(i);$('cNum').textContent=`Session ${i+1} of 6`;$('cTitle').textContent=S[i].t;
+ $('seg').innerHTML=LES[i].map(()=>'<i><b></b></i>').join('');
+ $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
+ const st=$('stage');st.className='stage';void st.offsetWidth;
+ if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
+ setPlay(true);clearTimeout(timer);
+ timer=setTimeout(()=>{st.classList.add('open');timer=setTimeout(()=>{st.classList.add('rolling');go(0)},1500)},150);
+ $('pp').focus();
+}
+function go(b){
+ clearTimeout(timer);const n=LES[cur].length;
+ if(b>=n){end();return}
+ beat=Math.max(0,b);$('check').hidden=true;
+ $('stage').classList.add('open','rolling');
+ document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
+ const sub=$('sub');sub.classList.remove('in');void sub.offsetWidth;sub.textContent=LES[cur][beat];sub.classList.add('in');
+ [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',DUR+'ms')});
+ left=DUR;if(playing)arm();else $('seg').children[beat].classList.add('paused');
+}
+function arm(){started=Date.now();clearTimeout(timer);timer=setTimeout(()=>go(beat+1),left)}
+function end(){
+ [...$('seg').children].forEach(e=>e.className='done');
+ if(!done.includes(cur)){done.push(cur);save();list()}
+ $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
+ $('go').textContent=cur<5?'Next session':'Back to all sessions';$('check').hidden=false;$('show').focus();
+}
+function setPlay(p){
+ playing=p;$('pp').setAttribute('aria-label',p?'Pause':'Play');
+ $('ppI').innerHTML=p?'<path d="M9 6v12M15 6v12"/>':'<path d="M8 5l11 7-11 7z"/>';
+ const r=$('seg').querySelector('.run');if(r)r.classList.toggle('paused',!p);
+}
+function toggle(){
+ if(beat<0)return;
+ if(playing){clearTimeout(timer);left-=Date.now()-started;setPlay(false)}else{setPlay(true);arm()}
+}
+function close(){
+ clearTimeout(timer);$('player').hidden=true;document.body.style.overflow='';
+ history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
+}
+$('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)open(+f.dataset.i)});
+$('playAll').onclick=()=>open(0);
+$('reset').onclick=()=>{done=[];save();list()};
+$('close').onclick=close;$('pp').onclick=toggle;
+$('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
+$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus()};
+$('go').onclick=()=>cur<5?open(cur+1):close();
+addEventListener('keydown',e=>{if($('player').hidden)return;
+ if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
+ else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+function route(){const m=/^#s([1-6])$/.exec(location.hash);if(m)open(+m[1]-1)}
+addEventListener('hashchange',route);
+list();route();
+}
+</script>
+</body>
+</html>
