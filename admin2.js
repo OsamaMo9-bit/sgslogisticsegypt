@@ -8,7 +8,8 @@ function qa(s,r){return[].slice.call((r||document).querySelectorAll(s))}
 /* ---------- day / night mode ---------- */
 var css=document.createElement("style");css.textContent=[
 "html.day{--ink:#16143F;--soft:#5A5F7A;--line:#D9DCE8;--bg:#F3F4F8}",
-"html.day body{background:linear-gradient(160deg,#F7F8FC,#ECEEF6) fixed;color:#16143F}",
+"html.day{background:linear-gradient(160deg,#F7F8FC,#ECEEF6) fixed!important}html.day body{background:transparent!important;color:#16143F}",
+"html.day #bgm{opacity:.18;filter:invert(1) hue-rotate(180deg)}",
 "html.day .c,html.day #ei,html.day .kp,html.day .ch{background:#fff!important;border-color:#E1E4EE!important;box-shadow:0 10px 30px -18px rgba(22,20,63,.25)}",
 "html.day input,html.day select,html.day textarea{background:#fff;color:#16143F;border-color:#D9DCE8}",
 "html.day .b.g{background:#E9EBF3;color:#16143F}",
