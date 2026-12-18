@@ -419,7 +419,7 @@ var s=document.createElement("style");s.textContent=["body.out nav{display:block
 var sb=$("#ba");
 if(sb){sb.insertAdjacentHTML("afterend",'<button type="button" class="btn g" id="gstB">Continue as a guest</button><p id="gstN">No account needed to read the guide, see the routes map and find our contacts.</p>');
 $("#gstB").onclick=function(){b.classList.add("gst");show("guide")}}
-if(/[?&]guest=1/.test(location.search)&&b.classList.contains("out"))show("guide");
+if(/[?&]guest=1/.test(location.search)&&b.classList.contains("out"))show(location.hash==="#contact"?"contact":"guide");
 var hm=$('[data-t="home"]',nav);
 if(hm){hm.onclick=function(){if(b.classList.contains("out"))show("auth");else show("home")};
 function lab(){var out=b.classList.contains("out");if(!out&&b.classList.contains("gst"))b.classList.remove("gst");var g=out,w=hm.lastChild;if(w&&w.nodeType===3){var n=g?"Sign in":"Home";if(w.nodeValue!==n)w.nodeValue=n}}
