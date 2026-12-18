@@ -29,7 +29,7 @@ var css=document.createElement("style");css.textContent=[
 "#v-help .qo::-webkit-scrollbar{display:none}",
 "#v-help .qo button{flex:none;border:1px solid rgba(10,132,255,.6);background:rgba(10,132,255,.12);color:#9BCBFF;border-radius:999px;padding:8px 14px;font:600 14px/1 system-ui;cursor:pointer}",
 "#v-help .comp{align-items:center;background:rgba(255,255,255,.06);border-radius:26px;padding:5px;gap:6px}",
-"#v-help .comp textarea{background:transparent;border:1.5px solid rgba(255,255,255,.18);min-height:40px;height:40px;padding:9px 14px;border-radius:20px;font-size:16px}",
+"#v-help .comp textarea{background:transparent;border:1.5px solid rgba(255,255,255,.18);min-height:40px;height:40px;padding:9px 14px;border-radius:20px;font-size:16px;overflow:hidden}",
 "#v-help .comp .ic{width:38px;height:38px;font-size:18px;background:rgba(255,255,255,.14)}",
 "#v-help .comp .ic.p{background:#0A84FF}"
 ].join("\n");document.head.appendChild(css);
