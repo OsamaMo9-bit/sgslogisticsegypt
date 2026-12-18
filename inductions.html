@@ -97,6 +97,18 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 @keyframes pulse{50%{scale:1.12}}
 @keyframes dash{to{stroke-dashoffset:-180}}
 .frame .drive,.frame .leave,.frame .pulse,.frame .dash{animation:none}
+/* cut-off scene: the notice windows grow back from trip time, the 6 h clock sweeps, a cab rides toward the trip */
+.grow{transform-box:fill-box;transform-origin:100% 50%}
+[data-on].on .grow{animation:grow 1.1s cubic-bezier(.2,.9,.2,1) both}[data-on].on .grow.g2{animation-delay:.35s}
+@keyframes grow{from{scale:0 1}}
+.sweep{stroke-dashoffset:100}
+[data-on].on .sweep{animation:sweep 2.2s .5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sweep{to{stroke-dashoffset:0}}
+[data-on].on .pop{animation:pop .6s .3s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{scale:.2;opacity:0}}
+.ride{animation:ride 7s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes ride{0%{translate:0 0}70%,100%{translate:780px 0}}
+.frame .grow,.frame .sweep,.frame .pop,.frame .ride{animation:none}.frame .sweep{stroke-dashoffset:0}
 text{font-family:Archivo,system-ui,sans-serif}
 /* the guide: a real person who talks you through each session */
 .talk{width:min(900px,100%);display:flex;align-items:center;gap:clamp(12px,2.2vw,24px)}
@@ -300,8 +312,10 @@ ${chip(560,130,'Own car? Set Status to No',1,SK)}
 ${chip(560,200,'All six green = planned',3)}
 ${clock(700,320,'',3)}${t(780,330,'24 h to reflect',{size:20,c:SK,w:800})}`},
 {t:'Adhoc requests and cut-offs',log:'Notice times, the 12-hour gap and replacements.',scene:()=>`
-<path d="M60 150 H900" stroke="${SO}" stroke-width="4"/><circle cx="860" cy="150" r="12" fill="${IN}"/>${t(860,124,'Trip time',{a:'middle',size:19,w:800})}
-<g data-on="0"><rect x="160" y="166" width="700" height="14" rx="7" fill="${M}"/>${t(300,206,'Pickup: 12 h notice',{size:19,c:SO})}<rect x="714" y="186" width="146" height="14" rx="7" fill="${SK}"/>${t(714,226,'Drop: 2.5 h',{size:19,c:SO})}</g>
+<path d="M60 150 H900" stroke="${SO}" stroke-width="4"/><path class="dash" d="M60 150 H860" stroke="${SK}" stroke-width="4" opacity=".55"/><circle cx="860" cy="150" r="12" fill="${IN}"/><circle class="pulse" cx="860" cy="150" r="20" fill="none" stroke="${M}" stroke-width="3"/>${t(860,124,'Trip time',{a:'middle',size:19,w:800})}
+<g class="ride"><rect x="40" y="132" width="44" height="22" rx="8" fill="${M}"/><circle cx="52" cy="156" r="5" fill="${IN}"/><circle cx="72" cy="156" r="5" fill="${IN}"/></g>
+<g data-on="0"><rect class="grow" x="510" y="166" width="350" height="14" rx="7" fill="${M}"/>${t(510,206,'Pickup: 6 h notice',{size:19,c:SO,w:800})}<rect class="grow g2" x="714" y="186" width="146" height="14" rx="7" fill="${SK}"/>${t(714,226,'Drop: 2.5 h',{size:19,c:SO})}
+<g class="pop" transform="translate(420 236)"><circle r="44" fill="${IN}" opacity=".12"/><circle r="38" fill="none" stroke="${SO}" stroke-width="6" opacity=".25"/><circle class="sweep" r="38" fill="none" stroke="${M}" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/><text text-anchor="middle" y="9" font-size="26" font-weight="900" fill="${IN}">6 h</text></g></g>
 ${chip(40,40,'12 h between pickups, and drops',1,SK)}
 ${chip(40,250,'Change = replacement, not delete',2)}
 <g data-on="3">${box(480,258,150,'Check IROZ',3)}${box(640,258,150,'Check Smart',3)}${box(800,258,140,'Decide',3,M)}${t(710,350,'Create, replace or reject',{a:'middle',size:18,c:SO})}</g>`}
@@ -317,7 +331,7 @@ LES.push(
 ['A Business SPOC manages contact numbers, transport address, collection point, geo-code, adhoc requests and cancellations.','You have the same tools as a Manager, with a wider scope: a Manager covers direct reportees, a SPOC the whole business account.','Employees can view their requests and cancel, but they cannot raise adhoc requests. Managers and SPOCs do.','If someone\'s transport is not planned, it is usually an eligibility flag you can fix in User Management.'],
 ['Next week, Monday to Sunday, goes into WFM IROZ before Friday 11:30 PM.','At 11:30 PM on Friday the roster syncs to Smart Transport for route and vehicle planning.','A change this week, or anything IROZ can no longer take, is an adhoc request in Smart Transport.','Typical triggers: a shift swap, a timing change, an extra working day, or overtime.'],
 ['Employee Status must be Active, and WAH Type must be B&M. WFH or Hybrid means no transport.','Transport Status must be Yes. If someone uses their own transport, set it to No to avoid no-show records.','Address and contact updated, geo-code pinned and saved, and the nearest pickup point saved.','All six must be green before the employee is planned. Any change takes 24 hours to reflect in trips.'],
-['In Smart Transport, adhoc pickups need 12 hours notice and drops 2.5 hours. Cancellations follow the same windows.','Keep 12 hours between two pickups, and 12 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
+['In Smart Transport, adhoc pickups need 6 hours notice and drops 2.5 hours. Cancellations follow the same windows.','Keep 12 hours between two pickups, and 12 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
 );
 QA.push(
 ['You left your bag in the cab. Who is responsible for it?','You are. Items left in the vehicle are not the vendor\'s or the Logistics team\'s responsibility, so check your seat before you get out.'],
@@ -330,7 +344,7 @@ QA.push(
 ['An employee asks why their transport is not planned. Where do you look first?','User Management in Smart Transport: check their six eligibility flags.'],
 ['On Wednesday you hear about a shift change for next Tuesday. Which system do you use?','IROZ, before Friday 11:30 PM, because it is next week\'s roster.'],
 ['An employee will drive to work this month. What do you change?','Set their Transport Status to No, so they do not collect no-show records.'],
-['A shift changes 8 hours before the pickup. Can you raise an adhoc pickup in Smart Transport?','No. Adhoc pickups need 12 hours notice. Call the Logistics team on 01000094944.']
+['A shift changes 4 hours before the pickup. Can you raise an adhoc pickup in Smart Transport?','No. Adhoc pickups need 6 hours notice. Call the Logistics team on 01000094944.']
 );
 /* the icon tray, using the same icons as the SMT Employee user manual */
 const ico=(k,x,on,lab)=>window.SGSign?`<g data-on="${on}"><image href="data:image/svg+xml,${encodeURIComponent(SGSign.svg(k))}" x="${x}" y="96" width="132" height="132"/>${t(x+66,262,lab,{a:'middle',size:17,c:SO,w:700})}</g>`:'';
@@ -358,7 +372,7 @@ const HL=[
 ['What a SPOC owns','Manager or SPOC','Who raises adhoc','Fix the flags first'],
 ['Next week goes in IROZ','The Friday 11:30 PM sync','This week: adhoc','Typical triggers'],
 ['Active and B&amp;M','Transport Status: Yes','Address, geo-code, point','All six green'],
-['12 hours and 2.5 hours','The 12-hour gap','Replace, don’t delete','How requests are checked'],
+['6 hours and 2.5 hours','The 12-hour gap','Replace, don’t delete','How requests are checked'],
 ['Cancel and call','Where is My Cab','Panic and De-Board','Safe Reach Home']];
 const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen, with the same icons as the user manual.',r:[8,9,10,11,17,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
 const trk=i=>TR.find(x=>x.r.includes(i)),N=S.length;
