@@ -94,16 +94,37 @@ function draw(s){
 }
 function loadRep(){api("dashStats",{}).then(function(s){say(q("#rpE"),"");draw(s)}).catch(function(x){say(q("#rpE"),x.message)})}
 
-var prev=window.tab;
+/* ---------- automations ---------- */
+IC.auto="M13 2L4 14h7l-1 8 9-12h-7z";
+var ab=document.createElement("button");ab.dataset.t="auto";ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC.auto+'"/></svg>Automations';tbar.insertBefore(ab,rb.nextSibling);
+var as=document.createElement("div");as.id="t-auto";as.className="hide";
+as.innerHTML='<h2>Automations</h2><p style="color:var(--soft);margin-top:6px">Alerts the portal sends by itself to employees who turned on alerts on their phone. Checked every 5 minutes.</p>'+
+'<div class="kps" id="auK"></div><div class="chs">'+
+'<div class="ch"><h3>Pickup reminder</h3><p style="color:var(--soft);font-size:14px;margin:0 0 10px">Before each working day\'s shift start, from the employee\'s My week.</p><label class="sw"><input type="checkbox" id="auP"> On</label><label style="margin-top:10px">Send it<select id="auPm">'+[30,45,60,75,90,120,150,180].map(function(m){return'<option value="'+m+'">'+m+" minutes before the shift</option>"}).join("")+'</select></label></div>'+
+'<div class="ch"><h3>Drop reminder</h3><p style="color:var(--soft);font-size:14px;margin:0 0 10px">Before the shift ends, reminding them the cab leaves 35 minutes after logout.</p><label class="sw"><input type="checkbox" id="auD"> On</label><label style="margin-top:10px">Send it<select id="auDm">'+[15,20,30,45,60,90].map(function(m){return'<option value="'+m+'">'+m+" minutes before the shift ends</option>"}).join("")+'</select></label></div>'+
+'</div><div class="r"><button class="b" id="auS" type="button">Save automations</button></div><div class="msg" id="auE"></div>'+
+'<div class="ch" style="margin-top:14px"><h3>Recent alerts sent</h3><div id="auL"></div></div>';
+q("#app").insertBefore(as,q("#t-ref"));
+var cs2=document.createElement("style");cs2.textContent=".sw{display:flex!important;align-items:center;gap:10px;color:var(--ink)!important;font-weight:600}.sw input{width:22px;height:22px;accent-color:#D6206E}#auL .al{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}#auL .al:first-child{border-top:0}#auL .al em{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(142,209,252,.15);color:#8ED1FC;white-space:nowrap}#auL .al span{color:var(--soft);font-size:13px}#auL .al b{font-weight:600}#auL .al i{font-style:normal;font-size:12px;color:var(--soft);white-space:nowrap}";document.head.appendChild(cs2);
+function drawAuto(r){var c=r.cfg||{},p=c.pick||{},d=c.drop||{};
+  q("#auP").checked=p.on!==false;q("#auPm").value=String(p.mins||90);q("#auD").checked=d.on!==false;q("#auDm").value=String(d.mins||30);
+  q("#auK").innerHTML=kp("au1","Employees with alerts on",0)+kp("au2","Phones receiving alerts",0)+kp("au3","Working weeks set",0);
+  num(q("#au1 b"),r.people||0);num(q("#au2 b"),r.phones||0);num(q("#au3 b"),r.weeks||0);
+  q("#auL").innerHTML=(r.recent||[]).map(function(a){return'<div class="al"><em>'+esc(a.kind)+'</em><div><b>'+esc(a.title)+" → "+esc(a.to)+"</b><br><span>"+esc(a.body)+"</span></div><i>"+new Date(a.at).toLocaleString("en-GB",{timeZone:"Africa/Cairo",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+"<br>"+esc(a.result||(a.sent?"sent":"waiting"))+"</i></div>"}).join("")||'<p style="color:var(--soft)">No alerts sent yet.</p>'}
+function loadAuto(){api("autoGet",{}).then(drawAuto).catch(function(x){say(q("#auE"),x.message)})}
+q("#auS").onclick=function(){var b=this;b.disabled=true;say(q("#auE"),"");
+  api("autoSave",{cfg:{pick:{on:q("#auP").checked,mins:+q("#auPm").value},drop:{on:q("#auD").checked,mins:+q("#auDm").value}}}).then(function(r){b.disabled=false;drawAuto(r);say(q("#auE"),"Saved. The next check runs within 5 minutes.",true)},function(x){b.disabled=false;say(q("#auE"),x.message)})};
+
+var prev=window.tab,OWN={rep:"t-rep",auto:"t-auto"};
 window.tab=function(t){
-  clearInterval(rpT);var on=t==="rep";q("#t-rep").classList.toggle("hide",!on);
-  if(!on)return prev(t);
+  clearInterval(rpT);q("#t-rep").classList.toggle("hide",t!=="rep");q("#t-auto").classList.toggle("hide",t!=="auto");
+  if(!OWN[t])return prev(t);
   prev("__none");
-  qa('#app > div[id^="t-"]').forEach(function(e){if(e.id!=="t-rep")e.classList.add("hide")});
-  qa("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="rep")});
-  loadRep();rpT=setInterval(loadRep,30000);
+  qa('#app > div[id^="t-"]').forEach(function(e){if(e.id!==OWN[t])e.classList.add("hide")});
+  qa("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  if(t==="rep"){loadRep();rpT=setInterval(loadRep,30000)}else loadAuto();
 };
-rb.onclick=function(){tab("rep")};
+rb.onclick=function(){tab("rep")};ab.onclick=function(){tab("auto")};
 q("#so").addEventListener("click",function(){clearInterval(rpT);firstShow=true;q("#rpK").innerHTML=""});
 qa("#tb button").forEach(function(b){b.addEventListener("click",function(){b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})})});
 })();
