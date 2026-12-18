@@ -5,8 +5,8 @@ var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
  {n:"Cairo TAW",c:"Cairo",img:"https://d8j0ntlcm91z4.cloudfront.net/user_3NCT5XsloSCUNIjvoFAFDULY4lk/hf_20261218_044215_de983cd0-4767-49f6-97a3-5c9533a559b8.2ab64c178714b0bfb7ec733c28a8dceb5414f3541830c97fd587ecf499b5fe02.png",alt:"The road to the Giza pyramids at golden hour"},
- {n:"Alexandria Matajer",c:"Alexandria",img:"",alt:"Alexandria Matajer office"},
- {n:"Alexandria Post Office",c:"Alexandria",img:"",alt:"Alexandria seafront"}
+ {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/office-matajer.jpg",alt:"AI image of a modern office building in Alexandria at golden hour"},
+ {n:"Alexandria Post Office",c:"Alexandria",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Alexandria_historic_buildings_DSCF5544.jpg/1280px-Alexandria_historic_buildings_DSCF5544.jpg",alt:"Historic buildings on an Alexandria street",cr:"Photo: R Prazeres, CC BY-SA 4.0, Wikimedia Commons"}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
@@ -70,8 +70,11 @@ var css=document.createElement("style");css.textContent=[
 ".oc .ocd::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,6,15,0) 35%,rgba(4,6,15,.85))}",
 ".oc .ocd b{position:absolute;left:16px;bottom:30px;font-size:clamp(16px,1.8vw,22px);color:#fff;letter-spacing:-.01em}",
 ".oc .ocd small{position:absolute;left:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75)}",
+".oc .occr{position:absolute;right:10px;top:8px;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px}",
 "@media(max-width:720px){.logos-row.oc{grid-template-columns:1fr;max-width:420px}}"
 ].join("\n");document.head.appendChild(css);
 row.classList.add("oc");
-row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small></div>"}).join("");
+row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+(o.cr?'<a class="occr" href="https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg" target="_blank" rel="noopener">'+o.cr+"</a>":"")+"</div>"}).join("");
+/* if a photo fails to load, show the drawn scene */
+[].forEach.call(row.querySelectorAll("img"),function(im,k){im.onerror=function(){var s=SKY[O[k].n];if(s)im.outerHTML=s}});
 })();

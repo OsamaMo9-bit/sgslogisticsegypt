@@ -4,11 +4,12 @@
 var hero=document.querySelector("header.hero");if(!hero)return;
 
 /* ---------- SMART app screen pieces (sample screens) ---------- */
-var top='<div class="sx-top"><b>SMART</b></div>';
-function scr(inner){return'<div class="sx-phone" aria-hidden="true"><div class="sx-screen"><i class="sx-notch"></i>'+inner+'</div></div>'}
+var LOGO='<img class="sx-logo" src="img/4.png" alt="">',SUTH='<img class="sx-suth" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="">';
+var top='<div class="sx-top"><span class="sx-pill">'+LOGO+'</span></div>';
+function scr(inner){return'<div class="sx-phone" aria-hidden="true"><div class="sx-screen"><i class="sx-notch"></i>'+inner+'<div class="sx-foot">'+SUTH+'</div></div></div>'}
 var star='<svg viewBox="0 0 46 46"><polygon points="23,2 29,17 45,17 32,27 37,43 23,33 9,43 14,27 1,17 17,17"/></svg>';
 var S={
-login:scr('<div class="sx-login"><p class="sx-word">SMART</p><p class="sx-sub">TRANSPORT</p><p class="sx-in">SL + mobile no / ID</p><p class="sx-in">Password</p><p class="sx-link">Forgot Password?</p><p class="sx-btn">Sign In</p></div>'),
+login:scr('<div class="sx-login"><p class="sx-word">'+LOGO+'</p><p class="sx-in">SL + mobile no / ID</p><p class="sx-in">Password</p><p class="sx-link">Forgot Password?</p><p class="sx-btn">Sign In</p></div>'),
 board:scr(top+'<p class="sx-hi">Today\'s trip</p><div class="sx-card"><p class="sx-k">Pickup</p><p class="sx-v">07:30</p><p class="sx-k">Vehicle</p><p class="sx-v sm">Reg. no.</p><p class="sx-k">Show</p><p class="sx-v sm">Your Sutherland ID</p></div><p class="sx-btn go">Board</p>'),
 call:scr(top+'<p class="sx-hi">Your driver</p><div class="sx-tiles"><div class="sx-tile on"><i class="sx-ic ph"></i><span>IVR call</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Where is My Cab</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Trip Cancellation</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Feedback</span></div></div><p class="sx-note">IVR shows 60 minutes before pickup, once a driver is allocated.</p>'),
 cab:scr(top+'<p class="sx-hi">Where is My Cab</p><div class="sx-map"><svg viewBox="0 0 200 180"><path d="M0 40H200M0 100H200M0 150H200M50 0V180M120 0V180M170 0V180" stroke="#E3E8F0" stroke-width="6"/><path class="sx-route" d="M20 160L50 100L120 100L120 40L180 20" fill="none" stroke="#29B6F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="sx-cab" r="9" fill="#D6206E"><animateMotion dur="6s" repeatCount="indefinite" path="M20 160L50 100L120 100L120 40L180 20"/></circle><circle cx="180" cy="20" r="7" fill="#1FD14B"/></svg></div><p class="sx-note">Active 30 minutes before your first pickup.</p>'),
@@ -67,7 +68,11 @@ css.textContent=[
 "@keyframes pxp{from{opacity:0;transform:translateY(40px) rotate(10deg)}to{opacity:1;transform:rotate(6deg)}}",
 ".sx-screen{position:relative;height:100%;border-radius:26px;background:#F4F7FB;color:#1C2B3A;overflow:hidden;font:500 clamp(8px,.9vw,12px)/1.3 system-ui,sans-serif;display:flex;flex-direction:column;gap:6%;padding-bottom:8%}",
 ".sx-notch{position:absolute;top:6px;left:50%;width:34%;height:14px;margin-left:-17%;border-radius:10px;background:#0d0d14}",
-".sx-top{background:#29B6F6;color:#fff;padding:30px 12px 10px;font-weight:800;letter-spacing:.12em}",
+".sx-top{background:linear-gradient(180deg,#1E88E5,#29B6F6);color:#fff;padding:26px 10px 8px}",
+".sx-pill{display:inline-flex;background:#fff;border-radius:7px;padding:3px 6px}.sx-pill img{height:1.6em;display:block}",
+".sx-word img{height:4em;max-width:86%}",
+".sx-foot{margin-top:auto;display:flex;justify-content:center;padding:0 10px}.sx-suth{height:1.3em;filter:brightness(0) opacity(.55)}",
+".px-brand img{height:clamp(22px,3vw,40px);display:block;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}",
 ".sx-hi{margin:0 12px;font-weight:700;font-size:1.25em}",
 ".sx-card{margin:0 12px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}",
 ".sx-k{margin:0;color:#7A8899;font-size:.85em}.sx-v{margin:0 0 6px;font-weight:800;font-size:1.6em}.sx-v.sm{font-size:1.05em;font-weight:700}",
@@ -124,7 +129,7 @@ var h='<h2 class="px-h">Ride smart: ten transport tips</h2><div class="px-track"
 P.forEach(function(p,i){
   var ext=p.h.indexOf("tel:")===0;
   h+='<article class="px-s" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+P.length+': '+p.t+'" style="background:'+p.g+'">'+
-    '<p class="px-brand" aria-hidden="true">SMART<small>TRANSPORT</small></p>'+
+    '<p class="px-brand" aria-hidden="true"><img src="img/4.png" alt=""></p>'+
     '<h3 class="px-t">'+p.t+'</h3>'+S[p.s]+
     '<div class="px-foot"><a class="px-cta" href="'+p.h+'"'+(ext?'':' tabindex="-1"')+'>'+p.b+'</a><p class="px-line"><b>'+p.c+'</b> · '+p.l+'</p></div></article>';
 });
@@ -137,7 +142,7 @@ sec.innerHTML=h;
 hero.parentNode.insertBefore(sec,hero.nextSibling);
 
 var tr=sec.querySelector("#pxT"),sl=[].slice.call(tr.children),dots=[].slice.call(sec.querySelectorAll("#pxD button")),i=0,timer=0;
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,auto=!rm,hold=false,DELAY=6500;
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,auto=true,hold=false,DELAY=5000;
 function size(){var w=sec.clientWidth,pw=w<760?Math.round(w*.86):Math.min(1240,Math.round(w*.8));sec.style.setProperty("--pw",pw+"px");return{w:w,pw:pw}}
 function go(n){
   i=(n+P.length)%P.length;var z=size();
@@ -154,10 +159,7 @@ sec.querySelector("#pxN").onclick=function(){go(i+1)};
 sec.querySelector("#pxA").onclick=function(){auto=!auto;icon();arm()};
 dots.forEach(function(d,k){d.onclick=function(){go(k)}});
 sl.forEach(function(s,k){s.addEventListener("click",function(e){if(k!==i){e.preventDefault();go(k)}})});
-sec.addEventListener("mouseenter",function(){hold=true;arm()});
-sec.addEventListener("mouseleave",function(){hold=false;arm()});
-sec.addEventListener("focusin",function(){hold=true;arm()});
-sec.addEventListener("focusout",function(){hold=false;arm()});
+/* keeps moving all the time; the pause button stops it */
 sec.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){go(i+1)}else if(e.key==="ArrowLeft"){go(i-1)}});
 var x0=null;
 tr.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;hold=true},{passive:true});
