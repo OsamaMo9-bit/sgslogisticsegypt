@@ -107,12 +107,12 @@ css.textContent=[
 ".sx-seg{margin:0 12px;display:flex;background:#E3E8F0;border-radius:8px;padding:2px;font-size:.82em}.sx-seg span{flex:1;text-align:center;padding:6px 0;border-radius:6px}.sx-seg .on{background:#29B6F6;color:#fff;font-weight:700}",
 "@media(max-width:760px){",
 ".px-s{aspect-ratio:4/5}",
-".px-t{top:9%;transform:none;max-width:86%;font-size:clamp(44px,15vw,84px)}",
+".px-t{top:8%;transform:none;max-width:90%;font-size:clamp(38px,12vw,72px)}",
 ".px-s.on .px-t{animation:none}",
 ".px-brand{top:auto;bottom:4.5%;right:5%;font-size:15px}",
 ".px-foot{right:5%;bottom:auto;top:auto;left:6%;bottom:5%;flex-direction:column;align-items:flex-start;gap:10px;max-width:56%}",
-".px-line{font-size:13px}.px-cta{padding:10px 16px;font-size:14px}",
-".sx-phone{width:40%;right:5%;bottom:14%}",
+".px-line{font-size:13px;flex:none}.px-cta{padding:10px 16px;font-size:14px}",
+".sx-phone{width:32%;right:5%;bottom:15%;border-radius:22px;padding:6px}.sx-screen{border-radius:17px;font-size:6.5px}",
 "}",
 "@media(prefers-reduced-motion:reduce){.px-track{transition:none}.px-s.on .px-t,.px-s.on .sx-phone,.px-s.on .sx-stars svg,.px-s.on .sx-panic,.sx-tile.on .sx-ic{animation:none}}"
 ].join("\n");
