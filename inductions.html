@@ -76,9 +76,17 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
 .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.45))}
 .sub.in{animation:sub .35s both}
-.roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.roles button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:650;color:var(--soft)}
-.roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.roles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:22px;padding:5px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);max-width:760px}
+.roles button{position:relative;z-index:1;min-height:52px;padding:6px 10px;border-radius:15px;border:0;background:transparent;font-weight:700;font-size:15px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.15;transition:color .3s}
+.roles button svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.roles button[aria-selected=true]{color:#fff}
+.roles .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 18px)/3);border-radius:15px;background:linear-gradient(135deg,#D6206E,#7A2A8F);box-shadow:0 10px 26px -12px rgba(214,32,110,.9);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+@media(max-width:560px){.roles button{font-size:13px;flex-direction:column;gap:4px;min-height:62px}}
+.hlx{width:min(1200px,100%);display:flex;align-items:baseline;gap:16px;min-height:1.2em}
+.hlx span{flex:none;font:800 14px/1 Archivo,system-ui;letter-spacing:.06em;color:var(--mag);padding:6px 10px;border:1px solid rgba(214,32,110,.5);border-radius:999px}
+.hlx h3{margin:0;font-size:clamp(24px,4vw,46px);font-weight:900;font-stretch:118%;line-height:1;background:linear-gradient(90deg,#fff 30%,#8ED1FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hlx.in h3{animation:hlin .6s cubic-bezier(.2,.9,.2,1) both}.hlx.in span{animation:hlin .4s both}
+@keyframes hlin{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 .trk[hidden]{display:none}
 .drive{animation:drive 2.4s cubic-bezier(.2,.7,.2,1) both}
 .leave{animation:leave 6s 1.5s ease-in infinite}
@@ -98,7 +106,10 @@ text{font-family:Archivo,system-ui,sans-serif}
 <a class="back" href="portal.html">Back to the portal</a>
 <h1>Inductions</h1>
 <p>Short sessions with voice-over: the full transport policy, the SMART app screen by screen, and a set for SPOCs. Turn your sound on and watch each group in order. Every session ends with a question.</p>
-<div class="roles" id="roles" role="group" aria-label="Choose your sessions"><button type="button" data-r="all" aria-pressed="true">All sessions</button><button type="button" data-r="1">SMART app user manual</button><button type="button" data-r="2">SPOCs user manual</button><button type="button" data-r="0">Transport policy</button></div>
+<div class="roles" id="roles" role="tablist" aria-label="Choose your sessions"><i class="pill" aria-hidden="true"></i>
+<button type="button" role="tab" data-r="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Transport policy</button>
+<button type="button" role="tab" data-r="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>SMART app user manual</button>
+<button type="button" role="tab" data-r="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOCs user manual</button></div>
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </header>
 <div id="reel"></div>
@@ -106,6 +117,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 
 <section id="player" hidden aria-label="Induction session">
 <button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="hlx" aria-live="polite"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
 <p class="sub" id="sub" aria-live="polite"></p>
 <div class="ctl">
@@ -143,7 +155,7 @@ const S=[
 ${chip(40,36,'A business service, not a right',0)}
 <g data-on="1" transform="translate(560 96)"><rect width="230" height="140" rx="14" fill="${IN}"/><rect width="230" height="38" rx="14" fill="${M}"/>${t(16,27,'Sutherland ID',{size:19,c:'#fff',w:800})}<circle cx="44" cy="86" r="24" fill="${SK}"/>${t(82,80,'Active',{size:20,c:BG,w:800})}${t(82,106,'Tagged B&amp;M',{size:18,c:BG})}</g>
 ${chip(40,100,'Level 5 and above: Special cab, 24 h ahead',2,SK)}
-<g data-on="3">${pin(870,300)}${t(870,200,'Address, landmark,',{a:'middle',size:18,c:SO})}${t(870,222,'mobile in 48 h',{a:'middle',size:18,c:SO})}</g>`},
+<g data-on="3">${pin(870,300)}${t(870,178,'Address, landmark,',{a:'middle',size:18,c:SO})}${t(870,200,'mobile in 48 h',{a:'middle',size:18,c:SO})}${t(870,222,'or your SPOC on ETS',{a:'middle',size:16,c:SK,w:700})}</g>`},
 {t:'Areas and boundaries',log:'Where you get picked up, and where you walk to a point.',scene:()=>`
 <g data-on="0"><circle cx="620" cy="210" r="170" fill="${M}" fill-opacity=".08" stroke="${M}" stroke-width="3" class="dash"/><circle cx="620" cy="210" r="9" fill="${M}"/>${t(620,248,'Cairo',{a:'middle',size:22,w:800})}${t(620,64,'60 km',{a:'middle',size:24,c:M,w:900})}
 <circle cx="200" cy="190" r="110" fill="${SK}" fill-opacity=".08" stroke="${SK}" stroke-width="3" class="dash"/><circle cx="200" cy="190" r="8" fill="${SK}"/>${t(200,226,'Alexandria',{a:'middle',size:20,w:800})}${t(200,104,'35 km',{a:'middle',size:22,c:SK,w:900})}</g>
@@ -176,7 +188,7 @@ ${no(470,280,`<path d="M-14 -16 V18 M10 -16 V18 M-4 -16 V0" stroke="${IN}" strok
 <g data-on="3">${person(720,230,M)}${person(800,230,SK)}<path d="M740 268 Q760 252 780 268" stroke="${IN}" stroke-width="6" fill="none"/>${t(760,340,'One team',{a:'middle',size:26,w:900,st:'125%'})}</g>`}
 ];
 const LES=[
-['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials.'],
+['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials, or contact your SPOC to update your location on the ETS portal.'],
 ['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
 ['Be at your pickup point 15 minutes early and contact your driver at least 15 minutes before the trip.','The driver waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the driver. No confirmation counts as a no-show.'],
 ['Cabs leave 35 minutes after shift logout. Be at the drop parking 15 minutes before.','Female employees: door-to-door, 24 hours a day.','Male employees: collection point 7 AM to 7 PM, within 1 km of home 8 PM to 6 AM.','If your shift is extended, you take the next available drop.'],
@@ -194,7 +206,9 @@ const QA=[
 const BL='#29B6F6',GR='#1FD14B',RD='#E53935',DK='#1C2B3A',GY='#7A8899';
 const smart=(x,y,on,body,bar=true)=>`<g data-on="${on}" transform="translate(${x} ${y})"><rect width="180" height="340" rx="26" fill="#0d0d14"/><rect x="8" y="8" width="164" height="324" rx="20" fill="#F4F7FB"/>${bar?`<path d="M8 28a20 20 0 0120-20h124a20 20 0 0120 20v28H8z" fill="${BL}"/>${t(22,42,'SMART',{size:15,c:'#fff',w:900})}`:''}<rect x="66" y="14" width="48" height="10" rx="5" fill="#0d0d14"/><g transform="translate(8 56)">${body}</g></g>`;
 const sT=(y,l,o={})=>t(o.x??14,y,l,{size:o.size||13,c:o.c||DK,w:o.w||700,a:o.a});
-const sRow=(y,l,o={})=>`<rect x="8" y="${y}" width="148" height="28" rx="7" fill="${o.hl?BL:'#fff'}"/>${o.dot?`<circle cx="22" cy="${y+14}" r="6" fill="${o.dot}"/>`:''}${t(o.dot?34:18,y+19,l,{size:12,c:o.hl?'#fff':DK,w:o.hl?800:600})}`;
+/* the SMT user manual icons, drawn by signs.js */
+const mini=(k,x,y,s)=>window.SGSign?`<image href="data:image/svg+xml,${encodeURIComponent(SGSign.svg(k,{tile:false}))}" x="${x}" y="${y}" width="${s}" height="${s}"/>`:'';
+const sRow=(y,l,o={})=>`<rect x="8" y="${y}" width="148" height="28" rx="7" fill="${o.hl?BL:'#fff'}"/>${o.ic?mini(o.ic,11,y+2,24):o.dot?`<circle cx="22" cy="${y+14}" r="6" fill="${o.dot}"/>`:''}${t(o.ic?40:o.dot?34:18,y+19,l,{size:12,c:o.hl?'#fff':DK,w:o.hl?800:600})}`;
 const sBtn=(y,l,c=BL)=>`<rect x="12" y="${y}" width="140" height="30" rx="8" fill="${c}"/>${t(82,y+20,l,{size:13,c:'#fff',w:800,a:'middle'})}`;
 const sIn=(y,l,h=28)=>`<rect x="12" y="${y}" width="140" height="${h}" rx="6" fill="#fff" stroke="#E3E8F0" stroke-width="2"/>${t(20,y+18,l,{size:11,c:GY,w:500})}`;
 const sTile=(x,y,l,c=BL)=>`<g transform="translate(${x} ${y})"><rect width="68" height="58" rx="10" fill="#fff"/><rect x="10" y="9" width="22" height="22" rx="6" fill="${c}"/>${t(10,49,l,{size:10,c:DK,w:700})}</g>`;
@@ -238,14 +252,15 @@ ${chip(310,116,'My Routes: cab, driver, time',1)}
 ${chip(310,186,'Driver changed? Pull down',2,SK)}
 ${chip(310,256,'Bell: notifications',3)}`},
 {t:'Every trip in the app',log:'IVR, Where is My Cab, Board, Panic and Safe Reach Home.',scene:()=>`
-${smart(50,30,0,`${sT(26,'Today',{size:15})}${sRow(40,'IVR call driver',{dot:GR})}${sRow(74,'Where is My Cab',{dot:BL})}${sRow(108,'Board',{dot:BL})}${sRow(142,'Panic Button',{dot:RD})}${sRow(176,'De-Board',{dot:BL})}${sRow(210,'Safe Reach Home',{dot:GR})}`)}
+${smart(50,30,0,`${sT(26,'Today',{size:15})}${sRow(40,'IVR call driver',{ic:'call'})}${sRow(74,'Where is My Cab',{ic:'cab'})}${sRow(108,'Board',{ic:'deboard'})}${sRow(142,'Panic Button',{ic:'sos'})}${sRow(176,'De-Board',{ic:'deboard'})}${sRow(210,'Safe Reach Home',{ic:'home'})}`)}
+<g data-on="0">${mini('call',780,40,110)}</g><g data-on="1">${mini('cab',780,40,110)}</g><g data-on="2">${mini('sos',780,40,110)}</g><g data-on="3">${mini('home',780,40,110)}</g>
 ${ring(62,122,156,36,0)}${ring(62,156,156,36,1)}${ring(62,190,156,70,2,RD)}${ring(62,258,156,70,3)}
 ${clock(400,110,'60 min: IVR',0)}${clock(600,110,'30 min: cab',1)}
 ${chip(310,236,'Board, Panic until you get out',2)}
 ${chip(310,306,'De-Board, then Safe Reach Home',3,SK)}`},
 {t:'Cancel, rate and feedback',log:'Cancel in time, rate every trip, follow your reports.',scene:()=>`
 ${smart(50,30,0,`<rect x="0" y="0" width="164" height="276" fill="#000" opacity=".35"/><rect x="10" y="30" width="144" height="220" rx="12" fill="#fff"/>${sT(56,'How was your trip?',{x:20,size:13})}${sT(80,'Trip type      Drop',{x:20,size:11,c:GY,w:500})}<g fill="${GR}">${[0,1,2,3,4].map(k=>`<polygon data-on="1" transform="translate(${22+k*25} 94) scale(.48)" points="${starP}"/>`).join('')}</g>${sT(140,'Excellent',{a:'middle',x:82,c:GR,w:800})}${sIn(152,'Leave your comment')}${sBtn(194,'Submit')}`)}
-${chip(290,46,'Cancel: pickup 6 h, drop 2 h',0)}
+<g data-on="0">${mini('cancel',800,150,120)}</g>${chip(290,46,'Cancel: pickup 6 h, drop 2 h',0)}
 ${chip(290,116,'Rate: stars, comment, Submit',1,SK)}
 ${chip(290,186,'Feedback: category, sub-category',2)}
 ${chip(290,256,'Track: Menu, Feedback Details',3,SK)}`},
@@ -309,6 +324,26 @@ ${ico('cancel',40,0,'Trip Cancellation')}${ico('call',196,0,'IVR')}${ico('cab',3
 ${chip(560,318,'Each icon follows its own timing',3)}`});
 LES.push(['Trip Cancellation shows once your trip sheet ID is generated. IVR shows 60 minutes before pickup, once a driver is allocated, so you can call your driver.','Where is My Cab turns on 30 minutes before the first pickup of the trip, and disappears once you board.','The Panic button is active from boarding until you de-board. De-Board is now in the employee app too: tap it when you reach your destination.','Safe Reach Home appears after you de-board. Press it once you are home safe. Every icon follows its own turnaround time.']);
 QA.push(['Your cab is close and you want to call the driver. Which icon do you tap?','IVR. It shows 60 minutes before pickup, once a driver is allocated.']);
+/* a headline for every tip, shown as a title slide above the scene */
+const HL=[
+['A service, not a right','Who rides free','Level 5 and above','Set up your profile in 48 h'],
+['Your city boundary','Home pickup inside','Restricted areas','Outside the boundary'],
+['Be there 15 minutes early','How long the driver waits','Show your Sutherland ID','Board or share your OTP'],
+['Cabs leave 35 minutes after logout','Women: door to door','Men: points and 1 km','Shift ran late?'],
+['Cancel in time','Ad hoc rides','The no-show rule','Disagree within 24 hours'],
+['One hotline, 24/7','Never argue','Car rules','One team'],
+['Keep the car clean','No favours, no personal questions','Trip numbers are shared','What we can’t cover'],
+['Report it within 48 hours','Answered within 48 hours','Don’t argue: call us','Misconduct goes to HR'],
+['Get SMT Employee','Sign in with SL','First time? Use the OTP','Be active as B&amp;M'],
+['Open Tag Geocode','Pick your office','Find your nearest point','Save it'],
+['Your roster','My Routes','Driver changed? Refresh','Bell and helpdesk'],
+['IVR: call your driver','Where is My Cab','Board, then Panic','De-Board, Safe Reach Home'],
+['Trip Cancellation','Rate every trip','Feedback types','Track your report'],
+['What a SPOC owns','Manager or SPOC','Who raises adhoc','Fix the flags first'],
+['Next week goes in IROZ','The Friday 11:30 PM sync','This week: adhoc','Typical triggers'],
+['Active and B&amp;M','Transport Status: Yes','Address, geo-code, point','All six green'],
+['12 hours and 2.5 hours','The 12-hour gap','Replace, don’t delete','How requests are checked'],
+['Cancel and call','Where is My Cab','Panic and De-Board','Safe Reach Home']];
 const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen, with the same icons as the user manual.',r:[8,9,10,11,17,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
 const trk=i=>TR.find(x=>x.r.includes(i)),N=S.length;
 const lbl=i=>{const g=trk(i);return`${g.n} · ${g.r.indexOf(i)+1} of ${g.r.length}`};
@@ -357,6 +392,7 @@ function go(b){
  $('stage').classList.add('open','rolling');
  document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
  const sub=$('sub');sub.classList.remove('in');void sub.offsetWidth;sub.textContent=LES[cur][beat];sub.classList.add('in');
+ const hx=document.querySelector('.hlx');hx.classList.remove('in');void hx.offsetWidth;$('hlN').textContent=String(beat+1).padStart(2,'0')+' / '+String(LES[cur].length).padStart(2,'0');$('hlT').innerHTML=(HL[cur]||[])[beat]||'';hx.classList.add('in');
  left=est(LES[cur][beat]);
  [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',left+'ms')});
  if(playing){arm();speakBeat()}else{hush();$('seg').children[beat].classList.add('paused')}
@@ -383,12 +419,14 @@ function close(){
  history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
 }
 /* choose your role: show one set of sessions, remembered on this device */
-let ROLE='all';try{ROLE=new URLSearchParams(location.search).get('role')||localStorage.getItem('sle-ind-role')||'all'}catch(e){}
-function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=!(ROLE==='all'||ROLE===String(k)));document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ROLE))}
+let ROLE='0';try{ROLE=new URLSearchParams(location.search).get('role')||localStorage.getItem('sle-ind-role')||'0'}catch(e){}
+if(!/^[012]$/.test(ROLE))ROLE='0';
+function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=ROLE!==String(k));document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===ROLE));const p=document.querySelector('#roles .pill');if(p)p.style.transform='translateX(calc('+ROLE+' * (100% + 4px)))'}
+document.getElementById('roles').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;ROLE=String((+ROLE+(e.key==='ArrowRight'?1:2))%3);try{localStorage.setItem('sle-ind-role',ROLE)}catch(_){}applyRole();document.querySelector('#roles [data-r="'+ROLE+'"]').focus()});
 document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{ROLE=b.dataset.r;try{localStorage.setItem('sle-ind-role',ROLE)}catch(e){}applyRole()});
 function nxt(i){const r=trk(i).r,k=r.indexOf(i);return k<r.length-1?r[k+1]:null}
 $('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)return open(+f.dataset.i);const p=e.target.closest('[data-play]');if(p)open(TR[+p.dataset.play].r[0])});
-$('playAll').onclick=()=>open(ROLE==='all'?0:TR[+ROLE].r[0]);
+$('playAll').onclick=()=>open(TR[+ROLE].r[0]);
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
