@@ -164,6 +164,7 @@ if(n===o){say(m,"Choose a PIN different from the current one.");return}
 b.disabled=true;say(m,"");
 fetch(U+"/rest/v1/rpc/sgs_admin_setpin",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_login:cr.login,p_pin:o,p_new:n})}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})}).then(function(j){b.disabled=false;if(j&&j.status==="ok"){cr.pin=n;$("#sf").reset();say(m,"Your PIN is changed. Use the new PIN next time you sign in.",true)}else say(m,(j&&j.error)||"The current PIN is not correct.")},function(x){b.disabled=false;say(m,x.message||"No connection. Try again.")})}})();
 </script>
-<script src="team.js?v=3"></script>
+<script src="team.js?v=4"></script>
+<script src="admin2.js?v=1"></script>
 <script src="bg.js" defer></script>
 </body></html>
