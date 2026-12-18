@@ -154,13 +154,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <div class="showcase-grid">
 <div class="showcase-copy"><span class="eyebrow" data-reveal>Built around Egypt's roads</span><h2 data-reveal style="--rd:90ms">See every route at a glance</h2><p data-reveal style="--rd:180ms">Pick a route, watch the van run it, and check every pickup and drop-off point in the Map app. Live traffic and emergency help are one tap away.</p><a class="btn btn-primary" href="map.html" data-reveal style="--rd:270ms">Open the Map app <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a> <a class="btn btn-ghost" href="portal.html?guest=1" data-reveal style="--rd:330ms">Browse as guest</a></div>
 <div class="dashboard" data-reveal style="--rd:160ms">
-<div class="dash-top"><span>Pickup points per route · Cairo</span><span class="dash-live">FY27 plan</span></div>
-<div class="dash-bars" id="dBars" role="img" aria-label="Bar chart: pickup points per route, 19 routes with 1 to 6 stops each, 59 in total. Route 13 has the most with 6."></div>
+<div class="dash-top"><span>Pickup points per route · All Egypt</span><span class="dash-live">FY27 plan</span></div>
+<div class="dash-bars" id="dBars" role="img" aria-label="Bar chart: pickup points per route across all Egypt, 44 routes: 19 in Cairo with 1 to 6 stops and 25 in Alexandria with 1 stop each, 84 in total."></div>
 <div class="dash-rows">
-<div class="dash-row"><span>Route 13 · 6 stops</span><span class="dash-track"><span class="dash-fill" style="--w:100%"></span></span></div>
-<div class="dash-row"><span>Route 2 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
-<div class="dash-row"><span>Route 11 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
-<div class="dash-row"><span>Route 7 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
+<div class="dash-row"><span>All Egypt · 44 routes · 84 points</span><span class="dash-track"><span class="dash-fill" style="--w:100%"></span></span></div>
+<div class="dash-row"><span>Cairo · 19 routes · 59 points</span><span class="dash-track"><span class="dash-fill" style="--w:70%"></span></span></div>
+<div class="dash-row"><span>Alexandria · 25 routes · 25 points</span><span class="dash-track"><span class="dash-fill" style="--w:30%"></span></span></div>
 </div></div></div>
 <div class="stats" id="st"></div>
 </section>
@@ -185,8 +184,8 @@ var F=[['workflow','44 routes in Egypt','19 in Cairo and 25 in Alexandria, plann
 document.getElementById('fg').innerHTML=F.map(function(f,i){return '<div class="card" data-reveal style="--rd:'+(i*90)+'ms"><div class="card-icon"><svg class="i" viewBox="0 0 24 24">'+ICO[f[0]]+'</svg></div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join('');
 var S=[['44','Routes in Egypt'],['84','Pickup points'],['35','Drop-off areas'],['6K+','Egypt employees']];
 document.getElementById('st').innerHTML=S.map(function(s,i){return '<div class="stat" data-reveal style="--rd:'+(i*80)+'ms"><div class="stat-value">'+s[0]+'</div><div class="stat-label">'+s[1]+'</div></div>'}).join('');
-var B=[3,1,5,2,5,4,2,2,3,2,5,1,3,3,5,4,6,2,1];
-document.getElementById('dBars').innerHTML=B.map(function(n,i){return '<span class="dash-bar" style="height:'+Math.round(n/6*100)+'%;animation-delay:'+(i*60)+'ms"></span>'}).join('');
+var B=[3,1,5,2,5,4,2,2,3,2,5,1,3,3,5,4,6,2,1],NB=B.length;for(var q=0;q<25;q++)B.push(1);
+document.getElementById('dBars').innerHTML=B.map(function(n,i){return '<span class="dash-bar" style="height:'+Math.round(n/6*100)+'%;animation-delay:'+(i*30)+'ms'+(i>=NB?';background:linear-gradient(180deg,#8ED1FC,#3a6ea5)':'')+'"></span>'}).join('');
 document.getElementById('cp').textContent='Sutherland © '+new Date().getFullYear()+' All Rights Reserved.';
 var P={about:'<small>About</small><h2>Egypt Logistics <i>Team</i></h2><p>The transport team behind your ride in Cairo and Alexandria.</p><h3>Sutherland at a glance</h3><div class="mg"><div style="grid-column:1/-1"><b>6K+</b><span>Egypt employees</span></div><div><b>1987</b><span>Operating since</span></div><div><b>40K+</b><span>Employees worldwide</span></div><div><b>50%+</b><span>Of the Fortune 500 served</span></div><div><b>14</b><span>Countries Great Place To Work certified</span></div></div><h3>What we run for you</h3><ul class="ml"><li>Pickup and drop-off routes across Cairo</li><li>Door to door service for women</li><li>One hotline for Cairo and Alexandria</li><li>Every report answered within 48 hours</li></ul><a class="ext" href="https://www.sutherlandglobal.com/about-us" target="_blank" rel="noopener">Read more on sutherlandglobal.com</a>',contact:'<small>Hotline service</small><h2>New experience <i>will come to you</i></h2><p>We are building something new for the hotline. For now, the number you know is still the one to call.</p><span class="mn">01000094944</span><div class="mb2"><a href="tel:01000094944">Call</a><a class="g" href="portal.html">Smart ticket</a></div>'};
 var mo=document.getElementById('mo'),mb=document.getElementById('mb');
