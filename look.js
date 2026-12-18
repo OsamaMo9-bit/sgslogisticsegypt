@@ -52,10 +52,10 @@ if(hp&&cH&&comp&&cT){
     list.forEach(function(t){var f=document.createElement("span");f.innerHTML=t.nodeValue.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]}).replace(/https?:\/\/[^\s<]+/g,function(u){return'<a href="'+u+'" target="_blank" rel="noopener">'+u+"</a>"});t.replaceWith(f)})})}).observe(cH,{childList:true});
 }
 
-/* 2b. How to start: AI photo instead of the cartoon */
+/* 2b. How to start: real office photo (BRIX Agency stock portraits, Figma Community) instead of the cartoon */
 var ill=q("#sv-lib .ill");
 if(ill){var st=document.createElement("style");st.textContent="#sv-lib .ph{position:relative;margin:16px 0;border-radius:24px;overflow:hidden;aspect-ratio:16/8;border:1px solid var(--line)}#sv-lib .ph img{width:100%;height:100%;object-fit:cover;animation:phkb 18s ease-in-out infinite alternate}#sv-lib .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(15,14,45,.7))}#sv-lib .ph span{position:absolute;left:16px;bottom:12px;z-index:1;font-weight:700;color:#fff}@keyframes phkb{to{transform:scale(1.08) translate(-2%,-1%)}}@media(prefers-reduced-motion:reduce){#sv-lib .ph img{animation:none}}";document.head.appendChild(st);
-  var ph=document.createElement("div");ph.className="ph";ph.innerHTML='<img src="https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/how-to-start.jpg" alt="An employee scanning the code to install the SMT Employee app"><span>Scan the code, install SMT Employee, sign in with SL.</span>';
+  var ph=document.createElement("div");ph.className="ph";ph.innerHTML='<img src="https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/figx-6.jpg" alt="A smiling Sutherland employee in the office, ready to install the SMT Employee app" style="object-position:50% 30%"><span>Scan the code, install SMT Employee, sign in with SL.</span>';
   ill.replaceWith(ph)}
 
 /* 3. Trip signs gallery in How to ride */
