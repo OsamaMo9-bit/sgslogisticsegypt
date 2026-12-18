@@ -384,7 +384,7 @@ SUB("jny")}
 
 /* Guide card grid replaces the second bar; Refund gets its own main-bar button */
 function gridnav(){var gC=$("#gC"),g0=$("#v-guide");if(!gC||!g0)return;
-var D={jny:["M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6","Journey","6 steps"],rid:["M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1","How to ride","Board safely"],spg:["M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9","SPOC","For SPOCs"],ind:["M9 11l3 3 8-8M20 12v7H4V5h10","Quiz","10 questions"],lib:["M7 3h10v18H7zM11 18h2","How to start","Get the app"],pol:["M4 6h16M4 12h16M4 18h10","Trip rules","Do and dont"],com:["M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z","Communicate","Talk to us"],map:["M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zM10 9v6l5-3z","Inductions","6 sessions"]};
+var D={jny:["M6 18a2 2 0 100-4 2 2 0 000 4zM18 10a2 2 0 100-4 2 2 0 000 4zM8 16c8 0 2-6 8-6","Journey","6 steps"],rid:["M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1M17 19v1","How to ride","Board safely"],spg:["M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9","SPOC","For SPOCs"],ind:["M9 11l3 3 8-8M20 12v7H4V5h10","Quiz","10 questions"],lib:["M7 3h10v18H7zM11 18h2","How to start","Get the app"],pol:["M4 6h16M4 12h16M4 18h10","Trip rules","Do and dont"],com:["M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z","Communicate","Talk to us"],map:["M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zM10 9v6l5-3z","Inductions","17 sessions"]};
 var s=document.createElement("style");s.textContent=[
 "#sbar,#gC{display:none!important}",
 "#gG{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}",
