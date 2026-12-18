@@ -410,7 +410,7 @@ $$("#fbC button").forEach(function(b){if(new RegExp("^"+(cur==="rf"?"Refund":"Fe
 var on=document.getElementById("v-ref").classList.contains("on");fb.classList.toggle("on",on&&cur==="fb");rf.classList.toggle("on",on&&cur==="rf")}
 fb.onclick=function(){cur="fb";show("ref");ap()};rf.onclick=function(){cur="rf";show("ref");ap()};
 var oh=window.show;window.show=function(x){oh(x);if(x==="ref")ap();else rf.classList.remove("on")};
-var st=document.createElement("style");st.textContent="nav .t{overflow-x:auto;scrollbar-width:none}nav .t::-webkit-scrollbar{display:none}nav .t button{flex:1 0 auto;min-width:62px}";document.head.appendChild(st)}
+var st=document.createElement("style");st.textContent="nav .t{overflow-x:auto;scrollbar-width:none}nav .t::-webkit-scrollbar{display:none}nav .t button{flex:1 0 auto;min-width:62px};nav{top:max(10px,env(safe-area-inset-top))!important;bottom:auto!important}body{padding-top:86px}";document.head.appendChild(st)}
 
 
 /* Guest mode: browse the platform without signing in; logos go to the main page */
