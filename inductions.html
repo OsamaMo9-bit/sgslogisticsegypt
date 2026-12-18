@@ -29,6 +29,12 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 .frame h3{font-size:22px;font-stretch:112%;font-weight:800;line-height:1.1}
 .frame span{color:var(--soft);font-size:15px}
 .frame.done small::after{content:"  Watched";color:var(--mag);font-weight:700}
+.trk{margin-top:18px}
+.th{display:flex;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;padding:0 max(16px,5vw);max-width:1240px;margin:auto}
+.th>div{flex:1 1 320px}
+.th h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;font-stretch:118%;line-height:1}
+.th p{color:var(--soft);font-size:16px;margin-top:6px}
+.th span{color:var(--sky);font-size:15px}
 .tools{display:flex;gap:12px;flex-wrap:wrap;padding:0 max(16px,5vw) 64px;max-width:1240px;margin:auto}
 .btn{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:650}
 .btn.main{background:var(--mag);border-color:var(--mag);color:#fff}
@@ -83,10 +89,10 @@ text{font-family:Archivo,system-ui,sans-serif}
 <header>
 <a class="back" href="portal.html">Back to the portal</a>
 <h1>Inductions</h1>
-<p>Six short sessions with voice-over on how transport works, from your first ride to your drop home. Turn your sound on, watch them in order, then take the quiz.</p>
-<div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 of 6 watched</span></div>
+<p>Short sessions with voice-over: the full transport policy, the SMART app screen by screen, and a set for SPOCs. Turn your sound on and watch each group in order. Every session ends with a question.</p>
+<div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </header>
-<div class="reel" id="reel"></div>
+<div id="reel"></div>
 <div class="tools"><button class="btn main" id="playAll">Play from the start</button><button class="btn" id="reset">Clear watched marks</button></div>
 
 <section id="player" hidden aria-label="Induction session">
@@ -174,13 +180,128 @@ const QA=[
 ['You cannot work tomorrow and your pickup is in 3 hours. Can you still cancel?','No. The cut-off is 6 hours before shift start, so it counts as a no-show. Cancel early next time.'],
 ['The driver is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within the next business day.']];
 
+/* ---------- SMART app screens, drawn like the SMT Employee app ---------- */
+const BL='#29B6F6',GR='#1FD14B',RD='#E53935',DK='#1C2B3A',GY='#7A8899';
+const smart=(x,y,on,body,bar=true)=>`<g data-on="${on}" transform="translate(${x} ${y})"><rect width="180" height="340" rx="26" fill="#0d0d14"/><rect x="8" y="8" width="164" height="324" rx="20" fill="#F4F7FB"/>${bar?`<path d="M8 28a20 20 0 0120-20h124a20 20 0 0120 20v28H8z" fill="${BL}"/>${t(22,42,'SMART',{size:15,c:'#fff',w:900})}`:''}<rect x="66" y="14" width="48" height="10" rx="5" fill="#0d0d14"/><g transform="translate(8 56)">${body}</g></g>`;
+const sT=(y,l,o={})=>t(o.x??14,y,l,{size:o.size||13,c:o.c||DK,w:o.w||700,a:o.a});
+const sRow=(y,l,o={})=>`<rect x="8" y="${y}" width="148" height="28" rx="7" fill="${o.hl?BL:'#fff'}"/>${o.dot?`<circle cx="22" cy="${y+14}" r="6" fill="${o.dot}"/>`:''}${t(o.dot?34:18,y+19,l,{size:12,c:o.hl?'#fff':DK,w:o.hl?800:600})}`;
+const sBtn=(y,l,c=BL)=>`<rect x="12" y="${y}" width="140" height="30" rx="8" fill="${c}"/>${t(82,y+20,l,{size:13,c:'#fff',w:800,a:'middle'})}`;
+const sIn=(y,l,h=28)=>`<rect x="12" y="${y}" width="140" height="${h}" rx="6" fill="#fff" stroke="#E3E8F0" stroke-width="2"/>${t(20,y+18,l,{size:11,c:GY,w:500})}`;
+const sTile=(x,y,l,c=BL)=>`<g transform="translate(${x} ${y})"><rect width="68" height="58" rx="10" fill="#fff"/><rect x="10" y="9" width="22" height="22" rx="6" fill="${c}"/>${t(10,49,l,{size:10,c:DK,w:700})}</g>`;
+const ring=(x,y,w,h,on,c=GR)=>`<rect data-on="${on}" x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="none" stroke="${c}" stroke-width="4"/>`;
+const starP='23,2 29,17 45,17 32,27 37,43 23,33 9,43 14,27 1,17 17,17';
+const panel=(x,y,w,h,on,ttl,body)=>`<g data-on="${on}" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="14" fill="#F4F7FB"/><path d="M0 14a14 14 0 0114-14h${w-28}a14 14 0 0114 14v26H0z" fill="${BL}"/>${t(16,27,ttl,{size:16,c:'#fff',w:800})}<g transform="translate(0 40)">${body}</g></g>`;
+const wRow=(y,w,l,on,ok=true)=>`<g><rect x="14" y="${y}" width="${w-28}" height="32" rx="8" fill="#fff"/>${t(28,y+22,l,{size:15,c:DK,w:600})}<g data-on="${on}"><circle cx="${w-36}" cy="${y+16}" r="11" fill="${ok?GR:RD}"/><path d="M${w-42} ${y+16}l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`;
+const SMOKE=`<path d="M-22 6 H18 M18 0 V12" stroke="${IN}" stroke-width="7"/>`,FOOD=`<path d="M-14 -16 V18 M10 -16 V18 M-4 -16 V0" stroke="${IN}" stroke-width="5"/>`;
+const box=(x,y,w,l,on,c=SK)=>`<g data-on="${on}"><rect x="${x}" y="${y}" width="${w}" height="58" rx="12" fill="${c}"/>${t(x+w/2,y+36,l,{a:'middle',size:19,c:c===M?'#fff':BG,w:800})}</g>`;
+
+S.push(
+{t:'In the car',log:'House rules for every ride, and what we are not responsible for.',scene:()=>`
+${no(100,110,SMOKE,'No smoking',0)}${no(240,110,FOOD,'No food or drinks',0)}${no(380,110,`<path d="M-13 -8 H13 L9 20 H-9Z M-18 -13 H18 M-5 -18 H5" stroke="${IN}" stroke-width="4" fill="none"/>`,'No rubbish',0)}
+${chip(40,240,'No favours, no personal questions',1)}
+${phone(560,30,2,['Trip number','Shared line','Not a contact'])}
+${chip(470,300,'Lost items: not our responsibility',3,SK)}`},
+{t:'Feedback and conduct',log:'How to report a problem, and what happens after misconduct.',scene:()=>`
+${smart(50,30,0,`${sT(26,'Feedback',{size:15})}<rect x="12" y="38" width="140" height="24" rx="6" fill="#E3E8F0"/><rect x="58" y="40" width="48" height="20" rx="5" fill="${BL}"/>${t(35,54,'Idea',{size:9,c:DK,a:'middle'})}${t(82,54,'Complaint',{size:9,c:'#fff',a:'middle',w:800})}${t(129,54,'Thanks',{size:9,c:DK,a:'middle'})}${sIn(74,'Category')}${sIn(110,'Sub-category')}${sIn(146,'Tell us what happened',56)}${sBtn(218,'Submit')}`)}
+${clock(340,130,'Answered in 48 h',1)}
+${chip(450,50,"Don't argue: call the team",2,SK)}
+<g data-on="3">${chip(450,200,'Misconduct goes to HR',3)}${t(450,290,'Transport is on hold until',{size:20,c:SO})}${t(450,318,'the investigation ends.',{size:20,c:SO})}</g>`},
+{t:'Get the app',log:'Download SMT Employee and sign in for the first time.',scene:()=>`
+${smart(50,30,0,`${sT(40,'SMART',{a:'middle',x:82,size:28,c:BL,w:900})}${sT(58,'TRANSPORT',{a:'middle',x:82,size:10,c:GY})}${sIn(84,'SL + mobile no / ID')}${sIn(120,'Password')}${sT(168,'Forgot Password?',{a:'end',x:150,size:11,c:BL})}${sBtn(186,'Sign In')}`,false)}
+${ring(64,166,152,70,1)}${ring(104,238,112,24,2,M)}
+${chip(290,46,'Google Play or the App Store',0,SK)}
+${chip(290,116,'SL + your mobile or employee ID',1)}
+${chip(290,186,'New? Forgot Password, then OTP',2,SK)}
+${chip(290,256,'Active as B&amp;M in SuccessFactors',3)}`},
+{t:'Tag your geocode',log:'Set your address and nearest point so the cab finds you.',scene:()=>`
+${smart(50,30,0,`${sT(26,'Tag Geocode',{size:15})}<rect x="12" y="38" width="140" height="130" rx="10" fill="#fff"/><path d="M12 80H152M12 130H152M60 38V168M120 38V168" stroke="#E3E8F0" stroke-width="7"/><g class="pulse"><path d="M82 66c-12 0-20 9-20 19 0 15 20 35 20 35s20-20 20-35c0-10-8-19-20-19z" fill="${M}"/><circle cx="82" cy="85" r="7" fill="#fff"/></g>${sIn(180,'Choose the nearest point')}${sBtn(222,'Save')}`)}
+${chip(290,46,'Menu, then Tag Geocode',0,SK)}
+${chip(290,116,'Choose office city and location',1)}
+${chip(290,186,'Search address, pick nearest point',2,SK)}
+${chip(290,256,'Save. Match SuccessFactors.',3)}`},
+{t:'Your home screen',log:'Roster, My Routes and where to find help in the app.',scene:()=>`
+${smart(50,30,0,`<g data-on="3"><circle cx="146" cy="-15" r="9" fill="#fff"/><circle cx="146" cy="-15" r="4" fill="${BL}"/></g>${sT(26,'Hi there',{size:15})}${sTile(12,38,'Self roster')}${sTile(88,38,'Team roster')}${sTile(12,104,'Adhoc')}${sTile(88,104,'Feedback')}${sRow(174,'My Routes                +')}${sRow(208,'My Roster                +')}${sRow(242,'My Adhoc                  +')}`)}
+${ring(64,118,156,136,0)}${ring(62,256,156,36,1)}
+<g data-on="2" transform="translate(250 270)"><path d="M0 0a18 18 0 1 0 6-14" stroke="${SK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 -22l-2 9 9 1" stroke="${SK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+${chip(310,46,'Roster: your schedule',0,SK)}
+${chip(310,116,'My Routes: cab, driver, time',1)}
+${chip(310,186,'Driver changed? Pull down',2,SK)}
+${chip(310,256,'Bell: notifications',3)}`},
+{t:'Every trip in the app',log:'IVR, Where is My Cab, Board, Panic and Safe Reach Home.',scene:()=>`
+${smart(50,30,0,`${sT(26,'Today',{size:15})}${sRow(40,'IVR call driver',{dot:GR})}${sRow(74,'Where is My Cab',{dot:BL})}${sRow(108,'Board',{dot:BL})}${sRow(142,'Panic Button',{dot:RD})}${sRow(176,'De-Board',{dot:BL})}${sRow(210,'Safe Reach Home',{dot:GR})}`)}
+${ring(62,122,156,36,0)}${ring(62,156,156,36,1)}${ring(62,190,156,70,2,RD)}${ring(62,258,156,70,3)}
+${clock(400,110,'60 min: IVR',0)}${clock(600,110,'30 min: cab',1)}
+${chip(310,236,'Board, Panic until you get out',2)}
+${chip(310,306,'De-Board, then Safe Reach Home',3,SK)}`},
+{t:'Cancel, rate and feedback',log:'Cancel in time, rate every trip, follow your reports.',scene:()=>`
+${smart(50,30,0,`<rect x="0" y="0" width="164" height="276" fill="#000" opacity=".35"/><rect x="10" y="30" width="144" height="220" rx="12" fill="#fff"/>${sT(56,'How was your trip?',{x:20,size:13})}${sT(80,'Trip type      Drop',{x:20,size:11,c:GY,w:500})}<g fill="${GR}">${[0,1,2,3,4].map(k=>`<polygon data-on="1" transform="translate(${22+k*25} 94) scale(.48)" points="${starP}"/>`).join('')}</g>${sT(140,'Excellent',{a:'middle',x:82,c:GR,w:800})}${sIn(152,'Leave your comment')}${sBtn(194,'Submit')}`)}
+${chip(290,46,'Cancel: pickup 6 h, drop 2 h',0)}
+${chip(290,116,'Rate: stars, comment, Submit',1,SK)}
+${chip(290,186,'Feedback: category, sub-category',2)}
+${chip(290,256,'Track: Menu, Feedback Details',3,SK)}`},
+{t:'Your role as SPOC',log:'What a Business SPOC looks after in Smart Transport.',scene:()=>`
+${panel(40,30,400,340,0,'Smart Transport',['Contact number','Transport address','Collection point','Geo-code','Adhoc requests','Cancellations'].map((l,k)=>wRow(12+k*44,400,l,0)).join(''))}
+<g data-on="1">${person(560,110,SK)}${[0,1,2].map(k=>person(510+k*50,210,SO)).join('')}${t(560,300,'Manager: reportees',{a:'middle',size:18,c:SO})}
+${person(810,110,M)}${[0,1,2,3,4].map(k=>`<g transform="scale(.7)">${person((710+k*40)/.7,210/.7,SO)}</g>`).join('')}${t(810,300,'SPOC: whole account',{a:'middle',size:18,c:SO})}</g>
+${chip(470,316,'Only SPOCs raise adhoc',2)}
+${chip(470,30,'Fix flags in User Management',3,SK)}`},
+{t:'IROZ or Smart Transport',log:'Which system to use for next week, and for this week.',scene:()=>`
+<path d="M60 170 H900" stroke="${SO}" stroke-width="4"/>
+${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,k)=>`<circle cx="${100+k*125}" cy="170" r="${k===4?13:9}" fill="${k===4?M:IN}"/>${t(100+k*125,146,d,{a:'middle',size:19,w:700})}`).join('')}
+<g data-on="0"><path d="M600 120 V220" stroke="${M}" stroke-width="4" stroke-dasharray="6 6"/>${t(600,250,'11:30 PM cut-off',{a:'middle',size:20,c:M,w:800})}${box(40,40,330,'Next week: IROZ before Friday',0)}</g>
+<g data-on="1"><path d="M600 270 Q600 300 640 300 H690" stroke="${SK}" stroke-width="4" fill="none"/>${box(700,272,220,'Syncs to Smart',1,M)}</g>
+${box(40,272,420,'This week: adhoc in Smart Transport',2,M)}
+${chip(470,40,'Swap, timing, extra day, overtime',3,SK)}`},
+{t:'The six eligibility checks',log:'An employee is planned only when all six are green.',scene:()=>`
+${panel(40,30,470,340,0,'User Management',[['Employee Status: Active',0],['WAH Type: B&amp;M',0],['Transport Status: Yes',1],['Address and contact',2],['Geo-code saved',2],['Pickup point saved',2]].map(([l,o],k)=>wRow(12+k*46,470,l,o)).join(''))}
+${chip(560,60,'WFH or Hybrid: no transport',0)}
+${chip(560,130,'Own car? Set Status to No',1,SK)}
+${chip(560,200,'All six green = planned',3)}
+${clock(700,320,'',3)}${t(780,330,'24 h to reflect',{size:20,c:SK,w:800})}`},
+{t:'Adhoc requests and cut-offs',log:'Notice times, the 12-hour gap and replacements.',scene:()=>`
+<path d="M60 150 H900" stroke="${SO}" stroke-width="4"/><circle cx="860" cy="150" r="12" fill="${IN}"/>${t(860,124,'Trip time',{a:'middle',size:19,w:800})}
+<g data-on="0"><rect x="160" y="166" width="700" height="14" rx="7" fill="${M}"/>${t(300,206,'Pickup: 12 h notice',{size:19,c:SO})}<rect x="714" y="186" width="146" height="14" rx="7" fill="${SK}"/>${t(714,226,'Drop: 2.5 h',{size:19,c:SO})}</g>
+${chip(40,40,'12 h between pickups, and drops',1,SK)}
+${chip(40,250,'Change = replacement, not delete',2)}
+<g data-on="3">${box(480,258,150,'Check IROZ',3)}${box(640,258,150,'Check Smart',3)}${box(800,258,140,'Decide',3,M)}${t(710,350,'Create, replace or reject',{a:'middle',size:18,c:SO})}</g>`}
+);
+LES.push(
+['In the car: no smoking, no food or drinks, and no rubbish. This applies to drivers and employees.','No personal favours or personal questions, between riders and drivers, both ways.','Trip numbers are shared numbers. Never save them as personal contacts.','Lost items, pickups you request outside your schedule, and availability-mode rides without admin help are not the responsibility of the vendor or the Logistics team.'],
+['Report a problem in the SMART app within 48 hours: open Feedback and choose a category and subject.','Feedback is answered within 48 hours.','Disagree with the driver? Do not argue. Contact the team on the spot and let us handle it.','Misconduct toward the support team, or while using the program, is referred to HR, and your transport is on hold until the investigation ends.'],
+['Download SMT Employee from Google Play or the App Store.','Sign in with company ID SL followed by your registered mobile number or employee ID, then your password.','New user? Tap Forgot Password, enter SL with your mobile or ID, and set your password with the OTP you receive.','Your trips show only when you are active as B&M in SAP SuccessFactors.'],
+['Open the menu and choose Tag Geocode.','Select your office city, then your office location.','Search for your address, tap Next, and choose the nearest available point.','Tap Save. Update your address in SuccessFactors first, so both match.'],
+['Roster shows your schedule. Managers can see their team by date.','My Routes: tap plus for today\'s cab, driver and pickup time.','If the driver changes, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
+['IVR appears 60 minutes before pickup, once a driver is allocated, so you can call your driver.','Where is My Cab is active 30 minutes before the first pickup of the trip.','Press Board when you get in. The Panic button works from boarding until you de-board.','Tap De-Board at your destination, then press Safe Reach Home when you are home safe.'],
+['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2 hours ahead.','After each trip, rate it: tap the stars, add a comment, and Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
+['A Business SPOC manages contact numbers, transport address, collection point, geo-code, adhoc requests and cancellations.','You have the same tools as a Manager, with a wider scope: a Manager covers direct reportees, a SPOC the whole business account.','Employees can view their requests and cancel, but they cannot raise adhoc requests. Managers and SPOCs do.','If someone\'s transport is not planned, it is usually an eligibility flag you can fix in User Management.'],
+['Next week, Monday to Sunday, goes into WFM IROZ before Friday 11:30 PM.','At 11:30 PM on Friday the roster syncs to Smart Transport for route and vehicle planning.','A change this week, or anything IROZ can no longer take, is an adhoc request in Smart Transport.','Typical triggers: a shift swap, a timing change, an extra working day, or overtime.'],
+['Employee Status must be Active, and WAH Type must be B&M. WFH or Hybrid means no transport.','Transport Status must be Yes. If someone uses their own transport, set it to No to avoid no-show records.','Address and contact updated, geo-code pinned and saved, and the nearest pickup point saved.','All six must be green before the employee is planned. Any change takes 24 hours to reflect in trips.'],
+['In Smart Transport, adhoc pickups need 12 hours notice and drops 2.5 hours. Cancellations follow the same windows.','Keep 12 hours between two pickups, and 12 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
+);
+QA.push(
+['You left your bag in the cab. Who is responsible for it?','You are. Items left in the vehicle are not the vendor\'s or the Logistics team\'s responsibility, so check your seat before you get out.'],
+['The driver took a route you did not like and you are upset. What do you do?','Don\'t argue. Contact the team on the spot, then report it in the app\'s Feedback within 48 hours.'],
+['You installed the app but see no trips. What is the likely reason?','You are not yet active as B&M in SAP SuccessFactors. Ask your manager or SPOC to check your profile.'],
+['You moved house. What do you update, and in what order?','First your address in SuccessFactors, then Tag Geocode in the app with your new nearest point.'],
+['Your pickup time changed this morning. Where do you check it?','My Routes on the home screen. Pull down to refresh.'],
+['You feel unsafe during the ride. What do you press?','The Panic button. It works from the moment you board until you de-board. You can also call 01000094944.'],
+['You will not need tomorrow\'s drop. When must you cancel it?','At least 2 hours before your shift ends, in the app.'],
+['An employee asks why their transport is not planned. Where do you look first?','User Management in Smart Transport: check their six eligibility flags.'],
+['On Wednesday you hear about a shift change for next Tuesday. Which system do you use?','IROZ, before Friday 11:30 PM, because it is next week\'s roster.'],
+['An employee will drive to work this month. What do you change?','Set their Transport Status to No, so they do not collect no-show records.'],
+['A shift changes 8 hours before the pickup. Can you raise an adhoc pickup in Smart Transport?','No. Adhoc pickups need 12 hours notice. Call the Logistics team on 01000094944.']
+);
+const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen.',r:[8,9,10,11,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
+const trk=i=>TR.find(x=>x.r.includes(i)),N=S.length;
+const lbl=i=>{const g=trk(i);return`${g.n} · ${g.r.indexOf(i)+1} of ${g.r.length}`};
+
 const $=i=>document.getElementById(i),KEY='sle-inductions-done',DUR=6500;
 let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const svg=(i)=>`<svg viewBox="0 0 960 400" aria-hidden="true">${S[i].scene()}</svg>`;
 function list(){
- $('reel').innerHTML=S.map((s,i)=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>Session ${i+1} of 6</small><h3>${s.t}</h3><span>${s.log}</span></div></button>`).join('');
- $('bar').style.width=(done.length/6*100)+'%';$('count').textContent=`${done.length} of 6 watched`;
+ $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${g.n}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><button class="btn" data-play="${k}">Play ${g.n}</button></div><div class="reel">${g.r.map(i=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>${lbl(i)}</small><h3>${S[i].t}</h3><span>${S[i].log}</span></div></button>`).join('')}</div></section>`).join('');
+ $('bar').style.width=(done.length/N*100)+'%';$('count').textContent=`${done.length} of ${N} watched`;
 }
 let cur=0,beat=0,timer=0,playing=true,left=DUR,started=0,lastFocus=null;
 /* voice-over: the device's own speech voice reads each scene */
@@ -188,7 +309,7 @@ const syn=window.speechSynthesis||null;let voice=!!syn,vv=null,bt=0,tDone=false,
 try{if(localStorage.getItem('sle-ind-voice')==='0')voice=false}catch(e){}
 function pick(){if(!syn)return null;const vs=syn.getVoices().filter(v=>/^en/i.test(v.lang));for(const p of[/natural|neural/i,/google uk english female/i,/google us english/i,/samantha|serena|karen|daniel/i,/aria|jenny|libby|sonia|zira/i]){const f=vs.find(v=>p.test(v.name));if(f)return f}return vs[0]||null}
 if(syn){vv=pick();syn.onvoiceschanged=()=>{vv=pick()}}
-const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U');
+const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSL\b/g,'S L').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
 function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const u=new SpeechSynthesisUtterance(spoken(text));if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=.97;u.onend=u.onerror=()=>done&&done();syn.speak(u)}
 function hush(){bt++;if(syn)syn.cancel()}
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*430+1600):DUR}
@@ -198,7 +319,7 @@ function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path
 function open(i){
  lastFocus=document.activeElement;cur=i;beat=-1;
  $('player').hidden=false;document.body.style.overflow='hidden';
- $('scene').innerHTML=svg(i);$('cNum').textContent=`Session ${i+1} of 6`;$('cTitle').textContent=S[i].t;
+ $('scene').innerHTML=svg(i);$('cNum').textContent=lbl(i);$('cTitle').textContent=S[i].t;
  $('seg').innerHTML=LES[i].map(()=>'<i><b></b></i>').join('');
  $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
  const st=$('stage');st.className='stage';void st.offsetWidth;
@@ -224,7 +345,7 @@ function end(){
  [...$('seg').children].forEach(e=>e.className='done');
  if(!done.includes(cur)){done.push(cur);save();list()}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
- $('go').textContent=cur<5?'Next session':'Back to all sessions';$('check').hidden=false;$('show').focus();
+ $('go').textContent=nxt(cur)!=null?'Next session':'Back to all sessions';$('check').hidden=false;$('show').focus();
 }
 function setPlay(p){
  playing=p;$('pp').setAttribute('aria-label',p?'Pause':'Play');
@@ -239,18 +360,19 @@ function close(){
  clearTimeout(timer);hush();$('player').hidden=true;document.body.style.overflow='';
  history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
 }
-$('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)open(+f.dataset.i)});
+function nxt(i){const r=trk(i).r,k=r.indexOf(i);return k<r.length-1?r[k+1]:null}
+$('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)return open(+f.dataset.i);const p=e.target.closest('[data-play]');if(p)open(TR[+p.dataset.play].r[0])});
 $('playAll').onclick=()=>open(0);
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
 $('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1])};
 if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();sDone=true;next()}else if(playing&&beat>=0&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
-$('go').onclick=()=>cur<5?open(cur+1):close();
+$('go').onclick=()=>{const n=nxt(cur);n!=null?open(n):close()};
 addEventListener('keydown',e=>{if($('player').hidden)return;
  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
-function route(){const m=/^#s([1-6])$/.exec(location.hash);if(m)open(+m[1]-1)}
+function route(){const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=N)open(+m[1]-1)}
 addEventListener('hashchange',route);
 list();route();
 }
