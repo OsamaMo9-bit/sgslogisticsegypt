@@ -70,7 +70,7 @@ window.tab=function(t){
   if(!inRoom)return oTab(t);
   clearInterval(poll);
   document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="room")});
-  ["ref","chat","ppl","not"].forEach(function(k){var e=q("#t-"+k);if(e)e.classList.add("hide")});
+  document.querySelectorAll('#app > div[id^="t-"]').forEach(function(e){if(e.id!=="t-room")e.classList.add("hide")});
   rLast=-1;loadRoom();rPoll=setInterval(loadRoom,5000);setTimeout(function(){q("#rx").focus()},50);
 };
 /* unread count while working in other tabs */
