@@ -32,11 +32,11 @@ css.textContent=[
 "#v-profile .pfm b.done{background:var(--ok)}",
 "#v-profile .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}",
 "#v-profile .two .f{margin-top:18px}",
-"#pfMap{height:260px;border-radius:18px;margin-top:8px;border:1.5px solid var(--line);overflow:hidden;background:#1D1A52}",
-"#pfMapNote{font-size:14px;color:var(--soft);margin-top:8px}",
-"#pfMiss{margin-top:16px;font-size:15px;color:#FFD27A}",
-"#pfGate{margin:18px 0}",
-"#pfGate p{color:var(--soft);margin-top:8px}",
+"#zpMap{height:260px;border-radius:18px;margin-top:8px;border:1.5px solid var(--line);overflow:hidden;background:#1D1A52}",
+"#zpMapNote{font-size:14px;color:var(--soft);margin-top:8px}",
+"#zpMiss{margin-top:16px;font-size:15px;color:#FFD27A}",
+"#zpGate{margin:18px 0}",
+"#zpGate p{color:var(--soft);margin-top:8px}",
 "nav button[data-t=profile]{position:relative}",
 "nav button[data-t=profile].due::after{content:'';position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 2px var(--deep)}",
 "@media(max-width:420px){#v-profile .two{grid-template-columns:1fr}#v-profile .two .f+.f{margin-top:0}}"
@@ -46,21 +46,21 @@ document.head.appendChild(css);
 var sec=document.createElement("section");sec.className="view";sec.id="v-profile";
 sec.innerHTML='<p class="eye">Transport Level Up</p><h2>Your profile</h2>'+
 '<p class="lead">Complete every detail so the Logistics team can plan your rides. Chat with the team opens once your profile is complete.</p>'+
-'<div class="pfm"><i><b id="pfB"></b></i><span id="pfC"></span></div>'+
-'<form id="pfF" novalidate>'+
-'<label class="f"><span>Full name</span><input id="pfN" autocomplete="name" maxlength="60"></label>'+
-'<label class="f"><span>Mobile number</span><input id="pfP" inputmode="tel" autocomplete="tel" placeholder="01012345678"></label>'+
-'<label class="f"><span>Job title</span><select id="pfT"></select></label>'+
-'<label class="f"><span>Account</span><select id="pfA"></select></label>'+
-'<label class="f"><span>Office</span><select id="pfO"></select></label>'+
-'<div class="two"><label class="f"><span>Shift starts</span><input id="pfS1" type="time"></label><label class="f"><span>Shift ends</span><input id="pfS2" type="time"></label></div>'+
-'<label class="f"><span>Home address</span><textarea id="pfAd" maxlength="200" placeholder="Building, street, area, city" style="min-height:80px"></textarea></label>'+
-'<label class="f"><span>Nearest landmark</span><input id="pfL" maxlength="120" placeholder="For example: next to City Stars, gate 2"></label>'+
-'<div class="f"><span>Pickup location</span><div id="pfMap" role="application" aria-label="Map: tap to set your pickup location"></div>'+
-'<p id="pfMapNote">Tap the map or drag the pin to your pickup point.</p>'+
-'<button type="button" class="btn g s" id="pfGeo" style="margin-top:10px">Use my current location</button></div>'+
-'<div id="pfMiss"></div>'+
-'<button class="btn" id="pfSv">Save profile</button><div class="msg" id="pfM" role="alert"></div>'+
+'<div class="pfm"><i><b id="zpB"></b></i><span id="zpC"></span></div>'+
+'<form id="zpF" novalidate>'+
+'<label class="f"><span>Full name</span><input id="zpN" autocomplete="name" maxlength="60"></label>'+
+'<label class="f"><span>Mobile number</span><input id="zpP" inputmode="tel" autocomplete="tel" placeholder="01012345678"></label>'+
+'<label class="f"><span>Job title</span><select id="zpT"></select></label>'+
+'<label class="f"><span>Account</span><select id="zpA"></select></label>'+
+'<label class="f"><span>Office</span><select id="zpO"></select></label>'+
+'<div class="two"><label class="f"><span>Shift starts</span><input id="zpS1" type="time"></label><label class="f"><span>Shift ends</span><input id="zpS2" type="time"></label></div>'+
+'<label class="f"><span>Home address</span><textarea id="zpAd" maxlength="200" placeholder="Building, street, area, city" style="min-height:80px"></textarea></label>'+
+'<label class="f"><span>Nearest landmark</span><input id="zpL" maxlength="120" placeholder="For example: next to City Stars, gate 2"></label>'+
+'<div class="f"><span>Pickup location</span><div id="zpMap" role="application" aria-label="Map: tap to set your pickup location"></div>'+
+'<p id="zpMapNote">Tap the map or drag the pin to your pickup point.</p>'+
+'<button type="button" class="btn g s" id="zpGeo" style="margin-top:10px">Use my current location</button></div>'+
+'<div id="zpMiss"></div>'+
+'<button class="btn" id="zpSv">Save profile</button><div class="msg" id="zpM" role="alert"></div>'+
 '</form>';
 var help=q("#v-help");(help&&help.parentNode?help.parentNode:document.body).insertBefore(sec,help?help.nextSibling:null);
 
@@ -71,34 +71,34 @@ if(nav){var nb=document.createElement("button");nb.dataset.t="profile";
 
 /* gate in Help */
 var cH=q("#cH");
-if(cH){var g=document.createElement("div");g.id="pfGate";g.className="card hide";
-  g.innerHTML='<h3>Finish your profile to chat</h3><p id="pfGateT"></p><button type="button" class="btn" id="pfGo">Complete my profile</button>';
-  cH.parentNode.insertBefore(g,cH);q("#pfGo").onclick=function(){show("profile")}}
+if(cH){var g=document.createElement("div");g.id="zpGate";g.className="card hide";
+  g.innerHTML='<h3>Finish your profile to chat</h3><p id="zpGateT"></p><button type="button" class="btn" id="zpGo">Complete my profile</button>';
+  cH.parentNode.insertBefore(g,cH);q("#zpGo").onclick=function(){show("profile")}}
 
 function opts(sel,list,val,ph){sel.innerHTML='<option value="">'+ph+"</option>"+(list||[]).map(function(x){return"<option"+(x===val?" selected":"")+">"+esc(x)+"</option>"}).join("")}
 function missing(){return PF&&PF.missing?PF.missing:[]}
 function meter(){
-  var m=missing(),total=9,d=total-m.length,b=q("#pfB");
+  var m=missing(),total=9,d=total-m.length,b=q("#zpB");
   b.style.width=(d/total*100)+"%";b.classList.toggle("done",!m.length);
-  q("#pfC").textContent=m.length?d+" of "+total+" done":"Complete";
-  q("#pfMiss").textContent=m.length?"Still needed: "+m.join(", ")+".":"";
+  q("#zpC").textContent=m.length?d+" of "+total+" done":"Complete";
+  q("#zpMiss").textContent=m.length?"Still needed: "+m.join(", ")+".":"";
   var nb=q('nav button[data-t="profile"]');if(nb)nb.classList.toggle("due",!!m.length);
   gate();
 }
 function gate(){
-  var g=q("#pfGate"),comp=q("#v-help .comp");if(!g)return;
+  var g=q("#zpGate"),comp=q("#v-help .comp");if(!g)return;
   var locked=!!(cr&&PF&&missing().length);
   g.classList.toggle("hide",!locked);if(comp)comp.classList.toggle("hide",locked);
-  if(locked)q("#pfGateT").textContent="The Logistics team needs these details first: "+missing().join(", ")+".";
+  if(locked)q("#zpGateT").textContent="The Logistics team needs these details first: "+missing().join(", ")+".";
 }
 function fill(){
   var p=PF.profile||{};
-  q("#pfN").value=p.name||"";q("#pfP").value=p.phone||"";
-  opts(q("#pfT"),PF.titles,p.title,"Choose your job title");
-  opts(q("#pfA"),PF.accounts,p.account,"Choose your account");
-  opts(q("#pfO"),PF.offices,p.office,"Choose your office");
-  q("#pfS1").value=p.shiftStart||"";q("#pfS2").value=p.shiftEnd||"";
-  q("#pfAd").value=p.address||"";q("#pfL").value=p.landmark||"";
+  q("#zpN").value=p.name||"";q("#zpP").value=p.phone||"";
+  opts(q("#zpT"),PF.titles,p.title,"Choose your job title");
+  opts(q("#zpA"),PF.accounts,p.account,"Choose your account");
+  opts(q("#zpO"),PF.offices,p.office,"Choose your office");
+  q("#zpS1").value=p.shiftStart||"";q("#zpS2").value=p.shiftEnd||"";
+  q("#zpAd").value=p.address||"";q("#zpL").value=p.landmark||"";
   pos=p.lat!=null&&p.lng!=null?[p.lat,p.lng]:null;
   meter();
 }
@@ -112,7 +112,7 @@ function leaflet(cb){
   if(window.L)return cb();
   var l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
   var s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=cb;
-  s.onerror=function(){q("#pfMapNote").textContent="The map could not load. Check your connection, then open this tab again."};
+  s.onerror=function(){q("#zpMapNote").textContent="The map could not load. Check your connection, then open this tab again."};
   document.head.appendChild(s);
 }
 function setPin(ll,fly){
@@ -120,31 +120,31 @@ function setPin(ll,fly){
   if(!pin){pin=L.marker(pos,{draggable:true,keyboard:true,title:"Pickup location"}).addTo(map);pin.on("dragend",function(){var c=pin.getLatLng();pos=[+c.lat.toFixed(6),+c.lng.toFixed(6)]})}
   else pin.setLatLng(pos);
   if(fly)map.setView(pos,16);
-  q("#pfMapNote").textContent="Pin set. Drag it if it is not exactly at your pickup point.";
+  q("#zpMapNote").textContent="Pin set. Drag it if it is not exactly at your pickup point.";
 }
 function mapUp(){
   leaflet(function(){
-    var c=pos||CITY[q("#pfO").value]||CITY["Cairo TAW"];
+    var c=pos||CITY[q("#zpO").value]||CITY["Cairo TAW"];
     if(!map){
-      map=L.map("pfMap",{zoomControl:true}).setView(c,pos?16:11);
+      map=L.map("zpMap",{zoomControl:true}).setView(c,pos?16:11);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
       map.on("click",function(e){setPin([e.latlng.lat,e.latlng.lng])});
     }
     setTimeout(function(){map.invalidateSize();if(pos)setPin(pos,true);else map.setView(c,11)},60);
   });
 }
-q("#pfO").addEventListener("change",function(){if(map&&!pos){var c=CITY[this.value];if(c)map.setView(c,11)}});
-q("#pfGeo").onclick=function(){
-  var b=this;if(!navigator.geolocation){q("#pfMapNote").textContent="This device cannot share its location. Tap the map instead.";return}
-  b.disabled=true;q("#pfMapNote").textContent="Finding you…";
+q("#zpO").addEventListener("change",function(){if(map&&!pos){var c=CITY[this.value];if(c)map.setView(c,11)}});
+q("#zpGeo").onclick=function(){
+  var b=this;if(!navigator.geolocation){q("#zpMapNote").textContent="This device cannot share its location. Tap the map instead.";return}
+  b.disabled=true;q("#zpMapNote").textContent="Finding you…";
   navigator.geolocation.getCurrentPosition(function(p){b.disabled=false;leaflet(function(){setPin([p.coords.latitude,p.coords.longitude],true)})},
-    function(){b.disabled=false;q("#pfMapNote").textContent="Location is off or not allowed. Tap the map to set your pickup point."},{enableHighAccuracy:true,timeout:15000});
+    function(){b.disabled=false;q("#zpMapNote").textContent="Location is off or not allowed. Tap the map to set your pickup point."},{enableHighAccuracy:true,timeout:15000});
 };
-q("#pfF").onsubmit=function(e){
-  e.preventDefault();var b=q("#pfSv"),m=q("#pfM");if(!cr)return;b.disabled=true;say(m,"");
+q("#zpF").onsubmit=function(e){
+  e.preventDefault();var b=q("#zpSv"),m=q("#zpM");if(!cr)return;b.disabled=true;say(m,"");
   var o=who();
-  o.name=q("#pfN").value;o.phone=q("#pfP").value;o.title=q("#pfT").value;o.account=q("#pfA").value;o.office=q("#pfO").value;
-  o.shiftStart=q("#pfS1").value;o.shiftEnd=q("#pfS2").value;o.address=q("#pfAd").value;o.landmark=q("#pfL").value;
+  o.name=q("#zpN").value;o.phone=q("#zpP").value;o.title=q("#zpT").value;o.account=q("#zpA").value;o.office=q("#zpO").value;
+  o.shiftStart=q("#zpS1").value;o.shiftEnd=q("#zpS2").value;o.address=q("#zpAd").value;o.landmark=q("#zpL").value;
   o.lat=pos?String(pos[0]):"";o.lng=pos?String(pos[1]):"";
   api("profileSave",[o]).then(function(r){
     b.disabled=false;PF=r;meter();
