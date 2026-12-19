@@ -20,7 +20,7 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 .meter{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--soft);font-size:15px}
 .meter i{flex:0 1 240px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .meter i b{display:block;height:100%;background:var(--mag);transition:width .6s}
-.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(16px,5vw) 28px;max-width:1240px;margin:auto;scrollbar-width:thin}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,5vw);padding:8px max(16px,5vw) 28px;max-width:1240px;margin:auto;scrollbar-width:thin}
 .frame{flex:0 0 min(78vw,360px);scroll-snap-align:start;background:var(--navy);border:1px solid var(--line);border-radius:18px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .frame:hover{transform:translateY(-3px);border-color:var(--mag)}
 .frame svg{display:block;width:100%;aspect-ratio:2.39/1;background:var(--black)}
@@ -73,7 +73,7 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 [data-on]{opacity:0;translate:0 18px;scale:.94;transition:opacity .45s,translate .55s cubic-bezier(.2,1.4,.4,1),scale .55s cubic-bezier(.2,1.4,.4,1)}
 [data-on].on,.frame [data-on]{opacity:1;translate:none;scale:1}
 .stage.rolling #scene svg{animation:kb 16s ease-in-out infinite alternate;transform-origin:50% 55%}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.035)}}
 .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.45))}
 .sub.in{animation:sub .35s both}
 .roles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:22px;padding:5px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);max-width:760px}
@@ -168,6 +168,14 @@ text{font-family:Archivo,system-ui,sans-serif}
 .recap p{font-size:clamp(17px,min(2vw,4vh),27px);line-height:1.18;font-weight:650;letter-spacing:-.02em}
 .recap .lit{color:#fff;background:#24216a}.recap .lit:nth-child(4n+1){background:#D6206E}.recap .lit:nth-child(4n+4){background:#8ED1FC;color:#0b0a1f}
 @media(max-width:820px),(max-aspect-ratio:1/1){.call.full .host{margin:-10px -12px -12px}.call.full .hlx{grid-area:1/1/4/-1;padding:0 4px}.call.full .talk{grid-area:4/1/5/-1;padding:0 4px}.call.full .ctl{grid-area:5/1/6/-1}.call.full .hlx h3{font-size:clamp(46px,15vw,92px)}.call.full .host::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 12%,transparent 62%)}.recap{gap:8px}.recap div{border-radius:20px}}
+/* accessibility and phone pass (UI/UX Pro Max checks): close button always on top, 44px targets, no cropping on phones */
+#player .x{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;background:rgba(10,9,32,.78);border-color:rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#player .x:hover{border-color:var(--sky)}
+.ic,.reply button,.roles button,.btn{touch-action:manipulation}
+.ic{min-width:44px;min-height:44px}
+.reply button{min-height:44px}
+@media(max-width:820px),(max-aspect-ratio:1/1){.call .ctl .ic{width:44px;height:44px}.call .ctl{gap:8px}.stage.rolling #scene svg{animation:none}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.reply button{min-height:44px}.call .ic{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -177,34 +185,34 @@ text{font-family:Archivo,system-ui,sans-serif}
 <h1>Inductions</h1>
 <p>Short sessions with voice-over: the full transport policy, the SMART app screen by screen, and a set for SPOCs. Turn your sound on and watch each group in order. Every session ends with a question.</p>
 <div class="roles" id="roles" role="tablist" aria-label="Choose your sessions"><i class="pill" aria-hidden="true"></i>
-<button type="button" role="tab" data-r="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Transport policy</button>
-<button type="button" role="tab" data-r="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>SMART app user manual</button>
-<button type="button" role="tab" data-r="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOCs user manual</button></div>
+<button type="button" role="tab" id="rt0" aria-controls="reel" data-r="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Transport policy</button>
+<button type="button" role="tab" id="rt1" aria-controls="reel" data-r="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>SMART app user manual</button>
+<button type="button" role="tab" id="rt2" aria-controls="reel" data-r="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOCs user manual</button></div>
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </header>
-<div id="reel"></div>
+<div id="reel" role="tabpanel" aria-labelledby="rt0"></div>
 <div class="tools"><button class="btn main" id="playAll">Play from the start</button><button class="btn" id="reset">Clear watched marks</button></div>
 
-<section id="player" hidden aria-label="Induction session">
-<button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<section id="player" hidden role="dialog" aria-modal="true" aria-labelledby="hlT">
+<button type="button" class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="call" id="call">
 <figure class="host" id="host"><canvas id="face" aria-hidden="true"></canvas><figcaption class="who"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="who"></span></figcaption></figure>
 <div class="hlx"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
 <div class="talk"><p class="sub" id="sub" aria-live="polite"></p><div class="reply"><button type="button" id="rep">Say that again</button><button type="button" id="ok">Got it, go on</button></div></div>
-<div class="ctl">
-<button class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-<button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
-<div class="seg" id="seg"></div>
-<button class="ic" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-<button class="ic" id="vo" aria-label="Voice-over on" aria-pressed="true"><svg viewBox="0 0 24 24" id="voI"></svg></button>
+<div class="ctl" role="group" aria-label="Session controls">
+<button type="button" class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
+<div class="seg" id="seg" aria-hidden="true"></div>
+<button type="button" class="ic" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="ic" id="vo" aria-label="Voice-over on" aria-pressed="true"><svg viewBox="0 0 24 24" id="voI"></svg></button>
 </div>
 <div class="recap" id="recap" hidden></div>
 <div class="check" id="check" hidden>
 <small style="color:var(--sky);font-size:15px">What would you do?</small>
 <h3 id="q"></h3>
 <p class="ans" id="a" hidden></p>
-<div class="row"><button class="btn" id="show">Tell me the answer</button><button class="btn main" id="go">Next session</button></div>
+<div class="row"><button type="button" class="btn" id="show">Tell me the answer</button><button type="button" class="btn main" id="go">Next session</button></div>
 </div>
 </div>
 </section>
@@ -228,7 +236,7 @@ const no=(x,y,s,lbl,on)=>`<g data-on="${on}" transform="translate(${x} ${y})"><c
 const S=[
 {t:'Who rides',log:'Who can use transport, and what to set up first.',scene:()=>`${city}${ground}${cab(110,262,'drive')}
 ${chip(40,36,'A business service, not a right',0)}
-<g data-on="1" transform="translate(560 96)"><rect width="230" height="140" rx="14" fill="${IN}"/><rect width="230" height="38" rx="14" fill="${M}"/>${t(16,27,'Sutherland ID',{size:19,c:'#fff',w:800})}<circle cx="44" cy="86" r="24" fill="${SK}"/>${t(82,80,'Active',{size:20,c:BG,w:800})}${t(82,106,'Tagged B&amp;M',{size:18,c:BG})}</g>
+<g data-on="1" transform="translate(596 96)"><rect width="200" height="140" rx="14" fill="${IN}"/><rect width="200" height="38" rx="14" fill="${M}"/>${t(16,27,'Sutherland ID',{size:19,c:'#fff',w:800})}<circle cx="44" cy="86" r="24" fill="${SK}"/>${t(82,80,'Active',{size:20,c:BG,w:800})}${t(82,106,'Tagged B&amp;M',{size:18,c:BG})}</g>
 ${chip(40,100,'Level 5 and above: Special cab, 24 h ahead',2,SK)}
 <g data-on="3">${pin(870,300)}${t(870,178,'Address, landmark,',{a:'middle',size:18,c:SO})}${t(870,200,'mobile in 48 h',{a:'middle',size:18,c:SO})}${t(870,222,'or your SPOC on ETS',{a:'middle',size:16,c:SK,w:700})}</g>`},
 {t:'Areas and boundaries',log:'Where you get picked up, and where you walk to a point.',scene:()=>`
@@ -479,14 +487,16 @@ function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400+1100):DUR}
 function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},450)},lead,line)}
 function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1,LEAD[beat+1])}
 function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>';$('vo').setAttribute('aria-pressed',voice);$('vo').setAttribute('aria-label',voice?'Turn voice-over off':'Turn voice-over on')}
+const BACK=()=>[document.querySelector('header'),$('reel'),document.querySelector('.tools')];
+function shut(on){BACK().forEach(e=>{if(!e)return;if(on){e.setAttribute('inert','');e.setAttribute('aria-hidden','true')}else{e.removeAttribute('inert');e.removeAttribute('aria-hidden')}})}
 function open(i,more){
- if($('player').hidden)lastFocus=document.activeElement;cur=i;beat=-1;$('call').className='call full'+(S[i].t.length>14?' long':'');$('recap').hidden=true;$('hlN').textContent='';$('hlT').textContent=S[i].t;const hx=document.querySelector('.hlx');hx.classList.remove('in');requestAnimationFrame(()=>hx.classList.add('in'));
- $('player').hidden=false;document.body.style.overflow='hidden';
+ const fresh=$('player').hidden;if(fresh)lastFocus=document.activeElement;cur=i;beat=-1;$('call').className='call full'+(S[i].t.length>14?' long':'');$('recap').hidden=true;$('hlN').textContent='';$('hlT').textContent=S[i].t;const hx=document.querySelector('.hlx');hx.classList.remove('in');requestAnimationFrame(()=>hx.classList.add('in'));
+ $('player').hidden=false;shut(true);document.body.style.overflow='hidden';
  $('scene').innerHTML=svg(i);setHost(i);$('cNum').textContent=lbl(i);$('cTitle').textContent=S[i].t;
  $('seg').innerHTML=LES[i].map(()=>'<i><b></b></i>').join('');
  $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
  const st=$('stage');st.className='stage';void st.offsetWidth;
- if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
+ if(location.hash!=='#s'+(i+1)){if(fresh&&!/^#s\d+$/.test(location.hash))history.pushState({ind:1},'','#s'+(i+1));else history.replaceState(history.state,'','#s'+(i+1))}
  setPlay(true);clearTimeout(timer);hush();
  /* she says hello first, and starts once she has finished; if the voice never answers, start anyway */
  const my=bt,hi=more?`Great, let's keep going. This one is: ${S[i].t}.`:`Hello! I'm your guide to ${G.to}. Let's go through this one together: ${S[i].t}.`,start=()=>{if(my===bt&&beat<0)go(0)};
@@ -498,7 +508,7 @@ function go(b,lead=''){
  clearTimeout(timer);const n=LES[cur].length;
  if(b>n){end();return}
  if(b===n){recap();return}
- beat=Math.max(0,b);$('check').hidden=true;$('recap').hidden=true;
+ const inQ=$('check').contains(document.activeElement);beat=Math.max(0,b);$('check').hidden=true;$('recap').hidden=true;if(inQ)$('pp').focus();
  if($('call').classList.contains('full'))morph(()=>{$('call').className='call';cut()});else{$('call').className='call';cut()}
  $('stage').classList.add('open','rolling');
  document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
@@ -529,7 +539,7 @@ function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeo
 function end(){
  clearTimeout(timer);hush();beat=LES[cur].length;$('recap').hidden=true;$('call').className='call ask';$('hlN').textContent='';$('hlT').textContent='Your turn';if(guide)guide.shot(3);say(QA[cur][0],null,'Now a question for you.');
  [...$('seg').children].forEach(e=>e.className='done');
- if(!done.includes(cur)){done.push(cur);save();list()}
+ if(!done.includes(cur)){const fi=lastFocus&&lastFocus.dataset?lastFocus.dataset.i:null;done.push(cur);save();list();if(fi!=null)lastFocus=document.querySelector('#reel .frame[data-i="'+fi+'"]')}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
  $('go').textContent=nxt(cur)!=null?'Next session':'Back to all sessions';$('check').hidden=false;$('show').focus();
 }
@@ -543,15 +553,21 @@ function toggle(){
  if(beat>=LES[cur].length){clearTimeout(timer);setPlay(!playing);if(playing)recap();else hush();return}
  if(playing){clearTimeout(timer);left=Math.max(0,left-(Date.now()-started));setPlay(false);hush()}else{setPlay(true);arm();speakBeat()}
 }
-function close(){
- clearTimeout(timer);hush();if(guide)guide.run(false);$('player').hidden=true;document.body.style.overflow='';
- history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
+function shutPlayer(){
+ clearTimeout(timer);hush();if(guide)guide.run(false);$('player').hidden=true;shut(false);document.body.style.overflow='';
+ const f=lastFocus;lastFocus=null;if(f&&f.isConnected&&f.focus)f.focus();else $('playAll').focus();
 }
+function close(){
+ if($('player').hidden)return;
+ if(history.state&&history.state.ind){shutPlayer();history.back();return}
+ shutPlayer();history.replaceState(null,'',location.pathname+location.search);
+}
+addEventListener('popstate',()=>{if(!$('player').hidden&&!/^#s\d+$/.test(location.hash))shutPlayer()});
 /* choose your role: show one set of sessions, remembered on this device */
 let ROLE='0';try{ROLE=new URLSearchParams(location.search).get('role')||localStorage.getItem('sle-ind-role')||'0'}catch(e){}
 if(!/^[012]$/.test(ROLE))ROLE='0';
-function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=ROLE!==String(k));document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===ROLE));const p=document.querySelector('#roles .pill');if(p)p.style.transform='translateX(calc('+ROLE+' * (100% + 4px)))'}
-document.getElementById('roles').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;ROLE=String((+ROLE+(e.key==='ArrowRight'?1:2))%3);try{localStorage.setItem('sle-ind-role',ROLE)}catch(_){}applyRole();document.querySelector('#roles [data-r="'+ROLE+'"]').focus()});
+function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=ROLE!==String(k));document.querySelectorAll('#roles button').forEach(b=>{const on=b.dataset.r===ROLE;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('reel').setAttribute('aria-labelledby','rt'+ROLE);const p=document.querySelector('#roles .pill');if(p)p.style.transform='translateX(calc('+ROLE+' * (100% + 4px)))'}
+document.getElementById('roles').addEventListener('keydown',e=>{const K={ArrowRight:1,ArrowLeft:2,Home:'0',End:'2'};if(!(e.key in K))return;e.preventDefault();ROLE=typeof K[e.key]==='string'?K[e.key]:String((+ROLE+K[e.key])%3);try{localStorage.setItem('sle-ind-role',ROLE)}catch(_){}applyRole();document.querySelector('#roles [data-r="'+ROLE+'"]').focus()});
 document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{ROLE=b.dataset.r;try{localStorage.setItem('sle-ind-role',ROLE)}catch(e){}applyRole()});
 function nxt(i){const r=trk(i).r,k=r.indexOf(i);return k<r.length-1?r[k+1]:null}
 $('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)return open(+f.dataset.i);const p=e.target.closest('[data-play]');if(p)open(TR[+p.dataset.play].r[0])});
@@ -564,7 +580,8 @@ $('rep').onclick=()=>{setPlay(true);go(beat,'Sure, once more.')};$('ok').onclick
 if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();line.forEach(s=>s.classList.add('said'));if(!$('check').hidden)return;if(beat<0)go(0);else if(beat>=LES[cur].length)recap();else{sDone=true;next()}}else if(playing&&beat>=0&&beat<LES[cur].length&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
 $('go').onclick=()=>{const n=nxt(cur);n!=null?open(n,true):close()};
 addEventListener('keydown',e=>{if($('player').hidden)return;
- if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
+ if(e.key==='Tab'){const f=[...$('player').querySelectorAll('button:not([hidden])')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[hidden]'));if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('player').contains(document.activeElement)){e.preventDefault();a.focus()}}return}
+ if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
 function route(){const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=N)open(+m[1]-1)}
 addEventListener('hashchange',route);
