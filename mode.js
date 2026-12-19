@@ -1,7 +1,7 @@
 /* SGS Logistics Egypt: one dark / day switch for every page.
    Load it in <head> (no defer) right after mode.css, so the saved mode is set before the page paints.
    Sets <html data-theme="light|dark">, remembers the choice in localStorage ("sgs-theme"),
-   follows the device setting until someone picks, and keeps open tabs in step. */
+   opens dark until someone picks, and keeps open tabs in step. */
 (function () {
   "use strict";
   var KEY = "sgs-theme", root = document.documentElement;
@@ -25,7 +25,7 @@
     } catch (e) {}
     return v === "light" || v === "dark" ? v : "";
   }
-  function device() { return mq && mq.matches ? "light" : "dark"; }
+  function device() { return "dark"; } /* always opens dark, until someone picks day mode */
   function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
 
   var meta = document.querySelector('meta[name="theme-color"]'), metaDark = meta ? meta.getAttribute("content") : "";
