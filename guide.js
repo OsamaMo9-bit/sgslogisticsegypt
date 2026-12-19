@@ -11,7 +11,11 @@ var FACES = {
   guide: { f: "img/13.webp", a: .5625, cx: .501, fw: .12, chin: .4295, round: .75,
     eyes: [[.4701, .0157, .2575, .2432, .2595, 0], [.53, .0155, .2568, .2429, .2592, -.0015]], l: [.471, .3466], r: [.5306, .3454], lip: .3645,
     side: { u: "img/12.webp", a: .5625, cx: .49, nose: .472, fw: .12, chin: .4295, low: -.18, round: .7,
-      eyes: [[.4503, .0133, .2572, .2444, .2594, .0003], [.507, .0165, .2544, .2428, .2586, -.0022]], l: [.4516, .3454], r: [.5077, .346], lip: .3635 } }
+      eyes: [[.4503, .0133, .2572, .2444, .2594, .0003], [.507, .0165, .2544, .2428, .2586, -.0022]], l: [.4516, .3454], r: [.5077, .346], lip: .3635 } },
+  blonde: { f: "img/15.webp", a: .5866, cx: .517, fw: .118, chin: .3913, low: -.12, round: .75,
+    eyes: [[.4908, .015, .2239, .2126, .225, .0004], [.5491, .0157, .2182, .2073, .22, -.0032]], l: [.4903, .3062], r: [.5537, .3011], lip: .326,
+    side: { u: "img/14.webp", a: .5625, cx: .505, nose: .488, fw: .115, chin: .411, low: -.33, round: .7,
+      eyes: [[.4722, .0112, .2468, .2374, .2507, .0008], [.5218, .016, .2437, .2333, .2468, -.0031]], l: [.4712, .3284], r: [.5272, .3252], lip: .348 } }
 };
 var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}";
 var FS = [
@@ -60,7 +64,7 @@ var ROUND = { o: .8, u: 1, w: 1, q: .7 };
 /* camera positions, cut to in turn like an interview: zoom, how far she sits from the middle, which way she faces */
 var SHOTS = [{ z: 1, x: 0, yaw: 0 }, { z: 1.22, x: .05, yaw: .75 }, { z: .92, x: -.05, yaw: -.75 }, { z: 1.3, x: 0, yaw: .15 }];
 /* a guide who also has a side photo gets real side cameras, left and right; flip turns her the other way, towards the board */
-var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, flip: 1, z: 1.3, x: -.02, yaw: 0 }, { side: 1, z: 1.12, x: .03, yaw: 0 }];
+var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, z: 1.12, x: .03, yaw: 0 }];
 /* the opening: far enough back to fill the whole screen, with room beside her for the title */
 var WIDE = { z: .64, x: .16, yaw: 0, wide: 1 };
 
