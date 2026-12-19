@@ -7,6 +7,12 @@ var DL="transportationegypt@sutherlandglobal.com",HOT="01000094944";
 var css=[
 ".ill{margin:14px 0 6px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(214,32,110,.2),rgba(142,209,252,.14));overflow:hidden}",
 ".ill svg{display:block;width:100%;height:auto;max-height:230px}",
+".ill.pic{position:relative;aspect-ratio:9/4;max-height:300px;background:linear-gradient(120deg,#2A1240,#16143F 55%,#14304A)}",
+".ill.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--fo,50% 50%);filter:saturate(.9) contrast(1.06) brightness(.97);animation:illkb 24s ease-in-out infinite alternate}",
+"@keyframes illkb{from{transform:scale(1.02)}to{transform:scale(1.09)}}",
+".ill.pic::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(15,14,45,0) 52%,rgba(15,14,45,.62)),linear-gradient(105deg,rgba(214,32,110,.30),rgba(214,32,110,0) 34%),linear-gradient(285deg,rgba(142,209,252,.20),rgba(142,209,252,0) 30%)}",
+".ill.pic::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:none!important;background:#16143F!important;opacity:.16!important;mix-blend-mode:color;z-index:1}",
+"@media(prefers-reduced-motion:reduce){.ill.pic img{animation:none;transform:none}}",
 ".fl{animation:flo 4.5s ease-in-out infinite}.fl2{animation:flo 5.5s ease-in-out -2s infinite}",
 "@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}",
 "@media(prefers-reduced-motion:reduce){.fl,.fl2{animation:none}}",
@@ -39,37 +45,24 @@ var css=[
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
-/* creative people, drawn in code */
-var SK=["#F2C9A0","#C98E62","#8D5A3B","#E8B98F"],HR=["#2B2118","#4A2F1F","#1B1B1B"];
-function P(x,y,sk,hr,sh,hj){var st=Math.round(x)%3,g='<g transform="translate('+x+','+y+')"><path d="M-31 74Q-31 44 0 44Q31 44 31 74Z" fill="'+sh+'"/><path d="M-6 44L0 62L6 44" stroke="#F7F6FB" stroke-width="2.4" fill="none" stroke-linejoin="round"/><rect x="-6" y="60" width="12" height="9" rx="2.5" fill="#F7F6FB"/><rect x="-3.5" y="63" width="7" height="2.4" rx="1.2" fill="#D6206E"/><rect x="-5.5" y="30" width="11" height="16" rx="5" fill="'+sk+'"/>';
-if(hj)g+='<path d="M-25 16Q-25 -16 0 -16Q25 -16 25 16Q25 40 31 54Q0 64 -31 54Q-25 40 -25 16Z" fill="'+hr+'"/><ellipse cx="0" cy="14" rx="14" ry="17" fill="'+sk+'"/>';
-else{if(st===0)g+='<circle cx="0" cy="-3" r="20" fill="'+hr+'"/><circle cx="-17" cy="5" r="8" fill="'+hr+'"/><circle cx="17" cy="5" r="8" fill="'+hr+'"/>';else if(st===1)g+='<circle cx="0" cy="-17" r="8" fill="'+hr+'"/>';
-g+='<circle cx="-16" cy="14" r="3" fill="'+sk+'"/><circle cx="16" cy="14" r="3" fill="'+sk+'"/><circle cx="0" cy="13" r="16" fill="'+sk+'"/>';
-if(st===0)g+='<path d="M-15 6Q0 -5 15 6Q8 -1 0 -1Q-8 -1 -15 6Z" fill="'+hr+'"/>';else if(st===1)g+='<path d="M-17 9Q-17 -8 0 -8Q17 -8 17 9Q8 2 0 3Q-8 2 -17 9Z" fill="'+hr+'"/><circle cx="-6" cy="14" r="5.6" fill="none" stroke="#1A1838" stroke-width="1.5"/><circle cx="6" cy="14" r="5.6" fill="none" stroke="#1A1838" stroke-width="1.5"/><path d="M-0.4 14h0.8" stroke="#1A1838" stroke-width="1.5"/>';
-else g+='<path d="M-17 10Q-16 -10 2 -9Q17 -7 17 8Q10 0 -2 1Q-10 2 -17 10Z" fill="'+hr+'"/><path d="M-16 4Q0 -2 16 4" stroke="#D6206E" stroke-width="3" fill="none" stroke-linecap="round"/>'}
-return g+'<circle cx="-11" cy="19" r="3" fill="#D6206E" opacity=".28"/><circle cx="11" cy="19" r="3" fill="#D6206E" opacity=".28"/><circle cx="-5.5" cy="14" r="2" fill="#1A1838"/><circle cx="5.5" cy="14" r="2" fill="#1A1838"/><circle cx="-4.9" cy="13.3" r=".7" fill="#fff"/><circle cx="6.1" cy="13.3" r=".7" fill="#fff"/><path d="M-5 21Q0 26 5 21" stroke="#1A1838" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>'}
-function ph(x,y,qr){var s='<g transform="translate('+x+','+y+')"><g class="fl"><rect width="46" height="82" rx="9" fill="#0F0E2D" stroke="#8ED1FC" stroke-width="2"/><rect x="5" y="9" width="36" height="64" rx="4" fill="#F7F6FB"/>';
-s+=qr?'<rect x="12" y="22" width="22" height="22" fill="#16143F"/><rect x="16" y="26" width="14" height="14" fill="#F7F6FB"/><rect x="19" y="29" width="8" height="8" fill="#16143F"/><rect x="12" y="52" width="22" height="6" rx="3" fill="#D6206E"/>':'<rect x="12" y="20" width="22" height="5" rx="2" fill="#16143F"/><rect x="12" y="31" width="22" height="5" rx="2" fill="#8ED1FC"/><rect x="12" y="42" width="16" height="5" rx="2" fill="#16143F"/><rect x="12" y="54" width="22" height="8" rx="4" fill="#D6206E"/>';
-return s+'</g></g>'}
-function pin(x,y,c){return '<g transform="translate('+x+','+y+')"><g class="fl2"><path d="M0 0C-16 0-24 12-24 24C-24 42 0 62 0 62C0 62 24 42 24 24C24 12 16 0 0 0Z" fill="'+c+'"/><circle cy="24" r="9" fill="#F7F6FB"/></g></g>'}
-function bub(x,y,w,c){return '<g transform="translate('+x+','+y+')"><g class="fl"><rect width="'+w+'" height="38" rx="14" fill="'+c+'"/><path d="M14 38L8 52L28 38Z" fill="'+c+'"/><circle cx="'+(w/2-14)+'" cy="19" r="3.5" fill="#fff"/><circle cx="'+(w/2)+'" cy="19" r="3.5" fill="#fff"/><circle cx="'+(w/2+14)+'" cy="19" r="3.5" fill="#fff"/></g></g>'}
-function doc(x,y,c){return '<g transform="translate('+x+','+y+')"><g class="fl"><rect width="70" height="88" rx="10" fill="#F7F6FB"/><rect x="10" y="14" width="50" height="6" rx="3" fill="'+c+'"/><rect x="10" y="30" width="50" height="5" rx="2.5" fill="#C9C6E6"/><rect x="10" y="42" width="38" height="5" rx="2.5" fill="#C9C6E6"/><rect x="10" y="54" width="46" height="5" rx="2.5" fill="#C9C6E6"/></g></g>'}
-function chk(x,y){return '<g transform="translate('+x+','+y+')"><g class="fl2"><circle r="20" fill="#5EE0A0"/><path d="M-9 1L-3 8L10 -7" stroke="#0F0E2D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>'}
-function env(x,y){return '<g transform="translate('+x+','+y+')"><g class="fl"><rect width="76" height="52" rx="8" fill="#F7F6FB"/><path d="M0 6L38 32L76 6" stroke="#D6206E" stroke-width="4" fill="none"/></g></g>'}
-function coin(x,y){return '<g transform="translate('+x+','+y+')"><g class="fl2"><circle r="22" fill="#F5C451"/><circle r="16" fill="none" stroke="#D69A1B" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#8A5B00" font-family="Inter,sans-serif">E£</text></g></g>'}
-function VB(){return '<ellipse cx="40" cy="48" rx="38" ry="5" fill="#000" opacity=".28"/><path d="M4 16H56V40Q56 43 53 43H7Q4 43 4 40Z" fill="#ECEAF8"/><path d="M4 16L14 7H66L56 16Z" fill="#FFFFFF"/><path d="M56 16L66 7L75 12V40Q75 43 72 43H56Z" fill="#A9A3D3"/><path d="M59 19L66 11.5L72 14.5V26H59Z" fill="#8FD0FA"/><rect x="8" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="24" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="40" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="4" y="31" width="52" height="5" fill="#D6206E"/><path d="M60 13L66 8H14L9 14" stroke="#EDEAFB" stroke-width="1" fill="none"/><circle cx="71" cy="35" r="2.6" fill="#F5C451"/><circle cx="19" cy="43" r="6.5" fill="#0F0E2D"/><circle cx="19" cy="43" r="2.8" fill="#D6206E"/><circle cx="47" cy="43" r="6.5" fill="#0F0E2D"/><circle cx="47" cy="43" r="2.8" fill="#D6206E"/><circle cx="67" cy="43" r="5" fill="#0F0E2D"/><circle cx="67" cy="43" r="2" fill="#D6206E"/>'}
-function van(x,y){return '<g transform="translate('+x+','+y+')"><g class="fl2">'+VB()+'</g></g>'}
-function art(){var b=VB(),s=document.getElementById("sV"),x=$(".xv");if(s)s.innerHTML='<g transform="translate(6,35) scale(.62)">'+b+'</g>';if(x)x.innerHTML='<g transform="translate(0,44) scale(.58)">'+b+'</g>'}
-var SC={
-start:function(){return P(78,84,SK[1],"#16143F","#D6206E",1)+ph(150,56,1)+P(278,84,SK[0],HR[0],"#16143F")+'<path d="M206 100H236" stroke="#8ED1FC" stroke-width="3" stroke-dasharray="5 5"/>'},
-faq:function(){return P(84,84,SK[3],HR[1],"#16143F")+doc(150,50,"#D6206E")+chk(246,62)+P(300,84,SK[2],"#16143F","#D6206E",1)},
-quiz:function(){return P(88,84,SK[0],HR[2],"#D6206E")+doc(158,46,"#16143F")+chk(256,58)+'<path d="M274 100l8 16l18-30" stroke="#F5C451" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
-fb:function(){return P(84,84,SK[1],"#16143F","#16143F",1)+bub(128,28,92,"#D6206E")+bub(206,70,92,"#8ED1FC")+P(308,84,SK[0],HR[1],"#D6206E")},
-ref:function(){return P(84,84,SK[2],HR[0],"#16143F")+doc(150,50,"#8ED1FC")+coin(256,70)+van(262,102)},
-map:function(){return P(80,84,SK[3],"#16143F","#D6206E",1)+pin(168,36,"#D6206E")+pin(238,60,"#8ED1FC")+'<path d="M168 112Q200 130 238 112" stroke="#F7F6FB" stroke-width="3" fill="none" stroke-dasharray="5 6"/>'+P(312,84,SK[1],HR[0],"#16143F")},
-con:function(){return P(82,84,SK[0],HR[1],"#16143F")+env(150,48)+ph(246,56,0)+P(320,84,SK[2],"#16143F","#D6206E",1)}
+/* real photos in place of the drawn scenes: free Pexels photos (Pexels License: free to use, no credit required),
+   graded the same way so they sit together: a navy tint, a magenta glow from the left, a sky-blue edge on the right */
+var PX="https://images.pexels.com/photos/",
+PIC={
+start:{f:"img/13.jpg",p:"50% 30%",a:"A smiling colleague in a bright office"},
+faq:{x:8154423,p:"62% 22%",a:"A colleague reading a policy booklet in a bright office"},
+quiz:{x:8938637,p:"60% 45%",a:"A colleague working through questions on a laptop"},
+fb:{x:7582648,p:"50% 12%",a:"Two colleagues writing notes together at a table"},
+ref:{x:8121753,p:"40% 8%",a:"A colleague on the phone outside the office"},
+map:{x:9824459,p:"50% 60%",a:"A white staff van on a street in Alexandria"},
+con:{x:8154157,p:"52% 38%",a:"A colleague sending a voice message from her desk"}
 };
-function scene(k){return '<div class="ill"><svg viewBox="0 0 360 160" role="img" aria-label="Illustration of Sutherland colleagues" focusable="false"><circle cx="46" cy="118" r="74" fill="#D6206E" opacity=".16"/><circle cx="318" cy="36" r="58" fill="#8ED1FC" opacity=".14"/>'+SC[k]()+'</svg></div>'}
+function pxu(id,w){return PX+id+"/pexels-photo-"+id+".jpeg?auto=compress&amp;cs=tinysrgb&amp;w="+w}
+function scene(k){var c=PIC[k]||PIC.faq,src,set="";
+if(c.x){src=pxu(c.x,1080);set=' srcset="'+pxu(c.x,640)+' 640w, '+pxu(c.x,1080)+' 1080w, '+pxu(c.x,1600)+' 1600w" sizes="(min-width:1200px) 820px, (min-width:900px) 720px, 100vw"'}else src=c.f;
+return '<div class="ill pic"><img src="'+src+'"'+set+' alt="'+c.a+'" loading="lazy" decoding="async" style="object-position:'+c.p+';--fo:'+c.p+'" onerror="this.remove()"></div>'}
+function VB(){return '<ellipse cx="40" cy="48" rx="38" ry="5" fill="#000" opacity=".28"/><path d="M4 16H56V40Q56 43 53 43H7Q4 43 4 40Z" fill="#ECEAF8"/><path d="M4 16L14 7H66L56 16Z" fill="#FFFFFF"/><path d="M56 16L66 7L75 12V40Q75 43 72 43H56Z" fill="#A9A3D3"/><path d="M59 19L66 11.5L72 14.5V26H59Z" fill="#8FD0FA"/><rect x="8" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="24" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="40" y="19" width="13" height="9" rx="2" fill="#8FD0FA"/><rect x="4" y="31" width="52" height="5" fill="#D6206E"/><path d="M60 13L66 8H14L9 14" stroke="#EDEAFB" stroke-width="1" fill="none"/><circle cx="71" cy="35" r="2.6" fill="#F5C451"/><circle cx="19" cy="43" r="6.5" fill="#0F0E2D"/><circle cx="19" cy="43" r="2.8" fill="#D6206E"/><circle cx="47" cy="43" r="6.5" fill="#0F0E2D"/><circle cx="47" cy="43" r="2.8" fill="#D6206E"/><circle cx="67" cy="43" r="5" fill="#0F0E2D"/><circle cx="67" cy="43" r="2" fill="#D6206E"/>'}
+function art(){var b=VB(),s=document.getElementById("sV"),x=$(".xv");if(s)s.innerHTML='<g transform="translate(6,35) scale(.62)">'+b+'</g>';if(x)x.innerHTML='<g transform="translate(0,44) scale(.58)">'+b+'</g>'}
 
 /* QR codes drawn from packed modules */
 function qr(n,b64){var raw=atob(b64),bits="",i;for(i=0;i<raw.length;i++)bits+=("00000000"+raw.charCodeAt(i).toString(2)).slice(-8);
