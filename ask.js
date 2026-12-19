@@ -2,7 +2,7 @@
    A searchable, tappable question bank grouped by topic. Every answer repeats a fact that is
    already on this site (Policy FAQ, SPOC guide and FAQ, Refund FAQ, Library, Trip rules).
    If the answer is not here, "Didn't find it?" leads to the Help chat, the internet call and the hotline.
-   Load after portal2.js and faq.js. Colours follow the Sutherland Kit and mode.js day / dark. */
+   Ask is the first set inside the FAQ tab (Ask, Policy FAQ, SPOC FAQ). Load after portal2.js and faq.js. Colours follow the Sutherland Kit and mode.js day / dark. */
 (function () {
 "use strict";
 if (typeof show !== "function") return;
@@ -106,74 +106,74 @@ var B = [
 
 /* styles: Sutherland Kit, dark by default, day mode follows mode.js */
 var css = [
-"#v-ask{--ak-navy:#16143F;--ak-deep:#0F0E2D;--ak-mag:#D6206E;--ak-sky:#8ED1FC;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}",
-"#v-ask .ak-hd{position:relative;overflow:hidden;margin:6px 0 18px;padding:22px 20px;border-radius:26px;background:linear-gradient(140deg,var(--ak-navy) 0%,var(--ak-deep) 70%);border:1px solid rgba(142,209,252,.22);box-shadow:0 22px 50px -24px rgba(0,0,0,.7)}",
-"#v-ask .ak-hd::after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(214,32,110,.55),transparent 70%);pointer-events:none}",
-"#v-ask .ak-hd .eye{color:var(--ak-sky)}",
-"#v-ask .ak-hd h2{color:#fff}",
-"#v-ask .ak-hd .lead{color:#C9C6E6;font-size:17px}",
-"#v-ask .ak-sw{position:relative;margin-top:16px}",
-"#v-ask .ak-sw svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--ak-sky);stroke-width:2;stroke-linecap:round;pointer-events:none}",
-"#v-ask #akS{padding-left:46px;min-height:52px;background:rgba(255,255,255,.08);border-color:rgba(142,209,252,.35);color:#fff}",
-"#v-ask #akS::placeholder{color:#A9A6CF}",
-"#v-ask #akS:focus{border-color:var(--ak-sky);box-shadow:0 0 0 4px rgba(142,209,252,.22)}",
-"#v-ask .ak-c{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 6px;padding:4px 22px 8px}",
-"#v-ask .ak-c::-webkit-scrollbar{display:none}",
-"#v-ask .ak-c button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(142,209,252,.3);background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}",
-"#v-ask .ak-c button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
-"#v-ask .ak-c button i{font-style:normal;font-weight:700;font-size:12px;opacity:.7}",
-"#v-ask .ak-c button[aria-pressed=true]{background:var(--ak-mag);border-color:var(--ak-mag);color:#fff}",
-"#v-ask .ak-c button[aria-pressed=true] i{opacity:.9}",
-"#v-ask .ak-c button:active{transform:scale(.95)}",
-"#v-ask .ak-n{margin:4px 2px 0;font-size:14px;color:var(--soft)}",
-"#v-ask .ak-g{margin-top:20px}",
-"#v-ask .ak-g h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px;color:var(--ink)}",
-"#v-ask .ak-g h3 span{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(142,209,252,.14);color:var(--ak-sky)}",
-"#v-ask .ak-g h3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
-"#v-ask .ak-l{display:grid;gap:10px}",
-"#v-ask .ak-q{border-radius:20px;border:1px solid rgba(142,209,252,.22);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:border-color .25s,box-shadow .25s}",
-"#v-ask .ak-q[open]{border-color:rgba(214,32,110,.7);box-shadow:0 14px 34px -18px rgba(214,32,110,.55)}",
-"#v-ask .ak-q summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 16px;cursor:pointer;font-weight:600;font-size:16px;line-height:1.3;border-radius:20px}",
-"#v-ask .ak-q summary::-webkit-details-marker{display:none}",
-"#v-ask .ak-q summary b{flex:1;font-weight:600}",
-"#v-ask .ak-q summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--ak-sky);border-bottom:2px solid var(--ak-sky);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}",
-"#v-ask .ak-q[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}",
-"#v-ask .ak-q summary:focus-visible,#v-ask .ak-c button:focus-visible,#v-ask .ak-a button:focus-visible,#v-ask .ak-x a:focus-visible,#v-ask .ak-x button:focus-visible{outline:3px solid var(--ak-sky);outline-offset:2px}",
-"#v-ask .ak-a{padding:0 16px 16px;color:var(--soft);font-size:16px;line-height:1.5}",
-"#v-ask .ak-a p{margin:0}",
-"#v-ask .ak-a button{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(142,209,252,.35);background:transparent;color:var(--ak-sky);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}",
-"#v-ask .ak-a button svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
-"#v-ask .ak-a button{white-space:nowrap;width:auto;max-width:100%}",
-"#v-ask mark{background:rgba(214,32,110,.35);color:inherit;border-radius:4px;padding:0 2px}",
-"#v-ask .ak-e{margin-top:18px;padding:18px;border-radius:20px;border:1px dashed rgba(142,209,252,.4);color:var(--soft);text-align:center}",
-"#v-ask .ak-x{margin-top:26px;padding:20px;border-radius:26px;background:linear-gradient(150deg,var(--ak-navy),var(--ak-deep));border:1px solid rgba(214,32,110,.45);color:#fff}",
-"#v-ask .ak-x h3{color:#fff;font-size:20px}",
-"#v-ask .ak-x p{color:#C9C6E6;font-size:15px;margin-top:6px}",
-"#v-ask .ak-xb{display:grid;gap:10px;margin-top:14px}",
-"#v-ask .ak-xb a,#v-ask .ak-xb button{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:18px;border:1px solid rgba(142,209,252,.28);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s}",
-"#v-ask .ak-xb a:hover,#v-ask .ak-xb button:hover{border-color:var(--ak-mag);transform:translateY(-2px)}",
-"#v-ask .ak-xb span.i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ak-mag)}",
-"#v-ask .ak-xb span.i.s{background:var(--ak-sky);color:var(--ak-navy)}",
-"#v-ask .ak-xb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
-"#v-ask .ak-xb small{display:block;font-weight:400;font-size:13px;color:#C9C6E6;margin-top:3px}",
-"#v-ask .ak-xb [hidden]{display:none}",
-"@media(min-width:720px){#v-ask .ak-xb{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#v-ask .ak-xb a,#v-ask .ak-xb button{flex-direction:column;align-items:flex-start;min-height:120px;padding:16px}}",
+"#v-faq{--ak-navy:#16143F;--ak-deep:#0F0E2D;--ak-mag:#D6206E;--ak-sky:#8ED1FC;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}",
+"#v-faq .ak-hd{position:relative;overflow:hidden;margin:4px 0 18px;padding:22px 20px;border-radius:26px;background:linear-gradient(140deg,var(--ak-navy) 0%,var(--ak-deep) 70%);border:1px solid rgba(142,209,252,.22);box-shadow:0 22px 50px -24px rgba(0,0,0,.7)}",
+"#v-faq .ak-hd::after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(214,32,110,.55),transparent 70%);pointer-events:none}",
+"#v-faq .ak-hd .eye{color:var(--ak-sky)}",
+"#v-faq .ak-hd h3{color:#fff;font-size:22px}",
+"#v-faq .ak-hd .lead{color:#C9C6E6;font-size:17px}",
+"#v-faq .ak-sw{position:relative;margin-top:16px}",
+"#v-faq .ak-sw svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--ak-sky);stroke-width:2;stroke-linecap:round;pointer-events:none}",
+"#v-faq #akS{padding-left:46px;min-height:52px;background:rgba(255,255,255,.08);border-color:rgba(142,209,252,.35);color:#fff}",
+"#v-faq #akS::placeholder{color:#A9A6CF}",
+"#v-faq #akS:focus{border-color:var(--ak-sky);box-shadow:0 0 0 4px rgba(142,209,252,.22)}",
+"#v-faq .ak-c{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 6px;padding:4px 22px 8px}",
+"#v-faq .ak-c::-webkit-scrollbar{display:none}",
+"#v-faq .ak-c button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(142,209,252,.3);background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;font-weight:600;font-size:14px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}",
+"#v-faq .ak-c button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+"#v-faq .ak-c button i{font-style:normal;font-weight:700;font-size:12px;opacity:.7}",
+"#v-faq .ak-c button[aria-pressed=true]{background:var(--ak-mag);border-color:var(--ak-mag);color:#fff}",
+"#v-faq .ak-c button[aria-pressed=true] i{opacity:.9}",
+"#v-faq .ak-c button:active{transform:scale(.95)}",
+"#v-faq .ak-n{margin:4px 2px 0;font-size:14px;color:var(--soft)}",
+"#v-faq .ak-g{margin-top:20px}",
+"#v-faq .ak-g h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px;color:var(--ink)}",
+"#v-faq .ak-g h3 span{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:rgba(142,209,252,.14);color:var(--ak-sky)}",
+"#v-faq .ak-g h3 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+"#v-faq .ak-l{display:grid;gap:10px}",
+"#v-faq .ak-q{border-radius:20px;border:1px solid rgba(142,209,252,.22);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:border-color .25s,box-shadow .25s}",
+"#v-faq .ak-q[open]{border-color:rgba(214,32,110,.7);box-shadow:0 14px 34px -18px rgba(214,32,110,.55)}",
+"#v-faq .ak-q summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 16px;cursor:pointer;font-weight:600;font-size:16px;line-height:1.3;border-radius:20px}",
+"#v-faq .ak-q summary::-webkit-details-marker{display:none}",
+"#v-faq .ak-q summary b{flex:1;font-weight:600}",
+"#v-faq .ak-q summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--ak-sky);border-bottom:2px solid var(--ak-sky);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}",
+"#v-faq .ak-q[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}",
+"#v-faq .ak-q summary:focus-visible,#v-faq .ak-c button:focus-visible,#v-faq .ak-a button:focus-visible,#v-faq .ak-x a:focus-visible,#v-faq .ak-x button:focus-visible{outline:3px solid var(--ak-sky);outline-offset:2px}",
+"#v-faq .ak-a{padding:0 16px 16px;color:var(--soft);font-size:16px;line-height:1.5}",
+"#v-faq .ak-a p{margin:0}",
+"#v-faq .ak-a button{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(142,209,252,.35);background:transparent;color:var(--ak-sky);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}",
+"#v-faq .ak-a button svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+"#v-faq .ak-a button{white-space:nowrap;width:auto;max-width:100%}",
+"#v-faq mark{background:rgba(214,32,110,.35);color:inherit;border-radius:4px;padding:0 2px}",
+"#v-faq .ak-e{margin-top:18px;padding:18px;border-radius:20px;border:1px dashed rgba(142,209,252,.4);color:var(--soft);text-align:center}",
+"#v-faq .ak-x{margin-top:26px;padding:20px;border-radius:26px;background:linear-gradient(150deg,var(--ak-navy),var(--ak-deep));border:1px solid rgba(214,32,110,.45);color:#fff}",
+"#v-faq .ak-x h3{color:#fff;font-size:20px}",
+"#v-faq .ak-x p{color:#C9C6E6;font-size:15px;margin-top:6px}",
+"#v-faq .ak-xb{display:grid;gap:10px;margin-top:14px}",
+"#v-faq .ak-xb a,#v-faq .ak-xb button{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-radius:18px;border:1px solid rgba(142,209,252,.28);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s}",
+"#v-faq .ak-xb a:hover,#v-faq .ak-xb button:hover{border-color:var(--ak-mag);transform:translateY(-2px)}",
+"#v-faq .ak-xb span.i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ak-mag)}",
+"#v-faq .ak-xb span.i.s{background:var(--ak-sky);color:var(--ak-navy)}",
+"#v-faq .ak-xb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+"#v-faq .ak-xb small{display:block;font-weight:400;font-size:13px;color:#C9C6E6;margin-top:3px}",
+"#v-faq .ak-xb [hidden]{display:none}",
+"@media(min-width:720px){#v-faq .ak-xb{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#v-faq .ak-xb a,#v-faq .ak-xb button{flex-direction:column;align-items:flex-start;min-height:120px;padding:16px}}",
 ".ak-pulse{animation:akp 1.6s ease-out 2}@keyframes akp{0%{box-shadow:0 0 0 0 rgba(214,32,110,.7)}100%{box-shadow:0 0 0 18px rgba(214,32,110,0)}}",
-"@media(prefers-reduced-motion:reduce){#v-ask *{transition:none!important}.ak-pulse{animation:none}}",
+"@media(prefers-reduced-motion:reduce){#v-faq *{transition:none!important}.ak-pulse{animation:none}}",
 /* day mode: navy text on white cards; the header and the help panel stay navy as brand blocks */
-"html[data-theme=light] #v-ask .ak-c button{border-color:rgba(22,20,63,.28);background:#fff;color:#16143F}",
-"html[data-theme=light] #v-ask .ak-c button[aria-pressed=true]{background:#D6206E;border-color:#D6206E;color:#fff}",
-"html[data-theme=light] #v-ask .ak-q{background:#fff;border-color:rgba(22,20,63,.14);box-shadow:0 10px 30px -22px rgba(22,20,63,.35)}",
-"html[data-theme=light] #v-ask .ak-q[open]{border-color:#D6206E}",
-"html[data-theme=light] #v-ask .ak-q summary{color:#16143F}",
-"html[data-theme=light] #v-ask .ak-q summary::after{border-color:#0B6AA8}",
-"html[data-theme=light] #v-ask .ak-a{color:#3E3C63}",
-"html[data-theme=light] #v-ask .ak-a button{color:#0B6AA8;border-color:rgba(11,106,168,.4)}",
-"html[data-theme=light] #v-ask .ak-g h3{color:#16143F}",
-"html[data-theme=light] #v-ask .ak-g h3 span{background:rgba(11,106,168,.1);color:#0B6AA8}",
-"html[data-theme=light] #v-ask mark{background:rgba(214,32,110,.18)}",
-"html[data-theme=light] #v-ask .ak-e{border-color:rgba(22,20,63,.25);color:#55537A}",
-"html[data-theme=light] #v-ask .ak-n{color:#55537A}"
+"html[data-theme=light] #v-faq .ak-c button{border-color:rgba(22,20,63,.28);background:#fff;color:#16143F}",
+"html[data-theme=light] #v-faq .ak-c button[aria-pressed=true]{background:#D6206E;border-color:#D6206E;color:#fff}",
+"html[data-theme=light] #v-faq .ak-q{background:#fff;border-color:rgba(22,20,63,.14);box-shadow:0 10px 30px -22px rgba(22,20,63,.35)}",
+"html[data-theme=light] #v-faq .ak-q[open]{border-color:#D6206E}",
+"html[data-theme=light] #v-faq .ak-q summary{color:#16143F}",
+"html[data-theme=light] #v-faq .ak-q summary::after{border-color:#0B6AA8}",
+"html[data-theme=light] #v-faq .ak-a{color:#3E3C63}",
+"html[data-theme=light] #v-faq .ak-a button{color:#0B6AA8;border-color:rgba(11,106,168,.4)}",
+"html[data-theme=light] #v-faq .ak-g h3{color:#16143F}",
+"html[data-theme=light] #v-faq .ak-g h3 span{background:rgba(11,106,168,.1);color:#0B6AA8}",
+"html[data-theme=light] #v-faq mark{background:rgba(214,32,110,.18)}",
+"html[data-theme=light] #v-faq .ak-e{border-color:rgba(22,20,63,.25);color:#55537A}",
+"html[data-theme=light] #v-faq .ak-n{color:#55537A}"
 ].join("\n");
 var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -188,24 +188,28 @@ var I = {
   go: ico("M5 12h14M13 6l6 6-6 6")
 };
 
-/* the view */
-var help = q("#v-help"), anchor = q("#v-faq") || help; if (!anchor) return;
-var v = document.createElement("section"); v.className = "view"; v.id = "v-ask";
+/* Ask lives inside the FAQ tab (faq.js), as the first of its sets: Ask | Policy FAQ | SPOC FAQ */
+var v = q("#v-faq"), fc = v && q("#fC", v), pf = q("#sv-faq"), sf = q("#sv-spf"); if (!v || !fc || !pf || !sf) return;
 var chips = '<button type="button" data-k="" aria-pressed="true">All <i>' + B.length + "</i></button>" +
   T.map(function (t) { var n = B.filter(function (b) { return b[0] === t[0]; }).length; return '<button type="button" data-k="' + t[0] + '" aria-pressed="false">' + ico(t[2]) + esc(t[1]) + " <i>" + n + "</i></button>"; }).join("");
-v.innerHTML =
-  '<div class="ak-hd"><p class="eye">Transport Level Up</p><h2>Ask</h2><p class="lead">Type a question or tap a topic. Every answer comes from this site.</p>' +
+var pane = document.createElement("div"); pane.className = "hp"; pane.id = "sv-ask"; pane.setAttribute("role", "tabpanel");
+pane.innerHTML =
+  '<div class="ak-hd"><h3>Ask a question</h3><p class="lead">Type a question or tap a topic. Every answer comes from this site.</p>' +
   '<div class="ak-sw">' + I.find + '<input id="akS" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try no-show or refund" aria-label="Search the questions" aria-controls="akR"></div></div>' +
   '<div class="ak-c" role="group" aria-label="Topics">' + chips + "</div>" +
   '<p class="ak-n" id="akN" aria-live="polite"></p><div id="akR"></div>' +
-  '<p class="ak-e" id="akE" hidden>Nothing matches yet. Try a shorter word, pick another topic, or ask us below.</p>' +
-  '<div class="ak-x" id="akX"><h3>Didn\u2019t find it?</h3><p>Ask the Logistics team. Reports get a response within 48 hours at most; for anything urgent, call.</p><div class="ak-xb">' +
+  '<p class="ak-e" id="akE" hidden>Nothing matches yet. Try a shorter word, pick another topic, or ask us below.</p>';
+fc.insertAdjacentElement("afterend", pane);
+/* "Didn't find it?" sits under all three sets */
+var xp = document.createElement("div"); xp.className = "ak-x"; xp.id = "akX";
+xp.innerHTML = '<h3>Didn\u2019t find it?</h3><p>Ask the Logistics team. Reports get a response within 48 hours at most; for anything urgent, call.</p><div class="ak-xb">' +
   '<button type="button" id="akM" data-in="1"><span class="i">' + I.chat + "</span><span>Message the team<small>Chat in the Help tab</small></span></button>" +
   '<button type="button" id="akV" data-in="1"><span class="i">' + I.wifi + "</span><span>Internet call<small>Free over Wi-Fi or data, from Help</small></span></button>" +
   '<button type="button" id="akI" data-out="1" hidden><span class="i">' + I.key + "</span><span>Sign in to chat or call<small>Help is for signed-in employees</small></span></button>" +
   '<a id="akH" href="tel:' + HOT + '"><span class="i s">' + I.call + "</span><span>Call the hotline<small>" + HOT + ": 1 Alexandria, 2 Cairo</small></span></a>" +
-  "</div></div>";
-anchor.parentNode.insertBefore(v, anchor.nextSibling);
+  "</div>";
+v.appendChild(xp);
+var ld = q(".lead", v); if (ld) ld.textContent = "Ask a question, or open the full Policy FAQ and SPOC FAQ.";
 
 /* search */
 var S = q("#akS", v), R = q("#akR", v), N = q("#akN", v), EM = q("#akE", v), topic = "";
@@ -278,36 +282,22 @@ function who() {
 }
 new MutationObserver(who).observe(document.body, { attributes: true, attributeFilter: ["class"] }); who();
 
-/* bottom bar button, shown to everyone including guests, after FAQ */
-var t = q("nav .t");
-if (t) {
-  var nb = document.createElement("button"); nb.dataset.t = "ask"; nb.type = "button";
-  nb.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M9.8 9.6a2.3 2.3 0 014.4.8c0 1.5-2.2 1.9-2.2 3.3M12 16.4h.01"/></svg>Ask';
-  nb.onclick = function () { show("ask"); };
-  var after = q('[data-t="faq"]', t) || q('[data-t="help"]', t);
-  if (after) after.insertAdjacentElement("afterend", nb); else t.appendChild(nb);
+/* the Ask chip, first in the FAQ tab's set picker */
+var cb = document.createElement("button"); cb.type = "button"; cb.setAttribute("role", "tab"); cb.dataset.f = "sv-ask"; cb.textContent = "Ask";
+fc.insertBefore(cb, fc.firstChild);
+function askOn() {
+  qa("button", fc).forEach(function (b) { var on = b === cb; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  pf.classList.remove("on"); sf.classList.remove("on"); pane.classList.add("on");
 }
+cb.onclick = askOn;
+/* faq.js's own picker shows the Policy or SPOC set: then Ask steps aside */
+var mo = new MutationObserver(function () { if (pf.classList.contains("on") || sf.classList.contains("on")) pane.classList.remove("on"); });
+mo.observe(pf, { attributes: true, attributeFilter: ["class"] }); mo.observe(sf, { attributes: true, attributeFilter: ["class"] });
+if (!/^#faq/.test(location.hash)) askOn();
 
-/* on phones polish.js moves extra buttons into the More sheet: give Ask its own icon there */
-var ASKI = '<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M9.8 9.6a2.3 2.3 0 014.4.8c0 1.5-2.2 1.9-2.2 3.3M12 16.4h.01"/></svg>';
-function hookMore() { /* polish.js builds the sheet after this file runs */
-  var gd = q(".nvs .gd"); if (!gd) return;
-  var fix = function () { var g = q('[data-g="ask"]', gd); if (g && !g.dataset.ak) { g.dataset.ak = "1"; var s = q("svg", g); if (s) s.outerHTML = ASKI; } };
-  new MutationObserver(fix).observe(gd, { childList: true }); fix();
-}
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hookMore); else setTimeout(hookMore, 0);
-/* a way in from the FAQ tab too */
-var fv = q("#v-faq");
-if (fv) {
-  var fl = document.createElement("button"); fl.type = "button"; fl.className = "lnk"; fl.id = "akF";
-  fl.style.cssText = "display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-weight:600";
-  fl.innerHTML = "Have a question? Search the Ask tab " + I.go.replace("<svg", '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"');
-  fl.onclick = function () { show("ask"); setTimeout(function () { S.focus(); }, 80); };
-  var fc = q("#fC", fv); if (fc) fc.insertAdjacentElement("beforebegin", fl);
-}
-
+/* older links to an "ask" tab open the FAQ tab on Ask */
 var oShow = window.show;
-window.show = function (x) { oShow(x); if (x === "ask") { window.scrollTo({ top: 0 }); } };
+window.show = function (x) { if (x === "ask") { oShow("faq"); askOn(); window.scrollTo({ top: 0 }); return; } oShow(x); };
 
 render();
 /* deep links: #ask, or #ask=words to open with a search */
