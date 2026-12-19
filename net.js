@@ -36,16 +36,29 @@ function back() { if (!down) return; down = false; show("You are connected again
 addEventListener("offline", off); addEventListener("online", back);
 
 /* ---------- the installable app ---------- */
-var inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+var inApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, ask = null;
+addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ask = e });
+addEventListener("appinstalled", function () { document.querySelectorAll(".dv").forEach(function (n) { n.remove() }) });
 document.addEventListener("DOMContentLoaded", function () {
   if (inApp) return;
   function link(host, where) {
     if (!host) return;
-    var a = document.createElement("a"); a.href = "app.html" + (ADMIN ? "?for=admin" : "");
-    a.style.cssText = "display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 16px;min-height:48px;border-radius:18px;background:rgba(142,209,252,.14);color:inherit;text-decoration:none;font:600 16px/1.35 inherit;font-family:inherit";
-    a.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3l3 3 3-3"/></svg><span>Get the app for your phone or computer</span>';
+    var a = document.createElement("div"); a.className = "dv"; a.setAttribute("role", "group"); a.setAttribute("aria-label", "Get the app");
+    a.innerHTML = "<p>Get the app</p><div>" + DV.map(function (d) { var me = d[0] === mine; return '<a href="app.html?d=' + d[0] + (ADMIN ? "&for=admin" : "") + '"' + (me ? ' class="me"' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + d[2] + "</svg><b>" + d[1] + "</b>" + (me ? "<small>This device</small>" : "") + "</a>" }).join("") + "</div>";
+    /* on your own device the app installs straight away when the browser allows it; otherwise the steps open */
+    a.addEventListener("click", function (e) { if (!ask || !e.target.closest(".me")) return; e.preventDefault(); var p = ask; ask = null; p.prompt() });
     host.insertAdjacentElement(where, a);
   }
+  var ua = navigator.userAgent, pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua)), mine = pad ? "tab" : /iPhone|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "and" : /Macintosh/.test(ua) ? "mac" : /Windows/.test(ua) ? "win" : "",
+    ln = ' fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"',
+    DV = [["ios", "iPhone", '<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>'],
+      ["and", "Android", '<path fill-rule="evenodd" d="M2 18a10 10 0 0120 0zM7.500 13.200a1.200 1.200 0 100 2.400 1.200 1.200 0 000-2.400zM16.500 13.200a1.200 1.200 0 100 2.400 1.200 1.200 0 000-2.400z"/><path' + ln + ' d="M5.500 5.500l2.200 3.700M18.500 5.500l-2.200 3.700"/>'],
+      ["tab", "Tablet", "<g" + ln + '><rect x="4" y="2" width="16" height="20" rx="2.500"/><path d="M10.500 18.800h3"/></g>'],
+      ["win", "Windows", '<path d="M2 3.800l9-1.300v9H2zM12.500 2.300L22 1v10.500h-9.500zM2 13h9v9l-9-1.300zM12.500 13H22v10.500l-9.500-1.400z"/>'],
+      ["mac", "Mac", "<g" + ln + '><rect x="4" y="4" width="16" height="11.500" rx="1.800"/><path d="M1.500 19.500h21"/></g>']],
+    st = document.createElement("style");
+  st.textContent = ".dv{margin:22px 0 0}.dv p{margin:0 0 10px;font-size:16px;font-weight:650;color:inherit}.dv>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:560px}.dv a{display:grid;justify-items:center;align-content:start;gap:7px;min-height:78px;padding:14px 2px 10px;border-radius:18px;background:rgba(142,209,252,.12);color:inherit;text-decoration:none;text-align:center;transition:transform .25s,background .25s}.dv a:hover{background:rgba(142,209,252,.24)}.dv a:active{transform:scale(.95)}.dv svg{width:28px;height:28px;fill:currentColor}.dv b{font-size:13px;font-weight:600;line-height:1.2}.dv small{font-size:12px;line-height:1.15;opacity:.95}.dv .me{background:#D6206E;color:#fff}.dv .me:hover{background:#B91A5E}.dv a:focus-visible{outline:3px solid #8ED1FC;outline-offset:2px}.dv b,.dv small{overflow-wrap:normal;word-break:normal}@media(max-width:480px){.dv>div{gap:6px}.dv a{padding:13px 0 10px}.dv b{font-size:12px;letter-spacing:-.01em}}@media(prefers-reduced-motion:reduce){.dv a{transition:none}}";
+  document.head.appendChild(st);
   if (ADMIN) link(document.querySelector("#fi"), "afterend"); else { link(document.querySelector("#fa"), "afterend"); link(document.querySelector("#v-home"), "beforeend") }
 });
 })();

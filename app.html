@@ -61,7 +61,9 @@ if(ADMIN){$("h").textContent="Get the SGS Admin app";$("sub").textContent="Team 
 if(ios&&ADMIN)$("st").textContent="Open the admin page in Safari first, then add it to your home screen from there.";
 function tab(k){document.querySelectorAll(".tabs button").forEach(function(b){var on=b.dataset.k===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.dataset.k).hidden=!on})}
 document.querySelector(".tabs").onclick=function(e){if(e.target.dataset.k)tab(e.target.dataset.k)};
-document.querySelector(".tabs").onkeydown=function(e){var L=["and","ios","win"],i=L.indexOf(e.target.dataset.k),d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?2:0;if(d&&i>-1){var k=L[(i+d)%3];tab(k);document.querySelector('[data-k="'+k+'"]').focus()}};tab(dev);
+document.querySelector(".tabs").onkeydown=function(e){var L=["and","ios","win"],i=L.indexOf(e.target.dataset.k),d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?2:0;if(d&&i>-1){var k=L[(i+d)%3];tab(k);document.querySelector('[data-k="'+k+'"]').focus()}};
+/* a device sign on the sign-in page opens its own steps */
+var dq=(/[?&]d=(ios|and|win|mac|tab)/.exec(location.search)||[])[1];tab(dq==="mac"?"win":dq==="tab"?(dev==="and"?"and":"ios"):dq||dev);
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;$("go").hidden=false});
 addEventListener("appinstalled",function(){$("go").hidden=true;$("st").textContent="Installed. Open it from your home screen or Start menu."});
 $("go").onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;$("go").hidden=true})};
