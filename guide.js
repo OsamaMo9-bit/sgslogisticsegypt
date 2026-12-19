@@ -55,7 +55,7 @@ var FS = [
 " float l=luma(col);col=mix(col,col*col*(3.-2.*col),.07);",
 " ",
 " vec2 c2=v-vec2(.5,.45);col*=1.-.28*smoothstep(.12,.72,dot(c2,c2)*1.6);",
-" col+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;",
+" col+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.022;",
 " gl_FragColor=vec4(col,1.);}"].join("\n");
 
 /* how far the mouth opens, and how round it is, for each letter she says */
@@ -109,13 +109,13 @@ window.SGGuide = function (canvas) {
     if (W > H) { vh = F.fw / (cam.wide ? .4 : .3); vw = vh * W / H }
     /* each shot pushes in very slowly, with a little hand-held drift */
     var now = performance.now() / 1000, moving = on && !still.matches, push = cam.z * (moving ? 1 + .05 * (1 - Math.exp(-(now - camT) / 9)) : 1);
-    if (W > H * 1.2 && !cam.wide) push = Math.min(push, 1.03); /* a short, wide picture: keep her whole head in it */
+    if (W > H * 1.2 && !cam.wide) push = Math.min(push, 1.1); /* a short, wide picture: keep her whole head in it */
     vw /= push; vh /= push;
     var A = F.a || .6, side = cam.flip ? -1 : 1;
     var z = Math.min(1, (A - .02) / vh, .96 / vw); vw *= z; vh *= z;
     var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * A, hy = (ey + F.chin * A) / 2;
     var hx = moving ? Math.sin(now * .47) * .004 + Math.sin(now * .29 + 2) * .004 : 0, hv = moving ? Math.sin(now * .38 + 1) * .004 : 0;
-    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + ((cam.wide && W < H ? 0 : cam.x) + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
+    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + ((cam.wide && W < H ? 0 : cam.x - (!cam.wide && W > H * 1.2 ? .29 : 0)) + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
     gl.uniform1f(U("time"), now % 1000); gl.uniform2f(U("gaze"), S.gx * side, S.gy);
     gl.uniform1f(U("asp"), A); gl.uniform1f(U("flip"), cam.flip ? 1 : 0); gl.uniform1f(U("nose"), F.nose || F.cx); gl.uniform1f(U("low"), F.low || 0); gl.uniform1f(U("rnd"), F.round || .88);
     gl.bindTexture(gl.TEXTURE_2D, T);
