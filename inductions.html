@@ -257,7 +257,6 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 <nav class="lnav glass" aria-label="Inductions"><div>
 <a class="back" href="portal.html" aria-label="Back to the portal">Portal</a>
 <b>Inductions</b><select id="jump" class="jump" aria-label="Go to a session"></select><span class="gap"></span>
-<button type="button" class="cog" id="optsTop" aria-label="Voice and caption settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 <button type="button" class="pbtn" id="playTop">Play</button>
 </div></nav>
 <header class="hero">
@@ -278,7 +277,12 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </div>
 <div id="reel" role="tabpanel" aria-labelledby="rt0"></div>
-<div class="tools"><button type="button" class="btn" id="optsPage" aria-haspopup="dialog">Voice and captions</button><button type="button" class="btn" id="reset">Clear watched marks</button></div>
+<div class="tools">>>>>
+<<<<
+<script src="guide.js?v=10"></script>
+====
+<script src="guide.js?v=10"></script>
+<script src="voices.js?v=1"></script><button type="button" class="btn" id="reset">Clear watched marks</button></div>
 </main>
 
 <section id="player" hidden role="dialog" aria-modal="true" aria-labelledby="hlT">
@@ -295,7 +299,6 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 <div class="seg" id="seg" aria-hidden="true"></div>
 <button type="button" class="ic" id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 <button type="button" class="ic" id="vo" aria-label="Voice-over on" aria-pressed="true"><svg viewBox="0 0 24 24" id="voI"></svg></button>
-<button type="button" class="ic" id="opts" aria-label="Voice and caption settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
 </div>
 <div class="recap" id="recap" hidden></div>
 <div class="check" id="check" hidden>
@@ -306,28 +309,6 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 </div>
 </div>
 </section>
-<div class="scrim" id="scrim" hidden></div>
-<div class="sheet glass" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
-<h2 id="shT">Voice and captions</h2>
-<p>Saved on this device for every session.</p>
-<div class="gpk" role="radiogroup" aria-label="Choose your guide"><span>Your guide</span><label><input type="radio" name="pg2" value="guide" aria-label="Guide in the navy blazer"><img src="img/g1.webp" alt="" width="56" height="56"></label><label><input type="radio" name="pg2" value="blonde" aria-label="Guide in the grey shirt"><img src="img/g2.webp" alt="" width="56" height="56"></label></div>
-<label class="lab" for="jump2">Go to a session</label>
-<select id="jump2" class="jump"></select>
-<fieldset><legend>How the pictures move</legend><div class="opts">
-<label><input type="radio" name="pm" value="g">Glide</label><label><input type="radio" name="pm" value="s">Slide</label><label><input type="radio" name="pm" value="z">Zoom</label></div></fieldset>
-<fieldset id="voF"><legend>Voice-over</legend><div class="opts">
-<label><input type="radio" name="pv" value="1">On</label><label><input type="radio" name="pv" value="0">Off</label></div></fieldset>
-<fieldset><legend>Speaking speed</legend><div class="opts">
-<label><input type="radio" name="pr" value="s">Slower</label><label><input type="radio" name="pr" value="n">Normal</label><label><input type="radio" name="pr" value="f">Faster</label></div></fieldset>
-<label class="lab" for="vsel">Voice</label>
-<div class="vrow"><select id="vsel"><option value="">Best on this device</option></select><button type="button" class="btn" id="sample">Play a sample</button></div>
-<fieldset><legend>Caption size</legend><div class="opts">
-<label><input type="radio" name="pc" value="s">Standard</label><label><input type="radio" name="pc" value="l">Large</label></div></fieldset>
-<fieldset><legend>After each point</legend><div class="opts">
-<label><input type="radio" name="pa" value="1">Keep going</label><label><input type="radio" name="pa" value="0">Wait for me</label></div></fieldset>
-<button type="button" class="btn main done" id="shDone">Done</button>
-</div>
-
 <script src="signs.js?v=2"></script>
 <script src="guide.js?v=10"></script>
 <script>
@@ -550,7 +531,7 @@ const HL=[
 ['Cancel and call','Where is My Cab','Panic and De-Board','Safe Reach Home']];
 HL.push(['60 minutes: call your driver','30 minutes: Where is My Cab','Board with ID or OTP','De-Board, then home safe']);
 const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7,18]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen, with the same icons as the user manual.',r:[8,9,10,11,17,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
-const trk=i=>TR.find(x=>x.r.includes(i)),N=S.length;
+const trk=i=>TR.find(x=>x.r.includes(i)),KY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg';let N=S.length;
 const lbl=i=>{const g=trk(i);return`Session ${g.r.indexOf(i)+1} of ${g.r.length}`};
 
 const $=i=>document.getElementById(i),KEY='sle-inductions-done',DUR=4800;
@@ -564,20 +545,16 @@ function list(){
 }
 let cur=0,beat=0,timer=0,playing=true,left=DUR,started=0,lastFocus=null;
 /* settings, saved on this device: voice on or off, speed, which voice, caption size, and whether to wait after each point */
-const PREF={m:'g',v:'1',r:'n',name:'',c:'s',a:'1'};
-try{Object.assign(PREF,JSON.parse(localStorage.getItem('sle-ind-prefs')||'{}'));if(localStorage.getItem('sle-ind-voice')==='0'&&!localStorage.getItem('sle-ind-prefs'))PREF.v='0'}catch(e){}
-const keep=()=>{try{localStorage.setItem('sle-ind-prefs',JSON.stringify(PREF))}catch(e){}};
-const RATE={s:.82,n:.94,f:1.08},rate=()=>RATE[PREF.r]||.94;
-document.body.classList.toggle('capL',PREF.c==='l');
+/* how sessions sound and move is set by the team in Admin, Automations. A viewer can only turn the voice off, and choose the guide. */
+let SET=SGSVoices.mix(null),CUSTOM=[];try{const k=JSON.parse(localStorage.getItem('sle-ind-set')||'null');if(k){SET=SGSVoices.mix(k.set);CUSTOM=k.items||[]}}catch(e){}
+let MUTE=null;try{MUTE=localStorage.getItem('sle-ind-voice2');['sle-ind-prefs','sle-ind-voice'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+const face9=()=>{try{return SET[WHO]||SET.guide}catch(e){return SET.guide}},rate=()=>SGSVoices.rate[face9().r]||.94,tone=()=>SGSVoices.pitch[face9().p]||1;
+document.body.classList.toggle('capL',SET.c==='l');
 /* voice-over: the device's own speech voice reads each scene */
-const syn=window.speechSynthesis||null;let voice=!!syn&&PREF.v!=='0',vv=null,bt=0,tDone=false,sDone=true;
+const syn=window.speechSynthesis||null;let voice=!!syn&&(MUTE===null?SET.v!=='0':MUTE!=='0'),vv=null,bt=0,tDone=false,sDone=true;
 const english=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)):[];
-/* female voice: the one chosen in settings, else known natural female voices, never a male one when a female exists */
-function pick(){if(!syn)return null;const vs=english(),male=/\b(male|daniel|david|mark|george|guy|ryan|christopher|eric|james|thomas|fred|alex|aaron|arthur|oliver|rishi)\b/i;
- if(PREF.name){const own=vs.find(v=>v.name===PREF.name);if(own)return own}
- for(const p of[/(aria|jenny|libby|sonia|emma|ava|michelle|natasha|clara|samantha|serena|zoe|karen).*(natural|online|neural|premium|enhanced)/i,/google uk english female/i,/google us english/i,/samantha|serena|karen|moira|tessa|fiona|victoria|allison|susan|hazel|zira|aria|jenny|libby|sonia|emma|ava|female/i]){const f=vs.find(v=>p.test(v.name)&&!male.test(v.name));if(f)return f}
- return vs.find(v=>!male.test(v.name))||vs[0]||null}
-if(syn){vv=pick();syn.addEventListener?syn.addEventListener('voiceschanged',()=>{vv=pick();fillVoices()}):(syn.onvoiceschanged=()=>{vv=pick();fillVoices()})}
+function pick(){return syn?SGSVoices.pick(face9()):null}
+if(syn){vv=pick();if(syn.addEventListener)syn.addEventListener('voiceschanged',()=>{vv=pick()});else syn.onvoiceschanged=()=>{vv=pick()}}
 const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSE\b/g,'S E').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
 const words=s=>s.match(/11:30 PM\S*|\S+/g)||[];
 /* lines are read one sentence at a time: some browsers cut a long line off after about 15 seconds and never say it ended */
@@ -600,7 +577,7 @@ function say(text,done,lead='',spans=null){
  const one=()=>{
   if(cu!==job)return;if(k>=list.length)return finish();
   const [a,b]=list[k++],seg=full.slice(a,b).trim(),u=new SpeechSynthesisUtterance(seg);job.u=u;
-  if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=rate();u.pitch=1;
+  if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=rate();u.pitch=tone();
   let heard=false,got=false;
   const on=()=>cu===job&&job.u===u;
   const step=()=>{if(!on())return;clearTimeout(job.dog);clearInterval(pace);job.u=null;reach(b);one()};
@@ -627,9 +604,10 @@ function caption(text,read){const p=$('sub');p.classList.remove('in');void p.off
 /* two guides to choose from, both AI-generated women made for this site */
 const HOSTS=[{to:'the transport policy'},{to:'the SMART app'},{to:'the SPOC tools'}];
 /* the talking face lives in guide.js; without it her photo is still shown */
-let guide=null,G=HOSTS[0],line=[],WHO='guide';try{if(localStorage.getItem('sle-ind-guide')==='blonde')WHO='blonde'}catch(e){}
+let guide=null,G=HOSTS[0],line=[],WHO=SET.d;try{const g=localStorage.getItem('sle-ind-guide');if(g==='blonde'||g==='guide')WHO=g}catch(e){}
+vv=pick();
 function face(){if(guide)guide.set(WHO);else $('host').style.backgroundImage='url("img/'+(WHO==='blonde'?15:13)+'.webp")'}
-document.querySelectorAll('.gpk input').forEach(r=>{r.checked=r.value===WHO;r.onchange=()=>{WHO=r.value;try{localStorage.setItem('sle-ind-guide',WHO)}catch(e){}document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO);if(!$('player').hidden)face()}});
+document.querySelectorAll('.gpk input').forEach(r=>{r.checked=r.value===WHO;r.onchange=()=>{WHO=r.value;try{localStorage.setItem('sle-ind-guide',WHO)}catch(e){}document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO);vv=pick();if(!$('player').hidden)face()}});
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
 function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
@@ -638,7 +616,7 @@ const LEAD=['','Next,','Also,','And one last point:'];
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400*(.94/rate())+1100):DUR}
 function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},800)},lead,line)}
 /* move on by itself, or wait for "Got it, go on" when the viewer asked to set the pace */
-function next(){if(!(tDone&&sDone&&playing&&!$('player').hidden))return;if(PREF.a==='0'){$('ok').classList.add('nudge');return}go(beat+1,LEAD[beat+1])}
+function next(){if(!(tDone&&sDone&&playing&&!$('player').hidden))return;if(SET.w==='1'){$('ok').classList.add('nudge');return}go(beat+1,LEAD[beat+1])}
 function voIcon(){if(!$('player').hidden)music(playing);$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>';$('vo').setAttribute('aria-pressed',voice);$('vo').setAttribute('aria-label',voice?'Turn voice-over off':'Turn voice-over on')}
 const BACK=()=>[document.querySelector('.lnav'),document.querySelector('header'),document.querySelector('main')];
 function shut(on){BACK().forEach(e=>{if(!e)return;if(on){e.setAttribute('inert','');e.setAttribute('aria-hidden','true')}else{e.removeAttribute('inert');e.removeAttribute('aria-hidden')}})}
@@ -683,8 +661,8 @@ function music(on){const A=window.AudioContext||window.webkitAudioContext;if(!A)
  bar();MU={c,g,t:setInterval(bar,5600)}}
 function cut(){requestAnimationFrame(focusScene);if(!guide)return;guide.shot(beat+1);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&$('face').animate)$('face').animate([{filter:'brightness(.2) blur(8px)',transform:'scale(1.03)'},{filter:'none',transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});const wide=$('stage').getBoundingClientRect().left>$('host').getBoundingClientRect().left+40;guide.glance(wide?1:0,wide?.15:1,1.1)}
 /* the movement chosen in settings for each new point */
-function moveIn(){if(PREF.m==='g'||matchMedia('(prefers-reduced-motion: reduce)').matches||!$('scene').animate)return;
- $('scene').animate(PREF.m==='s'?[{transform:'translateX(14%)',opacity:0},{transform:'none',opacity:1}]:[{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.9,.2,1)'})}
+function moveIn(){if(SET.m==='g'||matchMedia('(prefers-reduced-motion: reduce)').matches||!$('scene').animate)return;
+ $('scene').animate(SET.m==='s'?[{transform:'translateX(14%)',opacity:0},{transform:'none',opacity:1}]:[{transform:'scale(.82)',opacity:0},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.9,.2,1)'})}
 /* small screens: move in on the part of the scene she is talking about, so its words are readable */
 let lens=0;
 function focusScene(){
@@ -770,42 +748,33 @@ $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
 $('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1],null,'Here\'s the answer.')};
 $('rep').onclick=()=>{setPlay(true);go(beat,'Sure, here it is again.')};$('ok').onclick=()=>{setPlay(true);go(beat+1,LEAD[beat+1])};
 /* sound was blocked: a tap here counts as permission, so the voice can start */
-$('vnote').onclick=()=>{note(false);if(!voice){voice=true;PREF.v='1';keep();voIcon()}setPlay(true);if(beat<0)go(0);else if(beat>=LES[cur].length){if($('check').hidden)recap();else say(QA[cur][0],null)}else go(beat)};
-function setVoice(on){voice=!!syn&&on;PREF.v=voice?'1':'0';keep();voIcon();if($('player').hidden)return;
+$('vnote').onclick=()=>{note(false);if(!voice){voice=true;mute();voIcon()}setPlay(true);if(beat<0)go(0);else if(beat>=LES[cur].length){if($('check').hidden)recap();else say(QA[cur][0],null)}else go(beat)};
+function mute(){try{localStorage.setItem('sle-ind-voice2',voice?'1':'0')}catch(e){}}
+function setVoice(on){voice=!!syn&&on;mute();voIcon();if($('player').hidden)return;
  if(!voice){hush();note(false);line.forEach(s=>s.classList.add('said'));if(!$('check').hidden)return;if(beat<0)go(0);else if(beat>=LES[cur].length)recap();else{sDone=true;next()}}
  else if(playing&&beat>=0&&beat<LES[cur].length&&$('check').hidden)speakBeat()}
-if(syn){voIcon();$('vo').onclick=()=>{setVoice(!voice);syncSheet()}}else $('vo').hidden=true;
+if(syn){voIcon();$('vo').onclick=()=>setVoice(!voice)}else $('vo').hidden=true;
 $('go').onclick=()=>{const n=nxt(cur);n!=null?open(n,true):close()};
-/* the settings sheet */
-let sheetFrom=null,resume=false;
-function fillVoices(){const s=$('vsel');if(!s)return;const vs=english();s.length=1;vs.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/^Microsoft |^Google /,'')+' ('+v.lang+')';s.append(o)});s.value=vs.some(v=>v.name===PREF.name)?PREF.name:'';s.disabled=!vs.length}
-function syncSheet(){const set=(n,v)=>{const r=document.querySelector(`#sheet input[name="${n}"][value="${v}"]`);if(r)r.checked=true};set('pv',voice?'1':'0');set('pr',PREF.r);set('pc',PREF.c);set('pa',PREF.a);set('pm',PREF.m);$('jump2').value=$('player').hidden?'':String(cur)}
-/* go straight to any session */
-[$('jump'),$('jump2')].forEach(s=>{s.add(new Option('Go to a session',''));TR.forEach((g,k)=>{const o=document.createElement('optgroup');o.label=document.querySelector('#roles [data-r="'+k+'"]').textContent.trim();g.r.forEach((i,n)=>o.append(new Option((n+1)+'. '+S[i].t,i)));s.append(o)});
- s.onchange=()=>{if(s.value==='')return;const i=+s.value;s.value='';resume=false;shutSheet();open(i)}});
-function openSheet(){sheetFrom=document.activeElement;resume=false;
- if(!$('player').hidden&&playing&&beat>=0&&beat<LES[cur].length&&$('check').hidden){toggle();resume=true}
- fillVoices();syncSheet();if(!syn){$('voF').hidden=true;$('vsel').closest('.vrow').hidden=true;document.querySelector('label[for=vsel]').hidden=true;document.querySelectorAll('#sheet fieldset')[2].hidden=true}
- $('scrim').hidden=false;$('sheet').hidden=false;if($('player').hidden)shut(true);(document.querySelector('#sheet input:checked')||$('shDone')).focus()}
-function shutSheet(){if($('sheet').hidden)return;hush();$('scrim').hidden=true;$('sheet').hidden=true;if($('player').hidden)shut(false);
- if(resume&&!$('player').hidden&&!playing)toggle();resume=false;const f=sheetFrom;sheetFrom=null;if(f&&f.isConnected)f.focus()}
-$('optsTop').onclick=$('optsPage').onclick=$('opts').onclick=openSheet;$('shDone').onclick=$('scrim').onclick=shutSheet;
-$('sheet').addEventListener('change',e=>{const x=e.target;
- if(x.name==='pv')setVoice(x.value==='1');
- else if(x.name==='pm'){PREF.m=x.value;keep()}
- else if(x.name==='pr'){PREF.r=x.value;keep()}
- else if(x.name==='pc'){PREF.c=x.value;keep();document.body.classList.toggle('capL',PREF.c==='l')}
- else if(x.name==='pa'){PREF.a=x.value;keep()}
- else if(x.id==='vsel'){PREF.name=x.value;keep();vv=pick()}});
-$('sample').onclick=()=>{if(!syn)return;const was=voice;voice=true;hush();say('Hi. This is how I will sound in your sessions.',null);voice=was};
 addEventListener('keydown',e=>{
- if(!$('sheet').hidden){if(e.key==='Escape'){e.preventDefault();shutSheet();return}
-  if(e.key==='Tab'){const f=[...$('sheet').querySelectorAll('input:checked,select,button')].filter(b=>!b.disabled&&b.getClientRects().length);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('sheet').contains(document.activeElement)){e.preventDefault();a.focus()}}return}
  if($('player').hidden)return;
  if(e.key==='Tab'){const f=[...$('player').querySelectorAll('button:not([hidden])')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[hidden]'));if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!$('player').contains(document.activeElement)){e.preventDefault();a.focus()}}return}
  if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
-function route(){const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=N)open(+m[1]-1)}
+/* go straight to any session */
+function jumps(){const s=$('jump');s.textContent='';s.add(new Option('Go to a session',''));TR.forEach((g,k)=>{const o=document.createElement('optgroup');o.label=document.querySelector('#roles [data-r="'+k+'"]').textContent.trim();g.r.forEach((i,n)=>{const p=document.createElement('option');p.value=i;p.innerHTML=(n+1)+'. '+S[i].t;o.append(p)});s.append(o)})}
+$('jump').onchange=()=>{const s=$('jump');if(s.value==='')return;const i=+s.value;s.value='';open(i)};
+/* sessions added by the team in Admin, Automations. Their picture is drawn from the point titles. */
+const esc=s=>String(s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
+function addOwn(){TR.forEach(g=>{g.r=g.r.filter(i=>i<100)});CUSTOM.forEach(c=>{const i=100+(+c.id);if(!TR[c.g]||!Array.isArray(c.p)||c.p.length<2)return;
+ const H=c.p.map(p=>String(p.h));S[i]={t:esc(c.t),log:esc(c.d||''),scene:()=>city+ground+cab(60,262,'drive')+H.map((h,k)=>{const w=h.length*12.2+84,y=34+k*70,m=k%2===0;return`<g data-on="${k}"><rect x="300" y="${y}" width="${w}" height="54" rx="27" fill="${m?M:SK}"/><circle cx="327" cy="${y+27}" r="17" fill="${BG}"/>${t(327,y+34,k+1,{size:19,c:'#fff',w:800,a:'middle'})}${t(356,y+35,esc(h),{size:21,c:m?'#fff':BG,w:700})}</g>`}).join('')};
+ LES[i]=c.p.map(p=>String(p.t));HL[i]=H.map(esc);QA[i]=[String(c.q),String(c.a)];TR[c.g].r.push(i)});
+ N=TR.reduce((n,g)=>n+g.r.length,0);done=done.filter(i=>i<100||S[i]);}
+function route(){const m=/^#s(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1;if(m&&S[i]&&trk(i))open(i)}
+addOwn();jumps();
+fetch('https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/rpc/sgs_call_h',{method:'POST',headers:{apikey:KY,Authorization:'Bearer '+KY,'Content-Type':'application/json'},body:'{"fn":"indGet","a":[]}'}).then(r=>r.ok?r.json():null).then(r=>{if(!r||!r.set)return;const was=JSON.stringify(CUSTOM);try{localStorage.setItem('sle-ind-set',JSON.stringify(r))}catch(e){}
+ SET=SGSVoices.mix(r.set);document.body.classList.toggle('capL',SET.c==='l');if(MUTE===null&&$('player').hidden){voice=!!syn&&SET.v!=='0';voIcon()}
+ let own=null;try{own=localStorage.getItem('sle-ind-guide')}catch(e){}if(!own&&$('player').hidden){WHO=SET.d;document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO)}vv=pick();
+ if(JSON.stringify(r.items)!==was&&$('player').hidden){CUSTOM=r.items;addOwn();jumps();list();route()}}).catch(()=>{});
 addEventListener('hashchange',route);
 list();route();
 }
