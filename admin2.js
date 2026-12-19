@@ -49,12 +49,7 @@ var css=document.createElement("style");css.textContent=[
 ".sosl{margin:0;padding:0;list-style:none}.sosl li{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(229,57,53,.12);color:#FF8A80;margin-top:6px;font-size:14px}"
 ].join("\n");document.head.appendChild(css);
 
-function setTheme(d){document.documentElement.classList.toggle("day",d);try{localStorage.setItem("sgs_admin_theme",d?"day":"night")}catch(e){}
-  var b=q(".thm");if(b){b.innerHTML=d?'<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';b.setAttribute("aria-label",d?"Switch to night mode":"Switch to day mode")}}
-var so=q("#so"),tb2=document.createElement("button");tb2.type="button";tb2.className="thm";
-so.parentNode.insertBefore(tb2,so);tb2.onclick=function(){setTheme(!document.documentElement.classList.contains("day"))};
-var saved="";try{saved=localStorage.getItem("sgs_admin_theme")||""}catch(e){}
-setTheme(saved?saved==="day":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches));
+/* day / night: the shared switch in mode.js now sets html.day and data-theme on every page */
 
 /* ---------- tab icons ---------- */
 var IC={ref:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",chat:"M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z",ppl:"M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8",not:"M3 11l18-8v18L3 13zM7 12v6",set:"M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z",room:"M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z",rep:"M3 3v18h18M7 15l4-4 3 3 6-6"};

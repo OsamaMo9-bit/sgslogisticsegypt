@@ -1,13 +1,13 @@
 /* SGS Logistics Egypt home: real branch pins on the Egypt map, and a branch sheet whose routes
-   open in the Map app (branches.js v1).
+   open in the Map app (branches.js v2).
    Office locations, checked 2026-12-19:
    - Cairo TAW: "TAW Development, 64 Banks Center St, New Cairo 1" (sutherlandglobal.com/locations);
      pin from Google Maps' Sutherland Global Services listing at that address.
    - Alexandria Post Office: "Main Post Office Building, 1 Mahmoud Said St, Shohada Square"
      (sutherlandglobal.com/locations, jobs.sutherlandglobal.com/egypt); pin from Google Maps'
      Sutherland listing beside Shohada Square (Mahatet Misr).
-   - Alexandria Matajer: no public listing found under that name, so its pin sits at city level
-     (marked "approximate") until the exact spot is confirmed.
+   - Alexandria Matajer: Osama confirmed (2026-12-19) it is the Smouha office, "51 & 61 Fawzy Moaz St"
+     (sutherlandglobal.com/locations); pin from Google Maps' Sutherland listing there.
    Routes: map.html has no office field per route, so routes are grouped by city
    (Cairo: 19 FY27 routes; Alexandria: 7 sample routes). Keep ids in step with RC / RA in map.html.
    Needs the hook in index.html's map loop: window.__mapLayer(P, zoomed). */
@@ -30,9 +30,9 @@ var BR=[
   addr:"Main Post Office Building, 1 Mahmoud Said St, Shohada Square (Mahatet Misr), Alexandria",
   maps:"https://www.google.com/maps/search/?api=1&query=Sutherland+Global+Services&query_place_id=ChIJv9y77JTD9RQRvg687VKMXcQ",
   lab:[-150,56],ae:1},
- {id:"matajer",n:"Alexandria Matajer",c:"alx",city:"Alexandria",lat:31.2001,lon:29.9187,exact:false,
-  addr:"Alexandria. Exact address to be added.",
-  maps:"https://www.google.com/maps/search/?api=1&query=Sutherland+Matajer+Alexandria+Egypt",
+ {id:"matajer",n:"Alexandria Matajer",c:"alx",city:"Alexandria",lat:31.2116531,lon:29.9395106,exact:true,
+  addr:"51 & 61 Fawzy Moaz St, Smouha, Alexandria",
+  maps:"https://www.google.com/maps/search/?api=1&query=Sutherland+Global+Services&query_place_id=ChIJ8VVeb53F9RQRsw4_rpkkF3M",
   lab:[40,-64],ae:1}
 ];
 window.SGS_BRANCHES=BR;

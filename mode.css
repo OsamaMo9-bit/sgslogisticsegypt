@@ -1,0 +1,259 @@
+/* SGS Logistics Egypt: dark / day mode for every page.
+   Dark is each page's own look, untouched. Day uses the Sutherland Kit light tokens:
+   page #F4F3FA, surface #FFFFFF, text #1A1838, secondary #55537A, accent text #B81A5E, info #0B6AA8.
+   mode.js sets <html data-theme="light|dark"> before paint and data-pg for the page group:
+   site = index, home · app = portal, map · admin · gate = gate-classic · ind = inductions. */
+
+/* ---------- the switch (same button on every page, at the end of the top bar) ---------- */
+.sgs-mode{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border-radius:50%;
+  border:1px solid rgba(220,218,240,.22);background:rgba(255,255,255,.08);color:#F7F6FB;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sgs-mode:hover{background:rgba(255,255,255,.16)}
+.sgs-mode:active{transform:scale(.92)}
+.sgs-mode:focus-visible{outline:3px solid #8ED1FC;outline-offset:2px}
+.sgs-mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sgs-mode-host>.sgs-mode{margin-left:12px}
+.sgs-mode-host>:nth-last-child(2):not(:first-child){margin-left:auto}
+.sgs-mode--dock{align-self:center;margin:0 4px 0 6px;border-color:transparent;background:transparent}
+.sgs-mode--lnav{margin-left:2px}
+.sgs-mode--float{position:fixed;z-index:90;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+  background:rgba(22,20,63,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-theme="light"] .sgs-mode{border-color:rgba(22,20,63,.16);background:rgba(255,255,255,.75);color:#1A1838}
+html[data-theme="light"] .sgs-mode:hover{background:#fff}
+html[data-theme="light"] .sgs-mode:focus-visible{outline-color:#D6206E}
+html[data-theme="light"] .sgs-mode--dock{border-color:transparent;background:transparent}
+html[data-theme="light"] .sgs-mode--dock:hover{background:rgba(22,20,63,.06)}
+html[data-theme="light"] .sgs-mode--float{background:rgba(255,255,255,.85);box-shadow:0 6px 18px -8px rgba(22,20,63,.35)}
+@media (max-width:420px){.sgs-mode--dock{margin:0 2px}}
+/* admin on a phone: once signed in, the buttons move under the logo so nothing is cut off */
+@media (max-width:520px){html[data-pg="admin"] .w>.top:has(#so:not(.hide)){flex-wrap:wrap;justify-content:flex-end;gap:10px 8px}
+  html[data-pg="admin"] .w>.top:has(#so:not(.hide))>span:first-child{flex:1 1 100%}
+  html[data-pg="admin"] .w>.top:has(#so:not(.hide))>:not(:first-child){margin-left:0}}
+/* a short cross-fade when someone flips the switch */
+html.sgs-mode-anim,html.sgs-mode-anim *,html.sgs-mode-anim *::before,html.sgs-mode-anim *::after{transition:background-color .3s,color .3s,border-color .3s,fill .3s!important}
+@media (prefers-reduced-motion:reduce){html.sgs-mode-anim *{transition:none!important}}
+
+/* ---------- day mode: shared ---------- */
+html[data-theme="light"]{color-scheme:light;background:#F4F3FA}
+html[data-theme="light"] body{color:#1A1838}
+html[data-theme="light"] ::selection{background:rgba(214,32,110,.18)}
+/* the Sutherland logo file is white: show it dark on light pages */
+html[data-theme="light"] img[src*="sutherland-logo"]{filter:invert(1) hue-rotate(180deg)}
+/* moving star and map backgrounds: same drawing, turned light */
+html[data-theme="light"] #bgm,html[data-theme="light"] .planet-canvas{filter:invert(1) hue-rotate(180deg) saturate(.8)}
+html[data-theme="light"] #bgm{opacity:.16}
+html[data-theme="light"] select option{color:#1A1838;background:#fff}
+/* detail sheet used on most pages */
+html[data-theme="light"] .mo.on{background:rgba(15,14,45,.42)}
+html[data-theme="light"] .mc{color:#1A1838;background:linear-gradient(160deg,#FFFFFF,#F4F3FA);border-color:rgba(22,20,63,.12);box-shadow:0 30px 80px rgba(22,20,63,.28)}
+html[data-theme="light"] .mc::after{background:linear-gradient(160deg,#FFFFFF,#F7F6FC 60%,#F1F0F8)}
+html[data-theme="light"] .mx{background:rgba(22,20,63,.08);color:#1A1838}
+html[data-theme="light"] .mx:hover{background:rgba(22,20,63,.14)}
+html[data-theme="light"] .mc small,html[data-theme="light"] .mc p,html[data-theme="light"] .mg span{color:#55537A}
+html[data-theme="light"] .mc h2 i{background-image:linear-gradient(90deg,#0B6AA8,#D6206E,#0B6AA8)}
+html[data-theme="light"] .mg div{background:rgba(22,20,63,.05)}
+html[data-theme="light"] .ml li{border-top-color:rgba(22,20,63,.12);color:#2E2C4F}
+html[data-theme="light"] .mn{color:#1A1838}
+html[data-theme="light"] .mc .ext{color:#0B6AA8}
+/* footer used on portal, map, admin and the classic gate */
+html[data-theme="light"] .sf{border-top-color:rgba(22,20,63,.14)}
+html[data-theme="light"] .sf a,html[data-theme="light"] .sf button{color:#1A1838}
+html[data-theme="light"] .sf a:hover,html[data-theme="light"] .sf button:hover{color:#B81A5E}
+html[data-theme="light"] .sf .sg a,html[data-theme="light"] .sf small{color:#55537A}
+
+/* ---------- day mode: main pages (index.html, home.html) ---------- */
+html[data-theme="light"][data-pg="site"]{--bg:#F4F3FA;--bg-2:#ECEBF5;--ink:#1A1838;--muted:#55537A;--muted-2:#63608A;--line:rgba(22,20,63,.12);--line-strong:rgba(22,20,63,.22);
+  --sky:#0B6AA8;--glass:rgba(255,255,255,.8);--glass-2:rgba(255,255,255,.92);--shadow:0 30px 80px -34px rgba(22,20,63,.3)}
+html[data-theme="light"][data-pg="site"] .hero{background:radial-gradient(125% 62% at 50% -10%,rgba(244,243,250,.9) 0%,rgba(244,243,250,.4) 44%,transparent 68%)}
+html[data-theme="light"][data-pg="site"] .hero-title,html[data-theme="light"][data-pg="site"] .section-head h2,html[data-theme="light"][data-pg="site"] .showcase-copy h2,html[data-theme="light"][data-pg="site"] .cta-card h2,html[data-theme="light"][data-pg="site"] .section-head p,html[data-theme="light"][data-pg="site"] .showcase-copy p{text-shadow:0 1px 18px rgba(244,243,250,.9)}
+html[data-theme="light"][data-pg="site"] .hero-title em{background-image:linear-gradient(90deg,#0B6AA8,#D6206E)}
+html[data-theme="light"][data-pg="site"] .hero-sub{color:#45436A}
+html[data-theme="light"][data-pg="site"] .btn-outline{background:rgba(255,255,255,.7)}
+html[data-theme="light"][data-pg="site"] .btn-outline:hover{background:#fff}
+html[data-theme="light"][data-pg="site"] .btn-ghost{background:rgba(255,255,255,.7)}
+html[data-theme="light"][data-pg="site"] .btn-ghost:hover{background:#fff}
+html[data-theme="light"][data-pg="site"] .card,html[data-theme="light"][data-pg="site"] .stat,html[data-theme="light"][data-pg="site"] .dashboard,html[data-theme="light"][data-pg="site"] .cta-card,html[data-theme="light"][data-pg="site"] .zc{box-shadow:0 14px 40px -26px rgba(22,20,63,.35)}
+html[data-theme="light"][data-pg="site"] .card-icon{background:rgba(11,106,168,.08);border-color:rgba(11,106,168,.22)}
+html[data-theme="light"][data-pg="site"] .dash-bars{background:rgba(22,20,63,.05)}
+html[data-theme="light"][data-pg="site"] .dash-track{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="site"] .dash-live i{box-shadow:none}
+html[data-theme="light"][data-pg="site"] .stat-value{background-image:linear-gradient(180deg,#16143F,#0B6AA8)}
+html[data-theme="light"][data-pg="site"] .gp{background:rgba(255,255,255,.88);color:#1A1838}
+html[data-theme="light"][data-pg="site"] .gp:hover{background:#fff}
+html[data-theme="light"][data-pg="site"] .ah{background:rgba(255,255,255,.92)}
+html[data-theme="light"][data-pg="site"] .px-sample{color:#63608A}
+/* top tab bar on index.html */
+html[data-theme="light"][data-pg="site"] #dock .t{background:rgba(255,255,255,.82);border-bottom-color:rgba(22,20,63,.12)}
+html[data-theme="light"][data-pg="site"] #dock a,html[data-theme="light"][data-pg="site"] #dock .t a{color:#55537A}
+html[data-theme="light"][data-pg="site"] #dock .t a:hover,html[data-theme="light"][data-pg="site"] #dock .t a.on,html[data-theme="light"][data-pg="site"] #dock .t a.on:hover{color:#1A1838}
+html[data-theme="light"][data-pg="site"] #dock a:focus-visible{outline-color:#D6206E}
+
+/* ---------- day mode: portal.html and map.html ---------- */
+html[data-theme="light"][data-pg="app"]{--navy:#FFFFFF;--deep:#F4F3FA;--sky:#0B6AA8;--ink:#1A1838;--soft:#55537A;--line:rgba(22,20,63,.16);--card:#FFFFFF;--ok:#146B46;--bad:#C0262D}
+html[data-theme="light"][data-pg="app"] body,html[data-theme="light"][data-pg="app"] body.out{background:transparent!important}
+html[data-theme="light"][data-pg="app"] #scn{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="light"][data-pg="app"] input,html[data-theme="light"][data-pg="app"] select,html[data-theme="light"][data-pg="app"] textarea{background:#fff;border-color:#8E8BB3}
+html[data-theme="light"][data-pg="app"] input:focus,html[data-theme="light"][data-pg="app"] select:focus,html[data-theme="light"][data-pg="app"] textarea:focus{background:#fff;box-shadow:0 0 0 4px rgba(11,106,168,.16)}
+html[data-theme="light"][data-pg="app"] input::placeholder,html[data-theme="light"][data-pg="app"] textarea::placeholder{color:#6E6B92}
+html[data-theme="light"][data-pg="app"] .btn.g{background:rgba(22,20,63,.07);color:#1A1838}
+html[data-theme="light"][data-pg="app"] .card{background:#fff;box-shadow:0 10px 30px -22px rgba(22,20,63,.35)}
+html[data-theme="light"][data-pg="app"] .card.mp{background:#16143F;--ink:#F7F6FB;--soft:#C9C6E6;--sky:#8ED1FC;color:#F7F6FB}
+html[data-theme="light"][data-pg="app"] .chip{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="app"] .chip.ok{background:rgba(20,107,70,.12)}
+html[data-theme="light"][data-pg="app"] .chip.w{background:rgba(154,82,0,.12);color:#9A5200}
+html[data-theme="light"][data-pg="app"] .chip.b{background:rgba(192,38,45,.1)}
+html[data-theme="light"][data-pg="app"] .try,html[data-theme="light"][data-pg="app"] .opt,html[data-theme="light"][data-pg="app"] .seg{background:rgba(22,20,63,.05)}
+html[data-theme="light"][data-pg="app"] .bar{background:rgba(22,20,63,.1)}
+html[data-theme="light"][data-pg="app"] .opt.sel{background:rgba(214,32,110,.1)}
+html[data-theme="light"][data-pg="app"] .cert{background:linear-gradient(160deg,rgba(214,32,110,.08),rgba(11,106,168,.06))}
+html[data-theme="light"][data-pg="app"] .bub.o{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="app"] .ic{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="app"] .chips button{border-color:rgba(22,20,63,.3)}
+html[data-theme="light"][data-pg="app"] .chips button.on{background:#16143F;color:#fff;border-color:#16143F}
+html[data-theme="light"][data-pg="app"] .stat,html[data-theme="light"][data-pg="app"] .lc{background:#fff;box-shadow:0 10px 30px -22px rgba(22,20,63,.35)}
+html[data-theme="light"][data-pg="app"] .gh,html[data-theme="light"][data-pg="app"] .qc,html[data-theme="light"][data-pg="app"] .fsearch,html[data-theme="light"][data-pg="app"] .ms,html[data-theme="light"][data-pg="app"] .cc{border-color:#B9B7D3}
+html[data-theme="light"][data-pg="app"] .sim .rd{stroke:#B9B7D3}
+html[data-theme="light"][data-pg="app"] .sim .dt{fill:#C9C6E6}
+html[data-theme="light"][data-pg="app"] .fr{background:#ECEBF5}
+html[data-theme="light"][data-pg="app"] .xs{border-color:transparent}
+html[data-theme="light"][data-pg="app"] .xk,html[data-theme="light"][data-pg="app"] .xd button{background:rgba(22,20,63,.12)}
+html[data-theme="light"][data-pg="app"] .xd button.on{background:#D6206E}
+html[data-theme="light"][data-pg="app"] nav,html[data-theme="light"][data-pg="app"] nav .t{border-color:rgba(22,20,63,.12)!important;background:rgba(255,255,255,.85)!important}
+html[data-theme="light"][data-pg="app"] nav{background:linear-gradient(0deg,rgba(244,243,250,.95) 40%,rgba(244,243,250,0))!important}
+html[data-theme="light"][data-pg="app"] nav .t{box-shadow:0 10px 30px -18px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="app"] nav button{color:#55537A}
+html[data-theme="light"][data-pg="app"] nav button.on{background:rgba(22,20,63,.07);color:#1A1838}
+html[data-theme="light"][data-pg="app"] nav .t button.on{color:#1A1838}
+html[data-theme="light"][data-pg="app"] #sbar button.on{color:#fff}
+html[data-theme="light"][data-pg="app"] nav button[data-t=profile].due::after{box-shadow:0 0 0 2px #fff}
+/* guide, offices, help, contact, steps and toasts, added by the page's scripts */
+html[data-theme="light"][data-pg="app"] .ill{box-shadow:0 18px 40px -24px rgba(22,20,63,.35)}
+html[data-theme="light"][data-pg="app"] .qc svg{box-shadow:0 0 0 1px rgba(22,20,63,.1)}
+html[data-theme="light"][data-pg="app"] .areas li,html[data-theme="light"][data-pg="app"] .stl li,html[data-theme="light"][data-pg="app"] .tkt,html[data-theme="light"][data-pg="app"] .rbar{background:rgba(22,20,63,.05)}
+html[data-theme="light"][data-pg="app"] .fsearch,html[data-theme="light"][data-pg="app"] .ms,html[data-theme="light"][data-pg="app"] .cc,html[data-theme="light"][data-pg="app"] .rb{background:#fff}
+html[data-theme="light"][data-pg="app"] .rb{border-color:#B9B7D3}
+html[data-theme="light"][data-pg="app"] .rb.on,html[data-theme="light"][data-pg="app"] .ms.tot{background:rgba(214,32,110,.08)}
+html[data-theme="light"][data-pg="app"] .cc.dl{background:rgba(214,32,110,.07)}
+html[data-theme="light"][data-pg="app"] .mbox{background:rgba(22,20,63,.04)}
+html[data-theme="light"][data-pg="app"] #v-guide .gh,html[data-theme="light"][data-pg="app"] #v-guide details.card{border-color:rgba(11,106,168,.22);background:#fff;box-shadow:0 14px 34px -24px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="app"] #v-guide .gh:hover,html[data-theme="light"][data-pg="app"] #v-guide details.card:hover{box-shadow:0 18px 44px -24px rgba(22,20,63,.45),0 0 0 1px rgba(214,32,110,.4)}
+html[data-theme="light"][data-pg="app"] .ill::after{background-image:radial-gradient(rgba(22,20,63,.12) 1px,transparent 1.4px)}
+html[data-theme="light"][data-pg="app"] #sbar .sb{background:rgba(255,255,255,.9);box-shadow:0 14px 34px -20px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="app"] #sbar button,html[data-theme="light"][data-pg="app"] #gG button{border-color:rgba(22,20,63,.14);background:#fff;color:#55537A}
+html[data-theme="light"][data-pg="app"] #gG .ic{background:rgba(11,106,168,.1)}
+html[data-theme="light"][data-pg="app"] #gG button.on{background:rgba(214,32,110,.08);color:#1A1838}
+html[data-theme="light"][data-pg="app"] .of{background:#fff;box-shadow:0 10px 28px -22px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="app"] .of .pn{background:radial-gradient(circle,rgba(11,106,168,.2) 1.2px,transparent 1.6px) 0 0/12px 12px,#ECEBF5}
+html[data-theme="light"][data-pg="app"] #v-help .mh,html[data-theme="light"][data-pg="app"] #v-help .comp{background:rgba(22,20,63,.05)}
+html[data-theme="light"][data-pg="app"] #v-help .comp textarea{border-color:#8E8BB3}
+html[data-theme="light"][data-pg="app"] #v-help .comp .ic{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="app"] #cH .bub.o,html[data-theme="light"][data-pg="app"] #cH .bub.o::before{background:#E9E9EB;color:#111}
+html[data-theme="light"][data-pg="app"] #cH .bub.me,html[data-theme="light"][data-pg="app"] #cH .bub.me::before,html[data-theme="light"][data-pg="app"] #v-help .comp .ic.p{background:#0A6CD6}
+html[data-theme="light"][data-pg="app"] #v-help .qo button{background:rgba(10,108,214,.08);color:#0A5BB5}
+html[data-theme="light"][data-pg="app"] #v-help .mh a{background:#13873A}
+html[data-theme="light"][data-pg="app"] .sgs-sign{background:#fff}
+html[data-theme="light"][data-pg="app"] .sgs-sign svg{filter:drop-shadow(0 8px 14px rgba(22,20,63,.18))}
+html[data-theme="light"][data-pg="app"] .nvs .sh{background:#fff;border-top-color:rgba(22,20,63,.1);color:#1A1838}
+html[data-theme="light"][data-pg="app"] .nvs .gr{background:rgba(22,20,63,.2)}
+html[data-theme="light"][data-pg="app"] .nvs h3,html[data-theme="light"][data-pg="app"] .ctq small,html[data-theme="light"][data-pg="app"] .ivr div,html[data-theme="light"][data-pg="app"] #v-contact .ctb{color:#55537A}
+html[data-theme="light"][data-pg="app"] .nvs .gd button,html[data-theme="light"][data-pg="app"] .ctq a,html[data-theme="light"][data-pg="app"] .ctq button{border-color:rgba(22,20,63,.12);background:#fff;color:#1A1838}
+html[data-theme="light"][data-pg="app"] .nvs .gd button.on{background:rgba(214,32,110,.08)}
+html[data-theme="light"][data-pg="app"] .ctq i svg{stroke:#1A1838}
+html[data-theme="light"][data-pg="app"] .ctq .sos{background:rgba(192,38,45,.06)}
+html[data-theme="light"][data-pg="app"] .ivr kbd{background:rgba(11,106,168,.1);color:#0B6AA8}
+html[data-theme="light"][data-pg="app"] #v-contact .ctb span{background:rgba(20,107,70,.1);color:#146B46}
+html[data-theme="light"][data-pg="app"] .stx button{border-color:rgba(22,20,63,.12);background:#fff;color:#1A1838}
+html[data-theme="light"][data-pg="app"] .stx button:hover{background:#F7F6FC;border-color:#0B6AA8}
+html[data-theme="light"][data-pg="app"] .stx i{background:rgba(11,106,168,.1);color:#0B6AA8}
+html[data-theme="light"][data-pg="app"] .stx .seen i{background:rgba(20,107,70,.1);color:#146B46}
+html[data-theme="light"][data-pg="app"] .stx small,html[data-theme="light"][data-pg="app"] .sd .sd-tx{color:#55537A}
+html[data-theme="light"][data-pg="app"] .stx button:focus-visible,html[data-theme="light"][data-pg="app"] .sd :focus-visible{outline-color:#D6206E}
+html[data-theme="light"][data-pg="app"] dialog.sd{border-color:rgba(22,20,63,.12);background:#fff;color:#1A1838;color-scheme:light}
+html[data-theme="light"][data-pg="app"] dialog.sd::backdrop{background:rgba(15,14,45,.42)}
+html[data-theme="light"][data-pg="app"] .sd .sd-rd{border-color:rgba(22,20,63,.16)}
+html[data-theme="light"][data-pg="app"] .sd .sd-rd svg{stroke:#1A1838!important}
+html[data-theme="light"][data-pg="app"] .sd .tps button{background:rgba(22,20,63,.06);color:#55537A}
+html[data-theme="light"][data-pg="app"] .sd .tps [aria-current=true]{background:#16143F;color:#fff}
+html[data-theme="light"][data-pg="app"] .sd .sd-sl em{color:#0B6AA8}
+html[data-theme="light"][data-pg="app"] .sd .sd-tx ol li::before{background:rgba(11,106,168,.1);color:#0B6AA8}
+html[data-theme="light"][data-pg="app"] .sd .sd-ft{border-top-color:rgba(22,20,63,.1)}
+html[data-theme="light"][data-pg="app"] .sd .dots button::after{background:rgba(22,20,63,.18)}
+html[data-theme="light"][data-pg="app"] .sd .dots .p::after{background:#0B6AA8}
+html[data-theme="light"][data-pg="app"] .wk-r,html[data-theme="light"][data-pg="app"] .al{background:#fff}
+html[data-theme="light"][data-pg="app"] .sgs-toast{background:rgba(255,255,255,.97);border-color:rgba(11,106,168,.3);color:#1A1838;box-shadow:0 20px 50px -20px rgba(22,20,63,.45)}
+html[data-theme="light"][data-pg="app"] .sgs-toast span{color:#55537A}
+html[data-theme="light"][data-pg="app"] #zpMap{background:#ECEBF5}
+html[data-theme="light"][data-pg="app"] #zpMiss{color:#9A5200}
+
+/* ---------- day mode: admin.html (its own day styles in admin2.js key off html.day; these fill the gaps) ---------- */
+html[data-theme="light"][data-pg="admin"]{--sky:#0B6AA8;--ink:#1A1838;--soft:#55537A;--line:#D9DCE8;--ok:#146B46;--bad:#C0262D;--bg:#F4F3FA}
+html[data-theme="light"][data-pg="admin"] body{background:transparent!important}
+html[data-theme="light"][data-pg="admin"] .tabs button{border-color:rgba(22,20,63,.3)}
+html[data-theme="light"][data-pg="admin"] .tabs button.on{background:#16143F;color:#fff;border-color:#16143F}
+html[data-theme="light"][data-pg="admin"] .chip{background:rgba(22,20,63,.08)}
+html[data-theme="light"][data-pg="admin"] .chip.ok{background:rgba(20,107,70,.12)}
+html[data-theme="light"][data-pg="admin"] .chip.w{background:rgba(154,82,0,.12);color:#9A5200}
+html[data-theme="light"][data-pg="admin"] .chip.bad{background:rgba(192,38,45,.1)}
+html[data-theme="light"][data-pg="admin"] .kp em{background:rgba(20,107,70,.12);color:#146B46}
+html[data-theme="light"][data-pg="admin"] .kp.warn em{background:rgba(154,82,0,.12);color:#9A5200}
+html[data-theme="light"][data-pg="admin"] .kp.bad em{background:rgba(192,38,45,.1);color:#C0262D}
+html[data-theme="light"][data-pg="admin"] .ch .tr div{background:rgba(22,20,63,.05)}
+html[data-theme="light"][data-pg="admin"] .sosl li{background:rgba(192,38,45,.08);color:#A11F25}
+html[data-theme="light"][data-pg="admin"] #t-room .rt{color:#C0262D}
+html[data-theme="light"][data-pg="admin"] #t-room .att button{background:#fff}
+html[data-theme="light"][data-pg="admin"] #rm .fl span,html[data-theme="light"][data-pg="admin"] #rm .ld{background:rgba(22,20,63,.12)}
+html[data-theme="light"][data-pg="admin"] #ei iframe{background:#ECEBF5}
+html[data-theme="light"][data-pg="admin"] #ei .nopin{color:#9A5200}
+html[data-theme="light"][data-pg="admin"] .bub.o{background:#E9E9EB;color:#111}
+
+/* ---------- day mode: gate-classic.html ---------- */
+html[data-theme="light"][data-pg="gate"]{--navy:#FFFFFF;--deep:#F4F3FA;--sky:#0B6AA8;--ink:#1A1838;--soft:#55537A;--line:rgba(22,20,63,.14)}
+html[data-theme="light"][data-pg="gate"] .bg{background:radial-gradient(120% 90% at 20% 0%,#FFFFFF 0%,#F4F3FA 45%,#ECEBF5 100%)}
+html[data-theme="light"][data-pg="gate"] .blob{opacity:.22}
+html[data-theme="light"][data-pg="gate"] .route path{stroke-opacity:.45}
+html[data-theme="light"][data-pg="gate"] nav .links a:hover{color:#1A1838}
+html[data-theme="light"][data-pg="gate"] .hero h1 span{background-image:linear-gradient(90deg,#0B6AA8,#16143F 45%,#D6206E)}
+html[data-theme="light"][data-pg="gate"] .door{box-shadow:0 24px 60px -20px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="gate"] .ic{background:rgba(255,255,255,.85)}
+
+/* ---------- day mode: inductions.html (the player itself stays dark, like a video) ---------- */
+html[data-theme="light"][data-pg="ind"]{--bg:#F4F3FA;--navy:#FFFFFF;--sky:#0B6AA8;--ink:#1A1838;--soft:#55537A;--line:#DCDAF0}
+html[data-theme="light"][data-pg="ind"] .glass{background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(22,20,63,.06),0 12px 40px -22px rgba(22,20,63,.35)}
+html[data-theme="light"][data-pg="ind"] .lnav{box-shadow:inset 0 -1px 0 rgba(22,20,63,.1)}
+html[data-theme="light"][data-pg="ind"] .cog:hover{color:#1A1838;background:rgba(22,20,63,.06)}
+html[data-theme="light"][data-pg="ind"] .hero canvas{filter:invert(1) hue-rotate(180deg) saturate(.85)}
+html[data-theme="light"][data-pg="ind"] .hero::after{background:linear-gradient(90deg,rgba(244,243,250,.9),rgba(244,243,250,.45) 48%,transparent 72%),linear-gradient(0deg,#F4F3FA 2%,rgba(244,243,250,0) 34%)}
+html[data-theme="light"][data-pg="ind"] .hero h1{background-image:linear-gradient(180deg,#16143F 40%,#3A3580)}
+html[data-theme="light"][data-pg="ind"] .meter i{background:rgba(22,20,63,.1)}
+html[data-theme="light"][data-pg="ind"] .roles button[aria-selected=true]{color:#fff}
+html[data-theme="light"][data-pg="ind"] .roles .pill{background:linear-gradient(180deg,#16143F,#221F55);box-shadow:0 6px 18px -8px rgba(22,20,63,.6)}
+html[data-theme="light"][data-pg="ind"] .frame{box-shadow:inset 0 0 0 1px rgba(22,20,63,.08),0 12px 30px -22px rgba(22,20,63,.4)}
+html[data-theme="light"][data-pg="ind"] .frame:hover{box-shadow:inset 0 0 0 1px rgba(11,106,168,.5),0 16px 36px -22px rgba(22,20,63,.45)}
+html[data-theme="light"][data-pg="ind"] .frame.done small::after{background:rgba(11,106,168,.1)}
+html[data-theme="light"][data-pg="ind"] .btn{background:rgba(22,20,63,.07);box-shadow:inset 0 0 0 1px rgba(22,20,63,.06)}
+html[data-theme="light"][data-pg="ind"] .btn:hover{background:rgba(22,20,63,.12)}
+html[data-theme="light"][data-pg="ind"] .btn.main{background:#D6206E;color:#fff}
+html[data-theme="light"][data-pg="ind"] .btn.main:hover{background:#B81A5E}
+html[data-theme="light"][data-pg="ind"] .scrim{background:rgba(15,14,45,.4)}
+html[data-theme="light"][data-pg="ind"] .sheet{background:rgba(255,255,255,.94);color:#1A1838}
+html[data-theme="light"][data-pg="ind"] .opts{background:rgba(22,20,63,.06)}
+html[data-theme="light"][data-pg="ind"] .opts label:has(input:checked){background:#16143F;color:#fff}
+html[data-theme="light"][data-pg="ind"] .opts label:has(input:focus-visible){outline-color:#D6206E}
+html[data-theme="light"][data-pg="ind"] .vrow select{background:#fff;color:#1A1838;box-shadow:inset 0 0 0 1px #8E8BB3}
+html[data-theme="light"][data-pg="ind"] .vrow select option{background:#fff}
+html[data-theme="light"][data-pg="ind"] :focus-visible{outline-color:#D6206E}
+html[data-theme="light"][data-pg="ind"] #player{--bg:#0F0E2D;--navy:#16143F;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;color:#F7F6FB;color-scheme:dark}
+html[data-theme="light"][data-pg="ind"] #player :focus-visible{outline-color:#8ED1FC}
+
+/* team room and calls (team.js, teamcall.js, portal-call.js); the full call screen stays dark */
+html[data-theme="light"] .tc-ic,html[data-theme="light"] .tc-qr button{background:#fff}
+html[data-theme="light"] .tc-qr button:hover{background:#F7F6FC}
+html[data-theme="light"] .tc-live .d{box-shadow:none}
+html[data-theme="light"] #t-room .cmp .ib.rx{background:rgba(192,38,45,.1);color:#C0262D}
+html[data-theme="light"] .pc-card{background:linear-gradient(135deg,rgba(20,107,70,.08),rgba(11,106,168,.06));border-color:rgba(20,107,70,.3)}
+html[data-theme="light"] .vc-o,html[data-theme="light"] .vc-pill,html[data-theme="light"] .vc-in,html[data-theme="light"] .tc-sb{color-scheme:dark}
+
+/* office pins and route links (branches.js, routelink.js); the branch sheet stays dark */
+html[data-theme="light"] .brz button{background:#D6206E;border-color:#D6206E}
+html[data-theme="light"] #rlb a{color:#0B6AA8}
+html[data-theme="light"] #rlb{background:rgba(214,32,110,.07)}
