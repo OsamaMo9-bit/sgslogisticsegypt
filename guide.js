@@ -51,16 +51,18 @@ var FS = [
 " vec3 inn=mix(vec3(.09,.02,.03),vec3(.45,.15,.16),smoothstep(.35,1.,deep));",
 " vec3 col=mix(mix(pic(P)*shade,vec3(.09,.02,.03),under*.82),inn,g);",
 /* film grade: glow from the bright lamps, soft contrast, cool shadows, warm highlights, vignette, grain */
-" vec3 gl=vec3(0.);for(int i=0;i<6;i++){float a=float(i)*1.0472;vec3 s=pic(P+vec2(cos(a),sin(a))*fw*.1);gl+=s*smoothstep(.84,1.,luma(s));}col+=gl/6.*vec3(.17,.13,.1);",
-" float l=luma(col);col=mix(vec3(l),col,1.07);col=mix(col,col*col*(3.-2.*col),.22);",
-" col+=vec3(-.012,.004,.03)*(1.-l)*(1.-l);col*=mix(vec3(1.),vec3(1.045,1.005,.94),smoothstep(.35,.95,l));",
-" vec2 c2=v-vec2(.5,.45);col*=1.-.62*smoothstep(.12,.72,dot(c2,c2)*1.6);",
-" col+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.035;",
+" vec3 gl=vec3(0.);for(int i=0;i<6;i++){float a=float(i)*1.0472;vec3 s=pic(P+vec2(cos(a),sin(a))*fw*.1);gl+=s*smoothstep(.84,1.,luma(s));}col+=gl/6.*vec3(.06,.05,.04);",
+" float l=luma(col);col=mix(col,col*col*(3.-2.*col),.07);",
+" ",
+" vec2 c2=v-vec2(.5,.45);col*=1.-.28*smoothstep(.12,.72,dot(c2,c2)*1.6);",
+" col+=(fract(sin(dot(gl_FragCoord.xy+fract(time)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;",
 " gl_FragColor=vec4(col,1.);}"].join("\n");
 
 /* how far the mouth opens, and how round it is, for each letter she says */
 var OPEN = { a: 1, o: .8, e: .62, i: .5, u: .42, y: .42, r: .34, l: .4, w: .22, h: .4, k: .34, g: .34, c: .3, n: .28, d: .28, t: .24, s: .18, z: .18, x: .2, j: .28, q: .25, f: .07, v: .07, m: 0, b: 0, p: 0 };
 var ROUND = { o: .8, u: 1, w: 1, q: .7 };
+/* two letters that make one sound share one mouth shape: opening, roundness, length */
+var PAIR = { th: [.2, 0, 1], sh: [.2, .5, 1.1], ch: [.22, .4, 1], ph: [.06, 0, 1], ck: [.28, 0, .9], ng: [.26, 0, 1], gh: [.1, 0, .5], wh: [.22, .9, 1], ee: [.42, 0, 1.5], ea: [.5, 0, 1.4], oo: [.4, 1, 1.5], ou: [.75, .6, 1.5], ow: [.75, .6, 1.5], ai: [.65, 0, 1.4], ay: [.65, 0, 1.4], oa: [.7, .8, 1.4], er: [.4, .25, 1.2], or: [.65, .7, 1.3], ar: [.85, 0, 1.4] };
 /* camera positions, cut to in turn like an interview: zoom, how far she sits from the middle, which way she faces */
 var SHOTS = [{ z: 1, x: 0, yaw: 0 }, { z: 1.22, x: .05, yaw: .75 }, { z: .92, x: -.05, yaw: -.75 }, { z: 1.3, x: 0, yaw: .15 }];
 /* a guide who also has a side photo gets real side cameras, left and right; flip turns her the other way, towards the board */
@@ -104,9 +106,10 @@ window.SGGuide = function (canvas) {
     gl.viewport(0, 0, cw, ch);
     /* frame her like a video call: the face takes about a third of the picture */
     var share = Math.min(.4, .36 * Math.max(1, H / W * .9)), vw = F.fw / share, vh = vw * H / W;
-    if (W > H) { vh = F.fw / .4; vw = vh * W / H }
+    if (W > H) { vh = F.fw / (cam.wide ? .4 : .3); vw = vh * W / H }
     /* each shot pushes in very slowly, with a little hand-held drift */
     var now = performance.now() / 1000, moving = on && !still.matches, push = cam.z * (moving ? 1 + .05 * (1 - Math.exp(-(now - camT) / 9)) : 1);
+    if (W > H * 1.2 && !cam.wide) push = Math.min(push, 1.03); /* a short, wide picture: keep her whole head in it */
     vw /= push; vh /= push;
     var A = F.a || .6, side = cam.flip ? -1 : 1;
     var z = Math.min(1, (A - .02) / vh, .96 / vw); vw *= z; vh *= z;
@@ -130,22 +133,24 @@ window.SGGuide = function (canvas) {
     /* mouth: follow the letters, rest in the gaps between sentences */
     while (seq.length && seq[0].end < t) seq.shift();
     var now = speaking && seq.length && seq[0].at <= t ? seq[0] : null;
-    ease("open", now ? now.o : 0, now ? 26 : 14, dt); ease("narrow", now ? now.r * .2 : 0, 16, dt);
+    /* lips lead into the next sound instead of jumping to it, and close fast only for m, b, p, f and v */
+    var nx = now && seq[1], mixd = now && nx ? Math.max(0, 1 - (now.end - t) / .05) * .5 : 0, aim = now ? now.o * (1 - mixd) + (nx ? nx.o : 0) * mixd : 0;
+    ease("open", aim, now ? (now.o < .08 ? 30 : aim > S.open ? 19 : 15) : 9, dt); ease("narrow", now ? now.r * .17 : 0, 11, dt);
     /* eyes: a blink every few seconds, sometimes a double one */
     if (blinkT < 0 && t > blinkAt) blinkT = t;
-    if (blinkT >= 0) { var b = t - blinkT; S.lid = b < .07 ? b / .07 : b < .1 ? 1 : Math.max(0, 1 - (b - .1) / .14); if (b > .24) { blinkT = -1; S.lid = 0; blinkAt = t + (Math.random() < .15 ? .12 : 2 + Math.random() * 3.4) } }
+    if (blinkT >= 0) { var b = t - blinkT; S.lid = b < .07 ? b / .07 : b < .1 ? 1 : Math.max(0, 1 - (b - .1) / .2); if (b > .3) { blinkT = -1; S.lid = 0; blinkAt = t + (Math.random() < .15 ? .12 : 2 + Math.random() * 3.4) } }
     /* head: looks at you, glances a little to the side while thinking, nods on the longer words */
-    if (t > lookAt) { look = speaking ? (Math.random() * 2 - 1) * .8 : (Math.random() * 2 - 1) * .25; lookAt = t + 1.1 + Math.random() * 2 }
+    if (t > lookAt) { look = speaking ? (Math.random() * 2 - 1) * .42 : (Math.random() * 2 - 1) * .18; lookAt = t + 1.8 + Math.random() * 2.8 }
     S.nodV += (-S.nod * 130 - S.nodV * 15) * dt; S.nod += S.nodV * dt;
     var m = speaking ? 1 : .45;
     if (aside && t > aside.end) aside = null;
     var faceTo = aside ? aside.x * .9 : cam.yaw + look * .55;
-    ease("yaw", faceTo + .12 * Math.sin(t * .9), aside ? 6 : 3.2, dt); ease("pitch", (aside ? aside.y * .8 : .25 * Math.sin(t * .7)) + S.nod * 9, 6, dt);
+    ease("yaw", faceTo + .05 * Math.sin(t * .6) + .03 * Math.sin(t * 1.37 + 1), aside ? 4 : 2, dt); ease("pitch", (aside ? aside.y * .8 : .1 * Math.sin(t * .53) + .05 * Math.sin(t * 1.21)) + S.nod * 9 + S.open * -.08, 5, dt);
     /* the eyes get there first, and stay on you while the head moves; small darts keep them alive */
     if (t > dartAt) { dart = (Math.random() * 2 - 1) * .16; dartAt = t + .5 + Math.random() * 1.4 }
     ease("gx", aside ? aside.x : -S.yaw * .75 + dart, 26, dt); ease("gy", aside ? aside.y : -S.pitch * .4, 26, dt);
-    ease("roll", (look * .02 + .016 * Math.sin(t * .83) + .008 * Math.sin(t * 2.1)) * m, 4, dt);
-    ease("x", (look * .028 + .012 * Math.sin(t * .61)) * m, 3, dt); ease("y", .01 * Math.sin(t * 1.05) * m + S.nod, 20, dt);
+    ease("roll", (look * .022 + .007 * Math.sin(t * .47) + .004 * Math.sin(t * 1.1)) * m, 2.2, dt);
+    ease("x", (look * .022 + .006 * Math.sin(t * .39)) * m, 2, dt); ease("y", .005 * Math.sin(t * .8) * m + S.nod, 14, dt);
     ease("brow", t < browT ? 1 : 0, 9, dt); S.br = .022 * Math.sin(t * 1.5);
     draw(); go();
   }
@@ -161,9 +166,14 @@ window.SGGuide = function (canvas) {
     word: function (w, perLetter) {
       if (still.matches) return;
       var t = performance.now() / 1000, step = perLetter || .062, L = w.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/\d/g, "e");
-      seq = []; for (var k = 0; k < L.length; k++) { var c = L[k]; if (c === L[k - 1]) continue; var end = t + step; seq.push({ at: t, end: end, o: OPEN[c] === undefined ? .3 : OPEN[c], r: ROUND[c] || 0 }); t = end }
-      words++; if (L.length > 6 || words % 5 === 0) S.nodV += .55;
-      if (words % 9 === 0) browT = performance.now() / 1000 + .35;
+      seq = []; if (L.length > 3) L = L.replace(/e$/, ""); /* a last e is silent */
+      var force = (L.length < 4 ? .42 : .6) + Math.random() * .14, beat = 0; /* small words are said lightly */
+      for (var k = 0; k < L.length; k++) { var c = L[k], two = PAIR[L.substr(k, 2)], o, r, d = 1; if (!two && c === L[k - 1]) continue;
+        if (two) { o = two[0]; r = two[1]; d = two[2]; k++ } else { o = OPEN[c] === undefined ? .3 : OPEN[c]; r = ROUND[c] || 0; if (o >= .5) d = 1.25 }
+        if (o >= .4) o *= beat++ ? .8 : 1; /* the first vowel carries the word */
+        var end = t + step * d; seq.push({ at: t, end: end, o: o * force, r: r }); t = end }
+      words++; if (L.length > 7 || words % 8 === 0) S.nodV += .2 + Math.random() * .16;
+      if (words % 13 === 0) browT = performance.now() / 1000 + .35;
     },
     /* cut to another camera */
     shot: function (n) { if (still.matches || !who) return;
