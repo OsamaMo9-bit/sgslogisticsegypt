@@ -59,8 +59,8 @@ var OPEN = { a: 1, o: .8, e: .62, i: .5, u: .42, y: .42, r: .34, l: .4, w: .22, 
 var ROUND = { o: .8, u: 1, w: 1, q: .7 };
 /* camera positions, cut to in turn like an interview: zoom, how far she sits from the middle, which way she faces */
 var SHOTS = [{ z: 1, x: 0, yaw: 0 }, { z: 1.22, x: .05, yaw: .75 }, { z: .92, x: -.05, yaw: -.75 }, { z: 1.3, x: 0, yaw: .15 }];
-/* a guide who also has a side photo gets real side cameras; flip turns her the other way, towards the board */
-var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, flip: 1, z: 1.3, x: -.02, yaw: 0 }];
+/* a guide who also has a side photo gets real side cameras, left and right; flip turns her the other way, towards the board */
+var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, flip: 1, z: 1.3, x: -.02, yaw: 0 }, { side: 1, z: 1.12, x: .03, yaw: 0 }];
 /* the opening: far enough back to fill the whole screen, with room beside her for the title */
 var WIDE = { z: .64, x: .16, yaw: 0, wide: 1 };
 
