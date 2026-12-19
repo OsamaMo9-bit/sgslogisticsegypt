@@ -181,7 +181,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 </section>
 
 <script src="signs.js?v=2"></script>
-<script src="guide.js?v=3"></script>
+<script src="guide.js?v=4"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -437,15 +437,14 @@ function say(text,done,lead='',spans=null){
 function hush(){bt++;cu=null;clearInterval(pace);if(syn)syn.cancel();talk(false)}
 /* put a line on screen, one span per word */
 function caption(text,read){const p=$('sub');p.classList.remove('in');void p.offsetWidth;p.textContent='';const out=words(text).map((w,k)=>{const s=document.createElement('span');s.textContent=w;if(read)s.className='said';if(k)p.append(' ');p.append(s);return s});p.classList.add('in');return out}
-/* the guide for each group: real people from the BRIX Agency stock portraits (Figma Community) */
-const IMG='https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/';
-const HOSTS=[{k:'policy',f:'figx-9.jpg',to:'the transport policy'},{k:'app',f:'figx-1.jpg',to:'the SMART app'},{k:'spoc',f:'figx-6.jpg',to:'the SPOC tools'}];
+/* one guide for every group: an AI-generated woman made for this site */
+const HOSTS=[{to:'the transport policy'},{to:'the SMART app'},{to:'the SPOC tools'}];
 /* the talking face lives in guide.js; without it her photo is still shown */
 let guide=null,G=HOSTS[0],line=[];
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
-function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
+function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your AI guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
- if(guide){guide.set(G.k);guide.run(true);guide.shot(0)}else $('host').style.backgroundImage=`url("${IMG+G.f}")`}
+ if(guide){guide.set('guide');guide.run(true);guide.shot(0)}else $('host').style.backgroundImage='url("img/13.jpg")'}
 const LEAD=['','Next.','Also:','And one last thing.'];
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400+1100):DUR}
 function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},450)},lead,line)}

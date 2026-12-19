@@ -4,19 +4,14 @@
    SGGuide(canvas) returns {set, speak, word, run}; it returns null when WebGL is missing. */
 (function () {
 "use strict";
-var IMG = "https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/";
-/* measured on each 1600 x 960 photo, as fractions of its width and height.
-   eye: centre x, half width, corner y, top y, bottom y, slope. mouth: left corner, right corner, where teeth meet the lower lip */
+/* measured on each photo, as fractions of its width and height (a: height / width).
+   eye: centre x, half width, corner y, top y, bottom y, slope. mouth: left corner, right corner, where teeth meet the lower lip.
+   side: the same woman turned to her right. nose: where it sits. low: where the lower lip dips, -1 to 1. round: how full its curve is */
 var FACES = {
-  policy: { f: "figx-9.jpg", cx: .522, fw: .118, chin: .398,
-    eyes: [[.4905, .0155, .2395, .2275, .2415, 0], [.5465, .0155, .233, .2215, .2365, -.003]], l: [.491, .317], r: [.553, .311], lip: .3385,
-    /* the same woman turned to her right (our left). a: height / width. nose: where it sits. low: where the lower lip dips, -1 to 1 */
-    side: { u: "img/image-f0e34766429dad2de7d0e4a599fdaf6ebbed16485283e6f5ed91ca3a447474cd.jpg", a: .5625, cx: .507, nose: .488, fw: .118, chin: .413,
-      eyes: [[.4712, .0122, .2452, .2368, .2505, .002], [.5213, .0156, .2432, .2322, .2455, -.0027]], l: [.4729, .3273], r: [.5266, .3259], lip: .3488, low: -.2, round: .62 } },
-  app: { f: "figx-1.jpg", cx: .606, fw: .124, chin: .4385,
-    eyes: [[.571, .0165, .2628, .2525, .2665, 0], [.635, .0145, .2555, .2442, .2595, -.0025]], l: [.572, .353], r: [.639, .345], lip: .3755 },
-  spoc: { f: "figx-6.jpg", cx: .565, fw: .118, chin: .45,
-    eyes: [[.5333, .0145, .276, .2665, .2815, .004], [.5962, .0162, .2768, .268, .2845, -.0028]], l: [.530, .3605], r: [.596, .361], lip: .3865 }
+  guide: { f: "img/13.jpg", a: .5625, cx: .501, fw: .12, chin: .4295, round: .75,
+    eyes: [[.4701, .0157, .2575, .2432, .2595, 0], [.53, .0155, .2568, .2429, .2592, -.0015]], l: [.471, .3466], r: [.5306, .3454], lip: .3645,
+    side: { u: "img/12.jpg", a: .5625, cx: .49, nose: .472, fw: .12, chin: .4295, low: -.18, round: .7,
+      eyes: [[.4503, .0133, .2572, .2444, .2594, .0003], [.507, .0165, .2544, .2428, .2586, -.0022]], l: [.4516, .3454], r: [.5077, .346], lip: .3635 } }
 };
 var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}";
 var FS = [
@@ -93,7 +88,7 @@ window.SGGuide = function (canvas) {
       [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]) });
       then(tex[f] = x);
     };
-    im.src = f.indexOf("/") > 0 ? f : IMG + f;
+    im.src = f;
   }
   function draw() {
     if (!T || !F) return;
