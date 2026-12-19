@@ -9,7 +9,7 @@ var top='<div class="sx-top"><span class="sx-pill">'+LOGO+'</span></div>';
 function scr(inner){return'<div class="sx-phone" aria-hidden="true"><div class="sx-screen"><i class="sx-notch"></i>'+inner+'<div class="sx-foot">'+SUTH+'</div></div></div>'}
 var star='<svg viewBox="0 0 46 46"><polygon points="23,2 29,17 45,17 32,27 37,43 23,33 9,43 14,27 1,17 17,17"/></svg>';
 var S={
-login:scr('<div class="sx-login"><p class="sx-word">'+LOGO+'</p><p class="sx-in">SL + mobile no / ID</p><p class="sx-in">Password</p><p class="sx-link">Forgot Password?</p><p class="sx-btn">Sign In</p></div>'),
+login:scr('<div class="sx-login"><p class="sx-word">'+LOGO+'</p><p class="sx-in">SE + ID number</p><p class="sx-in">ID number</p><p class="sx-link">Forgot Password?</p><p class="sx-btn">Sign In</p></div>'),
 board:scr(top+'<p class="sx-hi">Today\'s trip</p><div class="sx-card"><p class="sx-k">Pickup</p><p class="sx-v">07:30</p><p class="sx-k">Vehicle</p><p class="sx-v sm">Reg. no.</p><p class="sx-k">Show</p><p class="sx-v sm">Your Sutherland ID</p></div><p class="sx-btn go">Board</p>'),
 call:scr(top+'<p class="sx-hi">Your driver</p><div class="sx-tiles"><div class="sx-tile on"><i class="sx-ic ph"></i><span>IVR call</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Where is My Cab</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Trip Cancellation</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Feedback</span></div></div><p class="sx-note">IVR shows 60 minutes before pickup, once a driver is allocated.</p>'),
 cab:scr(top+'<p class="sx-hi">Where is My Cab</p><div class="sx-map"><svg viewBox="0 0 200 180"><path d="M0 40H200M0 100H200M0 150H200M50 0V180M120 0V180M170 0V180" stroke="#E3E8F0" stroke-width="6"/><path class="sx-route" d="M20 160L50 100L120 100L120 40L180 20" fill="none" stroke="#29B6F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="sx-cab" r="9" fill="#D6206E"><animateMotion dur="6s" repeatCount="indefinite" path="M20 160L50 100L120 100L120 40L180 20"/></circle><circle cx="180" cy="20" r="7" fill="#1FD14B"/></svg></div><p class="sx-note">Active 30 minutes before your first pickup.</p>'),
@@ -23,7 +23,7 @@ feed:scr(top+'<p class="sx-hi">Feedback</p><div class="sx-seg"><span>Suggestion<
 
 /* ---------- the ten posters ---------- */
 var P=[
-{t:"Sign in.",c:"Get started",l:"SL plus your mobile or ID. Your password is your employee ID.",b:"Get the app",h:"portal.html?guest=1",s:"login",g:"linear-gradient(150deg,#8ED1FC 0%,#4FA7E8 55%,#2C5FB8 100%)"},
+{t:"Sign in.",c:"Get started",l:"User name: SE + your ID number. Password: your ID number.",b:"Get the app",h:"portal.html?guest=1",s:"login",g:"linear-gradient(150deg,#8ED1FC 0%,#4FA7E8 55%,#2C5FB8 100%)"},
 {t:"Board.",c:"Every trip",l:"Show your Sutherland ID, then press Board in the app.",b:"Watch the sessions",h:"inductions.html",s:"board",g:"linear-gradient(150deg,#FF5C9A 0%,#D6206E 50%,#7A1446 100%)"},
 {t:"15 min.",c:"Before pickup",l:"Call your driver 15 minutes before the trip starts.",b:"How to ride",h:"portal.html?guest=1",s:"call",g:"linear-gradient(150deg,#FFC46B 0%,#F08A3E 55%,#B8471F 100%)"},
 {t:"Track it.",c:"Live cab",l:"Where is My Cab opens 30 minutes before your first pickup.",b:"Open the map",h:"map.html",s:"cab",g:"linear-gradient(150deg,#3A3489 0%,#24215A 55%,#0F0E2D 100%)"},

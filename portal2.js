@@ -196,7 +196,15 @@ AO.map(function(a){return '<div class="gh"><b>'+E(a[0])+'</b><span>'+E(a[1])+'</
 else{h='<div class="mgrid"><div><div class="mbox">'+cairoSVG(null)+'</div><p class="tg">Cairo · '+CR.length+' routes · '+NC+' pickup points</p></div><div><div class="mbox">'+alexSVG(null)+'</div><p class="tg">Alexandria · '+NA+' routes</p></div></div>'+
 '<div class="gh"><b>All Egypt: '+(CR.length+NA)+' routes</b><span>Cairo '+CR.length+' + Alexandria '+NA+' = '+(CR.length+NA)+' routes. Cairo has '+NC+' pickup points and each Alexandria route has its own pickup area: '+(NC+NA)+' in all.</span></div>'}
 B.innerHTML=h+'<p class="tg">Positions are approximate. Use Directions for live navigation.</p>';
-$$(".rb",B).forEach(function(b){b.onclick=function(){var i=+b.dataset.i;sel=sel===i?null:i;paint()}})}
+$$(".rb",B).forEach(function(b){b.onclick=function(){var i=+b.dataset.i;sel=sel===i?null:i;paint()}});netMap()}
+/* Google Maps takes the place of the drawing, once this tab is on screen. Cairo: the team's own Google map of routes */
+function netMap(){if(!window.SGSMap||!v.classList.contains("on"))return;var g=$(".mgrid",v),h=$(".mbox",v),M=SGSMap,u,note=$(".tg",$("#mpB"));if(!h)return;
+if(city==="alx")u=sel===null?M.google([31.2,29.92],11,false):M.google([AX[sel][3],AX[sel][4]],15,true);
+else if(city==="cai"&&sel!==null){var s=CR[sel][2],la=s.map(function(p){return p[2]}),ln=s.map(function(p){return p[3]}),mx=function(a){return Math.max.apply(0,a)},mn=function(a){return Math.min.apply(0,a)},d=Math.max(mx(la)-mn(la),mx(ln)-mn(ln));u=M.team([((mx(la)+mn(la))/2).toFixed(4),((mx(ln)+mn(ln))/2).toFixed(4)],d>.2?11:d>.1?12:d>.04?13:14)}
+else u=M.team([30.06,31.3],city==="all"?9:10);
+if(city==="all")g.classList.add("one");h.classList.add("gmb");M.frame(h,u,city==="alx"?"Google Map of Alexandria":"Google Map of the Sutherland routes and collection points");
+if(city==="cai"&&sel===null&&note)note.textContent="Tap a route to move the map to it and see its pickup points. Tap a pin on the map for its name."}
+new MutationObserver(netMap).observe(v,{attributes:true,attributeFilter:["class"]});
 $$("#mpC button").forEach(function(b){b.onclick=function(){$$("#mpC button").forEach(function(x){x.classList.toggle("on",x===b)});city=b.dataset.c;sel=null;paint()}});
 paint()}
 

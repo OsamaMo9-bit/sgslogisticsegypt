@@ -302,7 +302,7 @@ function setCity(k){if(k===rc)return;rc=k;RT=k==="alx"?RA:RC;$("#xS").innerHTML=
 rdraw();
 mapDraw("cai");
 var CT={cai:{q:"Cairo, Egypt",ll:"30.0444,31.2357"},alx:{q:"Alexandria, Egypt",ll:"31.2001,29.9187"}},cc="cai",pos=null;
-function gm(){var c=CT[cc],q=pos?pos.lat+","+pos.lng:c.q,z=pos?15:11;$("#gM").src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&z="+z+"&output=embed";$("#gT").href="https://www.google.com/maps/@"+(pos?pos.lat+","+pos.lng:c.ll)+","+z+"z/data=!5m1!1e1"}
+function gm(){var c=CT[cc],q=pos?pos.lat+","+pos.lng:c.q,z=pos?15:11;$("#gM").src="https://www.google.com/maps?q="+encodeURIComponent(q)+"&z="+z+"&hl=en&output=embed";$("#gT").href="https://www.google.com/maps/@"+(pos?pos.lat+","+pos.lng:c.ll)+","+z+"z/data=!5m1!1e1"}
 function locate(cb){if(!navigator.geolocation){$("#gS").textContent="This device cannot share location.";return}navigator.geolocation.getCurrentPosition(function(p){pos={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};cb()},function(){$("#gS").textContent="Location is off. Allow location for this site, then try again."},{enableHighAccuracy:true,timeout:15000})}
 $("#gL").onclick=function(){locate(function(){gm();$("#gS").textContent="Showing where you are now. Nothing is saved."})};
 $("#gE").onclick=function(){locate(function(){window.open("https://wa.me/?text="+encodeURIComponent("EMERGENCY. I need help with my transport. Employee "+(me?me.id:"")+". My location: https://www.google.com/maps?q="+pos.lat+","+pos.lng),"_blank")})};

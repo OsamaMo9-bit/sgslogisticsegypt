@@ -56,9 +56,9 @@ sec.innerHTML='<p class="eye">Transport Level Up</p><h2>Your profile</h2>'+
 '<div class="two"><label class="f"><span>Shift starts</span><input id="zpS1" type="time"></label><label class="f"><span>Shift ends</span><input id="zpS2" type="time"></label></div>'+
 '<label class="f"><span>Home address</span><textarea id="zpAd" maxlength="200" placeholder="Building, street, area, city" style="min-height:80px"></textarea></label>'+
 '<label class="f"><span>Nearest landmark</span><input id="zpL" maxlength="120" placeholder="For example: next to City Stars, gate 2"></label>'+
-'<div class="f"><span>Pickup location</span><div id="zpMap" role="application" aria-label="Map: tap to set your pickup location"></div>'+
-'<p id="zpMapNote">Tap the map or drag the pin to your pickup point.</p>'+
-'<button type="button" class="btn g s" id="zpGeo" style="margin-top:10px">Use my current location</button></div>'+
+'<div class="f"><span>Pickup location</span><div id="zpMap" role="application" aria-label="Your pickup location"></div>'+
+'<p id="zpMapNote"></p>'+
+'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn s" id="zpEd">Choose on the map</button><button type="button" class="btn g s" id="zpGeo">Use my current location</button></div></div>'+
 '<div id="zpMiss"></div>'+
 '<button class="btn" id="zpSv">Save profile</button><div class="msg" id="zpM" role="alert"></div>'+
 '</form>';
@@ -104,7 +104,7 @@ function fill(){
 }
 function loadPF(){
   if(!cr)return;
-  api("profileGet",[who()]).then(function(r){PF=r;fill();if(tab==="profile")mapUp()}).catch(function(){});
+  api("profileGet",[who()]).then(function(r){PF=r;fill();mapUp()}).catch(function(){});
 }
 
 /* map: Leaflet + OpenStreetMap, loaded only when the Profile tab opens */
@@ -122,7 +122,27 @@ function setPin(ll,fly){
   if(fly)map.setView(pos,16);
   q("#zpMapNote").textContent="Pin set. Drag it if it is not exactly at your pickup point.";
 }
+/* Google Maps shows the saved point. "Move the pin" opens a tap map in the same place, then Google comes back. */
+var fm=null,edit=false;
+function note(t){q("#zpMapNote").textContent=t}
+function city(){return CITY[q("#zpO").value]||CITY["Cairo TAW"]}
 function mapUp(){
+  if(!window.SGSMap)return tapOld();
+  q("#zpEd").textContent=edit?"Done":pos?"Move the pin":"Choose on the map";if(edit)return;
+  SGSMap.frame(q("#zpMap"),SGSMap.google(pos||city(),pos?17:11,!!pos),"Google Map of your pickup location");
+  if(tab==="profile")SGSMap.warm();
+  if(!q("#zpMapNote").textContent)note(pos?"This is your pickup point. Use Move the pin to change it.":"Press Choose on the map, then tap your pickup point.");
+}
+function moved(p){pos=p;note("Pin set. Drag it if it is not exactly at your pickup point, then press Done.")}
+function stopEdit(){edit=false;if(fm){fm.stop();fm=null}if(map){map.remove();map=null;pin=null}}
+q("#zpEd").onclick=function(){
+  if(edit){stopEdit();mapUp();note(pos?"Press Save profile to keep this pickup point.":"");if(!pos)mapUp();return}
+  edit=true;mapUp();note("Tap your pickup point, or drag the pin.");
+  if(SGSMap.ok())fm=SGSMap.pick(q("#zpMap"),{center:pos||city(),zoom:pos?16:11,pos:pos,onPick:moved,onFail:function(){SGSMap.giveUp();fm=null;q("#zpMap").innerHTML="";tapOld()}});
+  else{q("#zpMap").innerHTML="";tapOld()}
+};
+/* for browsers that cannot draw the tap map */
+function tapOld(){
   leaflet(function(){
     var c=pos||CITY[q("#zpO").value]||CITY["Cairo TAW"];
     if(!map){
@@ -133,11 +153,11 @@ function mapUp(){
     setTimeout(function(){map.invalidateSize();if(pos)setPin(pos,true);else map.setView(c,11)},60);
   });
 }
-q("#zpO").addEventListener("change",function(){if(map&&!pos){var c=CITY[this.value];if(c)map.setView(c,11)}});
+q("#zpO").addEventListener("change",function(){if(pos)return;var c=city();if(fm)fm.view(c,11);else if(map)map.setView(c,11);else mapUp()});
 q("#zpGeo").onclick=function(){
   var b=this;if(!navigator.geolocation){q("#zpMapNote").textContent="This device cannot share its location. Tap the map instead.";return}
   b.disabled=true;q("#zpMapNote").textContent="Finding you…";
-  navigator.geolocation.getCurrentPosition(function(p){b.disabled=false;leaflet(function(){setPin([p.coords.latitude,p.coords.longitude],true)})},
+  navigator.geolocation.getCurrentPosition(function(p){b.disabled=false;var ll=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];if(fm){fm.set(ll,true);moved(ll)}else if(map)setPin(ll,true);else{pos=ll;mapUp();note("This is where you are now. Press Save profile to keep it, or Move the pin to adjust it.")}},
     function(){b.disabled=false;q("#zpMapNote").textContent="Location is off or not allowed. Tap the map to set your pickup point."},{enableHighAccuracy:true,timeout:15000});
 };
 q("#zpF").onsubmit=function(e){
@@ -147,7 +167,7 @@ q("#zpF").onsubmit=function(e){
   o.shiftStart=q("#zpS1").value;o.shiftEnd=q("#zpS2").value;o.address=q("#zpAd").value;o.landmark=q("#zpL").value;
   o.lat=pos?String(pos[0]):"";o.lng=pos?String(pos[1]):"";
   api("profileSave",[o]).then(function(r){
-    b.disabled=false;PF=r;meter();
+    b.disabled=false;PF=r;meter();if(edit){stopEdit();mapUp()}note(pos?"This is your pickup point. Use Move the pin to change it.":"");
     if(me&&r.profile){me.name=r.profile.name;try{home()}catch(x){}save()}
     say(m,missing().length?"Saved. Still needed: "+missing().join(", ")+".":"Saved. Your profile is complete, and chat with the Logistics team is open.",!missing().length);
   }).catch(function(x){b.disabled=false;say(m,x.message)});

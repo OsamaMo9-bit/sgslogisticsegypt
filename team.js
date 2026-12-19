@@ -86,7 +86,7 @@ function media(m,src){
 function members(list){
   var now=Date.now();
   q("#rMem").innerHTML=(list||[]).map(function(p){var on=p.last&&now-new Date(p.last).getTime()<15*60000;
-    return'<div title="'+esc(p.name)+(p.level==="owner"?" · owner":"")+'"><i class="'+(p.level==="owner"?"ow":"")+(on?" on":"")+'">'+esc(ini(p.name))+"</i><b>"+esc(p.me?"You":p.name.split(" ")[0])+"</b>"+(p.me||!window.seenTxt?"":seenTxt(p.last))+"</div>"}).join("");
+    return'<div data-id="'+esc(p.id)+'" title="'+esc(p.name)+(p.level==="owner"?" · owner":"")+'"><i class="'+(p.level==="owner"?"ow":"")+(on?" on":"")+'">'+esc(ini(p.name))+"</i><b>"+esc(p.me?"You":p.name.split(" ")[0])+"</b>"+(p.me||!window.seenTxt?"":seenTxt(p.last))+"</div>"}).join("");
 }
 function paint(items){
   var ch=q("#rm");items=items.slice().sort(function(a,b){return new Date(a.at)-new Date(b.at)||a.row-b.row});
@@ -205,11 +205,11 @@ function card(u){
     row("Inductions",esc(u.training||"Not taken"))+
     (miss.length?row("Missing",esc(miss.join(", "))):"")+"</dl>";
   var d=.006,bb=[u.lng-d,u.lat-d,u.lng+d,u.lat+d].join(",");
-  if(ll)h+='<iframe loading="lazy" title="Pickup location of '+esc(u.name||u.id)+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(bb)+'&layer=mapnik&marker='+encodeURIComponent(ll)+'"></iframe>'+
+  if(ll)h+=window.SGSMap?'<div class="fmp"></div><a class="ma" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ll)+'">Open pickup location in Google Maps</a>':'<iframe loading="lazy" title="Pickup location of '+esc(u.name||u.id)+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+encodeURIComponent(bb)+'&layer=mapnik&marker='+encodeURIComponent(ll)+'"></iframe>'+
     '<a class="ma" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ll)+'">Open pickup location in Google Maps</a>';
   else h+='<p class="nopin">No pickup location saved yet.</p>';
   h+='<div class="r"><input class="pa" maxlength="200" placeholder="Alert to this employee\'s phone, e.g. Your cab is 10 minutes away"><button class="b g pb" type="button">Send alert</button></div><div class="msg pm"></div>';
-  ei.innerHTML=h;
+  ei.innerHTML=h;var fe=ei.querySelector(".fmp");if(fe)SGSMap.frame(fe,SGSMap.google([+u.lat,+u.lng],16,true),"Pickup location of "+(u.name||u.id));
   var pa=ei.querySelector(".pa"),pb=ei.querySelector(".pb"),pm=ei.querySelector(".pm");
   pb.onclick=function(){var t=pa.value.trim();if(!t)return say(pm,"Write the alert first.");pb.disabled=true;
     api("pushSend",{id:u.id,title:"Logistics team",body:t}).then(function(r){pb.disabled=false;pa.value="";say(pm,r.phones?"Sent to "+r.phones+" phone(s).":"Saved, but this employee has not turned on alerts yet. Message them in the chat too.",!!r.phones)},function(x){pb.disabled=false;say(pm,x.message)})};
