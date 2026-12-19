@@ -325,7 +325,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="row"><a class="btn g" id="hW" target="_blank" rel="noopener">Share my trip</a><a class="btn g" href="tel:01000094944">Call the hotline</a></div>
 </div>
 <div class="card hide" id="hN" style="margin-top:18px;padding:18px 20px"></div>
-<div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call your driver</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>6</b><small>simple steps for every ride</small></div></div>
+<div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call your driver</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>7</b><small>simple steps for every ride</small></div></div>
 <div class="sec"><h3>Your guide to every ride</h3><p class="lead" id="hT" style="font-size:16px"></p><div class="row"><button class="btn s" id="hI">Explore the guide</button></div></div>
 </section>
 
@@ -380,7 +380,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="lv on" id="lv-ins"><p class="tg">Get the SMT Employee app</p>
 <div class="gh"><b>1. Download SMT Employee</b><span>Android: Google Play. iPhone: App Store. Or scan the code in the Employee Guide.</span></div>
 <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn" href="https://apps.apple.com/app/id1567339368" target="_blank" rel="noopener">iPhone, App Store</a><a class="btn s" href="https://play.google.com/store/search?q=SMT%20Employee&c=apps" target="_blank" rel="noopener">Android, Google Play</a></p>
-<div class="gh"><b>2. Sign in</b><span>User ID: SE plus your mobile number or employee ID. Password: your employee ID.</span></div>
+<div class="gh"><b>2. Sign in</b><span>User name: SE + your ID number. Password: your ID number.</span></div>
 <div class="gh"><b>3. Stay secure</b><span>Change your password after your first login. Forgot it? Tap Forgot Password on the sign-in screen.</span></div>
 <p class="warn"><b>Trips show only when you are active as B&amp;M in SAP SuccessFactors.</b></p></div>
 <div class="lv" id="lv-run"><p class="tg">Your home screen</p>
@@ -396,7 +396,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="gh"><b>Tag Geocode</b><span>After you update your address in SuccessFactors, tag your location here.</span></div>
 <div class="gh"><b>Travel Preference and Change Password</b><span>Set your facility and trip mode by date, and change your password.</span></div></div>
 <div class="lv" id="lv-pin"><p class="tg">SMT Employee app password</p>
-<div class="gh"><b>First sign-in</b><span>Your password is your employee ID.</span></div>
+<div class="gh"><b>First sign-in</b><span>User name: SE + your ID number. Password: your ID number.</span></div>
 <div class="gh"><b>Change it</b><span>Open the Menu, tap Change Password.</span></div>
 <div class="gh"><b>Forgot it</b><span>On the sign-in screen, tap Forgot Password.</span></div>
 <p class="tg">This site's PIN</p>
@@ -549,7 +549,7 @@ $("#ff").onsubmit=function(e){e.preventDefault();var b=$("#fX");b.disabled=true;
 
 /* help chat */
 var cimg=null;
-function bub(m){var mine=m.by===me.id;return'<div class="bub '+(mine?"me":"o")+'">'+(m.img?'<button class="lnk ldp" data-id="'+esc(m.img)+'">Show photo</button><br>':"")+esc(m.text)+"<small>"+(mine?"You":esc(m.name||"Logistics"))+" · "+new Date(m.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"})+"</small></div>"}
+function bub(m){var mine=m.by===me.id;return'<div class="bub '+(mine?"me":"o")+'" data-r="'+m.row+'">'+(m.img?'<button class="lnk ldp" data-id="'+esc(m.img)+'">Show photo</button><br>':"")+esc(m.text)+"<small>"+(mine?"You":esc(m.name||"Logistics"))+" · "+new Date(m.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Cairo"})+"</small></div>"}
 function paint(items,add){var h=$("#cH");if(!add)h.innerHTML="";if(!items.length&&!add&&!h.innerHTML){h.innerHTML='<p class="lead" style="font-size:16px">No messages yet. Write the first one below.</p>';return}if(items.length&&h.querySelector("p.lead"))h.innerHTML="";h.insertAdjacentHTML("beforeend",items.map(bub).join(""));items.forEach(function(m){last=Math.max(last,m.row)});h.querySelectorAll(".ldp").forEach(function(b){b.onclick=function(){b.textContent="Loading…";api("empMedia",[{login:cr.login,pin:cr.pin,id:b.dataset.id}]).then(function(s){if(!s){b.textContent="Photo not available";return}var i=new Image();i.src=s;b.replaceWith(i)}).catch(function(){b.textContent="Photo not available"})}})}
 function loadChat(){api("supportList",[{login:cr.login,pin:cr.pin,after:last}]).then(function(r){if(last===0)paint(r.items,false);else if(r.items.length)paint(r.items,true);else return}).catch(function(){})}
 $("#cP").onclick=function(){$("#cF").click()};
@@ -577,15 +577,16 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script src="bg.js" defer></script>
-<script src="portal2.js?v=22"></script>
-<script src="voicecall.js?v=1"></script>
+<script src="portal2.js?v=23"></script>
+<script src="voicecall.js?v=2"></script>
 <script src="portal-call.js?v=1"></script>
 <script src="profile.js?v=1"></script>
 <script src="faq.js?v=1"></script>
-<script src="ask.js?v=3"></script>
+<script src="ask.js?v=4"></script>
 <script src="signs.js?v=2"></script>
-<script src="look.js?v=4"></script>
+<script src="look.js?v=5"></script>
 <script src="trip.js?v=2"></script>
 <script src="polish.js?v=1"></script>
 <script src="steps.js?v=1"></script>
+<script src="plus.js?v=1"></script>
 </body></html>

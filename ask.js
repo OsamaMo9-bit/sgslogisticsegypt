@@ -58,7 +58,7 @@ var B = [
 
 /* SMART app */
 ["app", "How do I get the SMT Employee app?", "Android: Google Play. iPhone: App Store. Or scan the codes in the Guide, under How to start.", "lib", "download install app store google play iphone android"],
-["app", "How do I sign in to the app?", "User ID: SE plus your mobile number or employee ID. Password: your employee ID. Change your password after your first login.", "lib", "login sign in user id password"],
+["app", "How do I sign in to the app?", "User name: SE + your ID number. Password: your ID number. Change your password after your first login.", "lib", "login sign in user id password"],
 ["app", "I forgot my app password.", "On the sign-in screen, tap Forgot Password. To change it later, open the Menu and tap Change Password.", "lib", "forgot reset password change"],
 ["app", "Why can't I see any trips in the app?", "Trips show only when you are active as B&M in SAP SuccessFactors. If your transport is not planned, ask your Manager or Business SPOC: usually an eligibility flag on your profile needs fixing.", "lib", "no trips missing empty not planned"],
 ["app", "Where do I see my cab, driver and pickup time?", "In My Routes, tap + for today's cab, driver and pickup time. Pull down to refresh if the driver changes.", "lib", "my routes driver cab car pickup time"],

@@ -55,7 +55,7 @@ if(hp&&cH&&comp&&cT){
 /* 2b. How to start: the site's AI guide instead of the cartoon */
 var ill=q("#sv-lib .ill");
 if(ill){var st=document.createElement("style");st.textContent="#sv-lib .ph{position:relative;margin:16px 0;border-radius:24px;overflow:hidden;aspect-ratio:16/8;border:1px solid var(--line)}#sv-lib .ph img{width:100%;height:100%;object-fit:cover;animation:phkb 18s ease-in-out infinite alternate}#sv-lib .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(15,14,45,.7))}#sv-lib .ph span{position:absolute;left:16px;bottom:12px;z-index:1;font-weight:700;color:#fff}@keyframes phkb{to{transform:scale(1.08) translate(-2%,-1%)}}@media(prefers-reduced-motion:reduce){#sv-lib .ph img{animation:none}}";document.head.appendChild(st);
-  var ph=document.createElement("div");ph.className="ph";ph.innerHTML='<img src="img/13.jpg" alt="Your AI guide, smiling in an office" style="object-position:50% 30%"><span>Scan the code, install SMT Employee, sign in with SL.</span>';
+  var ph=document.createElement("div");ph.className="ph";ph.innerHTML='<img src="img/13.jpg" alt="Your AI guide, smiling in an office" style="object-position:50% 30%"><span>Scan the code, install SMT Employee, sign in with SE + your ID number.</span>';
   ill.replaceWith(ph)}
 
 /* 3. Trip signs gallery in How to ride */

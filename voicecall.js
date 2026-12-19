@@ -40,7 +40,7 @@ function supaTransport(room,key,h){
     ch=cl.channel("sgs-call-"+room,{config:{broadcast:{self:false,ack:false},presence:{key:key||"peek-"+rid(6)}}});
     ch.on("broadcast",{event:"sig"},function(m){h.signal&&h.signal(m.payload)});
     ch.on("presence",{event:"sync"},function(){var st=ch.presenceState(),out=[];
-      Object.keys(st).forEach(function(k){var m=st[k]&&st[k][0];if(m&&m.name)out.push({id:k,name:m.name,muted:!!m.muted,at:m.at||0})});
+      Object.keys(st).forEach(function(k){var m=st[k]&&st[k][0];if(m&&m.name)out.push({id:k,name:m.name,muted:!!m.muted,cam:!!m.cam,at:m.at||0})});
       h.peers&&h.peers(out)});
     ch.subscribe(function(s){
       if(s==="SUBSCRIBED"){if(key&&meta)ch.track(meta);h.status&&h.status("ok")}
@@ -95,6 +95,7 @@ var CSS=[
 ".vc-a em{position:absolute;right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:#fff;color:#16143F;display:none;place-items:center}",
 ".vc-a em svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}",
 ".vc-t.mu .vc-a em{display:grid}",
+".vc-g .vc-t.cam{width:100%}.vc-g .vc-t.cam .vc-a{width:min(100%,420px);height:auto;aspect-ratio:4/3;border-radius:26px;overflow:hidden}.vc-g.solo .vc-t.cam .vc-a{width:min(100%,560px)}.vc-a video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0A0920}.vc-t.me .vc-a video{transform:scaleX(-1)}.vc-t.cam .vc-a em{z-index:1;right:10px;bottom:10px}",
 ".vc-t b{font-size:16px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
 ".vc-t span{font-size:13px;color:#C9C6E6;margin-top:-6px}",
 ".vc-ring{position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(142,209,252,.35);animation:vcr 2.6s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}",
@@ -141,6 +142,7 @@ var I={
   spkOff:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
   end:'<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>',
   phone:'<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>',
+  cam:'<rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 11l7-4v10l-7-4z"/>',
   min:'<path d="M6 9l6 6 6-6"/>'
 };
 function svg(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"}
@@ -153,7 +155,7 @@ function fmt(ms){var s=Math.max(0,Math.floor(ms/1000));var h=Math.floor(s/3600),
 function open(o){
   style();
   if(C){if(C.room===o.room){show(true);return C}C.leave(true)}
-  var c={room:o.room,title:o.title||"Voice call",me:{id:String(o.me&&o.me.id||"guest"),name:String(o.me&&o.me.name||"Guest")},key:"",peers:{},roster:[],muted:false,deaf:false,t0:0,stream:null,ctx:null,ana:{},raf:0,tx:null,ended:false,wake:null,timers:[]};
+  var c={room:o.room,title:o.title||"Voice call",me:{id:String(o.me&&o.me.id||"guest"),name:String(o.me&&o.me.name||"Guest")},key:"",peers:{},roster:[],muted:false,deaf:false,cam:false,vt:null,vls:null,vids:{},at:Date.now(),t0:0,stream:null,ctx:null,ana:{},raf:0,tx:null,ended:false,wake:null,timers:[]};
   c.key=c.me.id.replace(/[^a-zA-Z0-9_-]/g,"")+"-"+rid(6);
   C=c;
   /* screen */
@@ -165,6 +167,7 @@ function open(o){
    '<div class="vc-g solo" id="vcG"></div>'+
    '<div id="vcSnd"></div>'+
    '<div class="vc-ctl"><button class="vc-bt" id="vcMu" type="button" aria-pressed="false"><i>'+svg(I.mic)+'</i><span>Mute</span></button>'+
+   '<button class="vc-bt" id="vcCam" type="button" aria-pressed="false"><i>'+svg(I.cam)+'</i><span>Camera</span></button>'+
    '<button class="vc-bt" id="vcSp" type="button" aria-pressed="false"><i>'+svg(I.spk)+'</i><span>Sound on</span></button>'+
    '<button class="vc-bt end" id="vcEnd" type="button"><i>'+svg(I.end)+'</i><span>Leave</span></button></div>';
   document.body.appendChild(ov);c.ov=ov;
@@ -180,6 +183,7 @@ function open(o){
   c.q("vcEnd").onclick=c.q("vcPe").onclick=function(){c.leave()};
   c.q("vcMu").onclick=c.q("vcPm").onclick=function(){mute(!c.muted)};
   c.q("vcSp").onclick=function(){deaf(!c.deaf)};
+  c.q("vcCam").onclick=function(){camera(!c.cam)};
   c.onKey=function(e){if(C!==c||c.ov.hidden)return;if(e.key==="Escape"){e.preventDefault();show(false)}else if((e.key==="m"||e.key==="M")&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||"")){mute(!c.muted)}};
   document.addEventListener("keydown",c.onKey);
   c.onHide=function(){c.leave(true)};window.addEventListener("pagehide",c.onHide);
@@ -205,8 +209,9 @@ function open(o){
         else if(s==="nolib")status("Couldn't reach the call service. Check your internet and try again.",true);
         else status("The connection dropped. Trying again…",true)}
     });
-    c.tx.track({name:c.me.name,muted:false,at:Date.now(),uid:c.me.id});
+    track(c);
     tick();
+    if(o.video)camera(true);
   }).catch(function(e){
     var m=e&&e.name==="NotAllowedError"?"Allow the microphone for this site, then try again. You'll find it in the address bar or your phone's settings.":e&&e.name==="NotFoundError"?"No microphone was found on this device.":"Your microphone couldn't start. Close other apps that use it and try again.";
     status(m,true);
@@ -221,11 +226,30 @@ function status(t,bad){var c=C;if(!c)return;var e=c.q("vcSt");e.textContent=t||"
 function mute(on){var c=C;if(!c)return;c.muted=on;if(c.stream)c.stream.getAudioTracks().forEach(function(t){t.enabled=!on});
   ["vcMu","vcPm"].forEach(function(id){var b=c.q(id);b.setAttribute("aria-pressed",String(on));b.querySelector("svg").outerHTML=svg(on?I.micOff:I.mic)});
   c.q("vcMu").querySelector("span").textContent=on?"Unmute":"Mute";c.q("vcPm").setAttribute("aria-label",on?"Unmute":"Mute");
-  if(c.tx)c.tx.track({name:c.me.name,muted:on,at:Date.now(),uid:c.me.id});
+  track(c);
   paint();
 }
 function deaf(on){var c=C;if(!c)return;c.deaf=on;Object.keys(c.peers).forEach(function(k){var a=c.peers[k].audio;if(a)a.muted=on});
   var b=c.q("vcSp");b.setAttribute("aria-pressed",String(on));b.querySelector("svg").outerHTML=svg(on?I.spkOff:I.spk);b.querySelector("span").textContent=on?"Sound off":"Sound on"}
+
+/* ---------- camera ---------- */
+function track(c){if(c.tx)c.tx.track({name:c.me.name,muted:c.muted,cam:c.cam,at:c.at,uid:c.me.id})}
+function sendCam(c){Object.keys(c.peers).forEach(function(k){var s=c.peers[k].vs;if(s)s.replaceTrack(c.vt).catch(noop)})}
+function camUI(c){var b=c.q("vcCam");b.disabled=false;b.setAttribute("aria-pressed",String(c.cam));b.querySelector("span").textContent=c.cam?"Camera on":"Camera"}
+function camera(on){var c=C;if(!c||!c.tx)return;
+  if(!on){if(c.vt){c.vt.onended=null;c.vt.stop()}c.vt=c.vls=null;c.cam=false;sendCam(c);camUI(c);track(c);paint();return}
+  c.q("vcCam").disabled=true;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:24}}}).then(function(st){
+    var t=st.getVideoTracks()[0];if(c.ended){t.stop();return}
+    c.vt=t;c.vls=st;c.cam=true;t.onended=function(){if(C===c)camera(false)};sendCam(c);camUI(c);track(c);paint();
+  }).catch(function(e){if(c.ended)return;camUI(c);status(e&&e.name==="NotAllowedError"?"Allow the camera for this site to show your video. You can keep talking.":e&&e.name==="NotFoundError"?"No camera was found. You can keep talking.":"Your camera couldn't start. You can keep talking.",true)});
+}
+function showCams(c,g,list){
+  list.forEach(function(p){var k=p.key,st=p.me?c.vls:c.peers[k]&&c.peers[k].vst,tile=[].filter.call(g.children,function(n){return n.dataset.k===k})[0];
+    if(!tile)return;if(!p.cam||!st){delete c.vids[k];return}
+    var v=c.vids[k];if(!v){v=c.vids[k]=document.createElement("video");v.muted=true;v.autoplay=true;v.setAttribute("playsinline","")}
+    if(v.srcObject!==st)v.srcObject=st;tile.classList.add("cam");tile.querySelector(".vc-a").insertBefore(v,tile.querySelector(".vc-a em"));var r=v.play();if(r&&r.catch)r.catch(noop)});
+}
 
 /* ---------- people in the call ---------- */
 function onPeers(c,list){
@@ -242,8 +266,9 @@ function connect(c,id,init,sid){
   var pc=new RTCPeerConnection({iceServers:ICE});
   p=c.peers[id]={id:id,pc:pc,init:init,sid:sid||rid(8),cand:[],state:"new",audio:null,timer:0};
   if(c.stream)c.stream.getTracks().forEach(function(t){pc.addTrack(t,c.stream)});
+  if(init){try{p.vs=pc.addTransceiver("video",{direction:"sendrecv"}).sender;if(c.vt)p.vs.replaceTrack(c.vt).catch(noop)}catch(e){}}
   pc.onicecandidate=function(e){if(e.candidate)c.tx.send({t:"ice",to:id,from:c.key,s:p.sid,c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
-  pc.ontrack=function(e){var st=e.streams&&e.streams[0]||new MediaStream([e.track]);if(p.audio&&p.audio.srcObject===st)return;
+  pc.ontrack=function(e){if(e.track.kind==="video"){p.vst=new MediaStream([e.track]);paint();return}var st=e.streams&&e.streams[0]||new MediaStream([e.track]);if(p.audio&&p.audio.srcObject===st)return;
     var a=p.audio||document.createElement("audio");a.autoplay=true;a.setAttribute("playsinline","");a.srcObject=st;a.muted=c.deaf;p.audio=a;if(!a.parentNode){a.style.display="none";c.ov.appendChild(a)}
     var pr=a.play();if(pr&&pr.catch)pr.catch(function(){needTap(c)});meter(id,st)};
   pc.onconnectionstatechange=function(){var s=pc.connectionState;p.state=s;
@@ -262,7 +287,7 @@ function onSignal(c,m){
   var p=c.peers[m.from];
   if(m.t==="offer"){
     if(!p||p.sid!==m.s)p=connect(c,m.from,false,m.s);
-    p.pc.setRemoteDescription({type:"offer",sdp:m.sdp}).then(function(){flush(p);return p.pc.createAnswer()}).then(function(a){return p.pc.setLocalDescription(a)}).then(function(){c.tx.send({t:"answer",to:m.from,from:c.key,s:p.sid,sdp:p.pc.localDescription.sdp})}).catch(noop);
+    p.pc.setRemoteDescription({type:"offer",sdp:m.sdp}).then(function(){flush(p);p.pc.getTransceivers().forEach(function(t){if(t.receiver.track.kind!=="video")return;t.direction="sendrecv";p.vs=t.sender;if(c.vt)t.sender.replaceTrack(c.vt).catch(noop)});return p.pc.createAnswer()}).then(function(a){return p.pc.setLocalDescription(a)}).then(function(){c.tx.send({t:"answer",to:m.from,from:c.key,s:p.sid,sdp:p.pc.localDescription.sdp})}).catch(noop);
   }else if(m.t==="answer"){
     if(p&&p.sid===m.s&&p.pc.signalingState==="have-local-offer")p.pc.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){flush(p)}).catch(noop);
   }else if(m.t==="ice"){
@@ -279,7 +304,7 @@ function needTap(c){var w=c.q("vcSnd");if(w.firstChild)return;w.innerHTML='<div 
 /* ---------- tiles and voice levels ---------- */
 function paint(){
   var c=C;if(!c)return;var g=c.q("vcG");
-  var list=[{id:c.me.id,key:c.key,name:c.me.name,me:true,muted:c.muted}].concat(c.roster.map(function(r){return{id:r.id,key:r.id,name:r.name,muted:r.muted,st:c.peers[r.id]?c.peers[r.id].state:"new"}}));
+  var list=[{id:c.me.id,key:c.key,name:c.me.name,me:true,muted:c.muted,cam:c.cam}].concat(c.roster.map(function(r){return{id:r.id,key:r.id,name:r.name,muted:r.muted,cam:r.cam,st:c.peers[r.id]?c.peers[r.id].state:"new"}}));
   g.classList.toggle("solo",list.length===1);
   var html=list.map(function(p){
     var sub=p.me?(p.muted?"You · muted":"You"):p.st==="connected"?(p.muted?"Muted":""):p.st==="failed"?"Can't connect":"Connecting…";
@@ -289,7 +314,7 @@ function paint(){
   var tmp=document.createElement("div");tmp.innerHTML=html;
   [].forEach.call(tmp.children,function(n){var o=keep[n.dataset.k];if(o){o.className=n.className;o.innerHTML=n.innerHTML;o.style.animation="none"}});
   var frag=document.createDocumentFragment();[].slice.call(tmp.children).forEach(function(n){frag.appendChild(keep[n.dataset.k]||n)});
-  g.innerHTML="";g.appendChild(frag);
+  g.innerHTML="";g.appendChild(frag);showCams(c,g,list);
   var connected=c.roster.filter(function(r){return c.peers[r.id]&&c.peers[r.id].state==="connected"}).length;
   if(c.tx&&!c.roster.length&&!c.ended){var s=c.q("vcSt");if(!s.classList.contains("bad"))s.textContent=c.waitText}
   c.q("vcKind").textContent=connected?"Internet call · encrypted · "+(connected+1)+" in call":"Internet call · encrypted";
@@ -313,6 +338,7 @@ function leave(c,silent){
   if(c.ended)return;c.ended=true;
   Object.keys(c.peers).forEach(function(id){if(c.tx)c.tx.send({t:"bye",to:id,from:c.key});drop(c,id)});
   if(c.tx)c.tx.leave();
+  if(c.vt){c.vt.onended=null;c.vt.stop();c.vt=null}
   if(c.stream)c.stream.getTracks().forEach(function(t){t.stop()});
   if(c.ctx&&c.ctx.close)c.ctx.close().catch(noop);
   if(c.wake)c.wake.release().catch(noop);
