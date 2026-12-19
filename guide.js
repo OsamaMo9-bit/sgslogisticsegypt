@@ -1,0 +1,136 @@
+/* SGS Logistics Egypt inductions: a photo that talks.
+   The photo is bent on the graphics card, pixel by pixel: the jaw opens between the teeth and the lower lip,
+   the real eyelids close, and the head turns while the office behind stays still.
+   SGGuide(canvas) returns {set, speak, word, run}; it returns null when WebGL is missing. */
+(function () {
+"use strict";
+var IMG = "https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/";
+/* measured on each 1600 x 960 photo, as fractions of its width and height.
+   eye: centre x, half width, corner y, top y, bottom y, slope. mouth: left corner, right corner, where teeth meet the lower lip */
+var FACES = {
+  policy: { f: "figx-9.jpg", cx: .522, fw: .118, chin: .398,
+    eyes: [[.4905, .0155, .2395, .2275, .2415, 0], [.5465, .0155, .233, .2215, .2365, -.003]], l: [.491, .317], r: [.553, .311], lip: .3365 },
+  app: { f: "figx-1.jpg", cx: .606, fw: .124, chin: .4385,
+    eyes: [[.571, .0165, .2628, .2525, .2665, 0], [.635, .0145, .2555, .2442, .2595, -.0025]], l: [.572, .353], r: [.639, .345], lip: .372 },
+  spoc: { f: "figx-6.jpg", cx: .565, fw: .118, chin: .45,
+    eyes: [[.5333, .0145, .276, .2665, .2815, .004], [.5962, .0162, .2768, .268, .2845, -.0028]], l: [.530, .3605], r: [.596, .361], lip: .3845 }
+};
+var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}";
+var FS = [
+"precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 view;",            /* view: x0,y0,w,h in photo units (y already x .6) */
+"uniform vec3 face;uniform float chin;uniform vec4 e1,e2;uniform vec4 e1b,e2b;uniform vec4 mo;uniform float lip;",
+"uniform float open,narrow,lid,brow,yaw,roll,px;uniform vec2 sh;uniform float br;",
+"void blink(inout vec2 P,vec4 e,vec4 b){float u=(P.x-e.x)/e.y;if(abs(u)>=1.)return;float k=1.-u*u,c=e.z+b.y*u,top=mix(c,e.w+b.y*u,k),bot=mix(c,b.x+b.y*u,k);",
+" float z=top-face.z*.1,edge=mix(top,bot,lid);if(P.y>z&&P.y<edge)P.y=z+(P.y-z)*(top-z)/max(edge-z,1e-5);}",
+"void main(){vec2 P=view.xy+v*view.zw;float fw=face.z;vec2 hc=face.xy;",
+" P.y+=br*fw*smoothstep(chin,chin+fw*.9,P.y);",
+/* head: turn about the neck, fading out into the hair, shoulders and background */
+" float r=length((P-hc)/vec2(fw*1.15,fw*1.3));float w=1.-smoothstep(.55,1.75,r);",
+" vec2 n=vec2(hc.x,chin+fw*.35),q=P-n;float s=sin(roll),c=cos(roll);P=mix(P,n+vec2(c*q.x+s*q.y,-s*q.x+c*q.y)-sh*fw,w);",
+/* the nose is nearer than the ears, so it moves further when she turns */
+" vec2 d=(P-hc)/vec2(fw*.62,fw*.85);float near=max(0.,1.-dot(d,d));P.x-=yaw*fw*.075*near;",
+" vec2 bq=(P-vec2(hc.x,e1.w-fw*.16))/vec2(fw*.5,fw*.13);P.y+=brow*fw*.035*exp(-dot(bq,bq));",
+" blink(P,e1,e1b);blink(P,e2,e2b);",
+/* mouth */
+" float mx=(mo.x+mo.z)*.5,hw=(mo.z-mo.x)*.5;",
+" vec2 mq=(P-vec2(mx,lip))/vec2(fw*.5,fw*.3);P.x=mx+(P.x-mx)*(1.+narrow*exp(-dot(mq,mq)));",
+" float x=(P.x-mx)/hw,k=max(0.,1.-x*x),base=mix(mo.y,mo.w,clamp(x*.5+.5,0.,1.)),L=base+(lip-(mo.y+mo.w)*.5)*k;",
+" float g=0.,deep=0.;if(P.y>L){float D=open*fw*.068,below=P.y-L,kk=smoothstep(D*pow(k,.7),chin-L,below);",
+"  float m=D*mix(pow(k,.7),exp(-pow((P.x-mx)/(fw*.4),2.)),kk)*(1.-smoothstep(chin+D-fw*.02,chin+fw*.5,P.y));",
+"  float y=P.y-m;deep=(L-y);g=smoothstep(0.,px*1.5,deep)*step(.001,open);deep=below/max(D,1e-5);P.y=max(y,L);}",
+" vec3 col=texture2D(t,vec2(P.x,P.y/.6)).rgb;",
+" vec3 inn=mix(vec3(.09,.02,.03),vec3(.45,.15,.16),smoothstep(.35,1.,deep));",
+" gl_FragColor=vec4(mix(col,inn,g),1.);}"].join("\n");
+
+/* how far the mouth opens, and how round it is, for each letter she says */
+var OPEN = { a: 1, o: .8, e: .62, i: .5, u: .42, y: .42, r: .34, l: .4, w: .22, h: .4, k: .34, g: .34, c: .3, n: .28, d: .28, t: .24, s: .18, z: .18, x: .2, j: .28, q: .25, f: .07, v: .07, m: 0, b: 0, p: 0 };
+var ROUND = { o: .8, u: 1, w: 1, q: .7 };
+
+window.SGGuide = function (canvas) {
+  var gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+  if (!gl) return null;
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s }
+  var p;
+  try { p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)) }
+  catch (e) { console.warn("Guide:", e.message); return null }
+  gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+  var a = gl.getAttribLocation(p, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  var loc = {}, U = function (n) { return n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(p, n)) };
+  var tex = {}, F = null, T = null, raf = 0, on = false, last = 0, speaking = false, quiet = 0;
+  var S = { open: 0, narrow: 0, lid: 0, brow: 0, yaw: 0, roll: 0, x: 0, y: 0, nod: 0, nodV: 0 }, seq = [], look = 0, lookAt = 0, blinkAt = 1.5, blinkT = -1, browT = 0, words = 0;
+
+  function load(f, then) {
+    if (tex[f]) return then(tex[f]);
+    var im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = function () {
+      var x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]) });
+      then(tex[f] = x);
+    };
+    im.src = IMG + f;
+  }
+  function draw() {
+    if (!T || !F) return;
+    var W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
+    var dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch }
+    gl.viewport(0, 0, cw, ch);
+    /* frame her like a video call: the face takes about a third of the picture */
+    var share = Math.min(.4, .36 * Math.max(1, H / W * .9)), vw = F.fw / share, vh = vw * H / W;
+    if (W > H) { vh = F.fw / .4; vw = vh * W / H }
+    var z = Math.min(1, .58 / vh, .96 / vw); vw *= z; vh *= z;
+    var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * .6, hy = (ey + F.chin * .6) / 2;
+    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw / 2)), y0 = Math.max(.006, Math.min(.594 - vh, hy - vh * .42));
+    gl.bindTexture(gl.TEXTURE_2D, T);
+    gl.uniform4f(U("view"), x0, y0, vw, vh); gl.uniform1f(U("px"), vw / cw);
+    gl.uniform3f(U("face"), F.cx, hy, F.fw); gl.uniform1f(U("chin"), F.chin * .6);
+    F.eyes.forEach(function (e, k) { gl.uniform4f(U("e" + (k + 1)), e[0], e[1], e[2] * .6, e[3] * .6); gl.uniform4f(U("e" + (k + 1) + "b"), e[4] * .6, e[5] * .6, 0, 0) });
+    gl.uniform4f(U("mo"), F.l[0], F.l[1] * .6, F.r[0], F.r[1] * .6); gl.uniform1f(U("lip"), F.lip * .6);
+    ["open", "narrow", "lid", "brow", "yaw", "roll"].forEach(function (n) { gl.uniform1f(U(n), S[n]) });
+    gl.uniform2f(U("sh"), S.x, S.y); gl.uniform1f(U("br"), S.br || 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function ease(k, to, speed, dt) { S[k] += (to - S[k]) * (1 - Math.exp(-dt * speed)) }
+  function tick(ms) {
+    raf = 0; var t = ms / 1000, dt = Math.min(t - last, .05); last = t;
+    /* mouth: follow the letters, rest in the gaps between sentences */
+    while (seq.length && seq[0].end < t) seq.shift();
+    var now = speaking && seq.length && seq[0].at <= t ? seq[0] : null;
+    ease("open", now ? now.o : 0, now ? 26 : 14, dt); ease("narrow", now ? now.r * .2 : 0, 16, dt);
+    /* eyes: a blink every few seconds, sometimes a double one */
+    if (blinkT < 0 && t > blinkAt) blinkT = t;
+    if (blinkT >= 0) { var b = t - blinkT; S.lid = b < .07 ? b / .07 : b < .1 ? 1 : Math.max(0, 1 - (b - .1) / .14); if (b > .24) { blinkT = -1; S.lid = 0; blinkAt = t + (Math.random() < .15 ? .12 : 2 + Math.random() * 3.4) } }
+    /* head: looks at you, glances a little to the side while thinking, nods on the longer words */
+    if (t > lookAt) { look = speaking ? (Math.random() * 2 - 1) * .8 : (Math.random() * 2 - 1) * .25; lookAt = t + 1.1 + Math.random() * 2 }
+    S.nodV += (-S.nod * 130 - S.nodV * 15) * dt; S.nod += S.nodV * dt;
+    var m = speaking ? 1 : .45;
+    ease("yaw", look + .12 * Math.sin(t * .9), 3.2, dt); ease("roll", (look * .02 + .016 * Math.sin(t * .83) + .008 * Math.sin(t * 2.1)) * m, 4, dt);
+    ease("x", (look * .028 + .012 * Math.sin(t * .61)) * m, 3, dt); ease("y", .01 * Math.sin(t * 1.05) * m + S.nod, 20, dt);
+    ease("brow", t < browT ? 1 : 0, 9, dt); S.br = .022 * Math.sin(t * 1.5);
+    draw(); go();
+  }
+  function go() { if (on && !raf && !document.hidden && !still.matches) raf = requestAnimationFrame(tick) }
+  document.addEventListener("visibilitychange", function () { last = performance.now() / 1000; go() });
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); on = false; canvas.classList.remove("ready") });
+
+  return {
+    set: function (name) { var face = FACES[name]; if (!face || face === F) return; canvas.classList.remove("ready"); F = face; load(face.f, function (x) { if (F !== face) return; T = x; draw(); canvas.classList.add("ready"); go() }) },
+    speak: function (yes) { speaking = !!yes; if (!yes) seq = []; else { browT = performance.now() / 1000 + .5 } },
+    /* called as each word starts: turn its letters into mouth shapes */
+    word: function (w, perLetter) {
+      if (still.matches) return;
+      var t = performance.now() / 1000, step = perLetter || .062, L = w.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/\d/g, "e");
+      seq = []; for (var k = 0; k < L.length; k++) { var c = L[k]; if (c === L[k - 1]) continue; var end = t + step; seq.push({ at: t, end: end, o: OPEN[c] === undefined ? .3 : OPEN[c], r: ROUND[c] || 0 }); t = end }
+      words++; if (L.length > 6 || words % 5 === 0) S.nodV += .55;
+      if (words % 9 === 0) browT = performance.now() / 1000 + .35;
+    },
+    run: function (yes) { on = !!yes; last = performance.now() / 1000; blinkAt = last + 1.2; draw(); go() },
+    pose: function (o) { for (var k in o) S[k] = o[k]; draw() }
+  };
+};
+})();

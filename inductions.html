@@ -111,26 +111,35 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 .frame .grow,.frame .sweep,.frame .pop,.frame .ride{animation:none}.frame .sweep{stroke-dashoffset:0}
 text{font-family:Archivo,system-ui,sans-serif}
 /* the guide: a real person who talks you through each session */
-.talk{width:min(900px,100%);display:flex;align-items:center;gap:clamp(12px,2.2vw,24px)}
-.host{position:relative;flex:none;margin:0;width:clamp(72px,11vw,132px);aspect-ratio:4/5}
-.host .win{position:absolute;inset:0;overflow:hidden;border-radius:22px;border:2px solid rgba(255,255,255,.14);background:var(--navy);transition:box-shadow .45s}
-.host.on .win{box-shadow:0 0 0 3px #D6206E,0 0 36px rgba(214,32,110,.55)}
-.hd{position:absolute;inset:-6%;transform-origin:50% 90%;will-change:transform}
-.hd i{position:absolute;inset:0;display:block;background-repeat:no-repeat}
-.hd .mo{inset:auto;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#3a1016 0%,#5b1a22 55%,rgba(91,26,34,0) 100%);transform-origin:50% 0;transform:scaleY(0);opacity:0}
-.hd .lid{inset:auto;border-radius:50%;transform-origin:50% 0;transform:scaleY(0);filter:blur(.4px)}
-.hd.blink .lid{transform:scaleY(1);transition:transform .07s ease-in}
-.hd:not(.blink) .lid{transition:transform .11s ease-out}
-.eq{position:absolute;left:50%;bottom:-11px;translate:-50% 0;display:flex;gap:3px;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#0d0b2b;border:1px solid rgba(255,255,255,.16);opacity:0;transition:opacity .3s}
-.host.on .eq{opacity:1}
+#player{display:block;padding:0;overflow:hidden}
+.call{height:100dvh;max-width:1480px;margin:auto;padding:16px;display:grid;gap:12px clamp(16px,2.4vw,34px);grid-template-columns:minmax(260px,38%) minmax(0,1fr);grid-template-rows:auto minmax(90px,1fr) auto auto;grid-template-areas:"host head" "host stage" "host talk" "host ctl"}
+.call .hlx{grid-area:head;width:auto;padding:8px 60px 0 0;align-items:center}
+.hlx span:empty{display:none}
+.call .hlx h3{font-size:clamp(22px,min(3.2vw,6vh),44px);line-height:1.08}
+.call .stage{grid-area:stage;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:20px}
+.call .card h2{font-size:clamp(28px,5vw,72px)}
+.call .talk{grid-area:talk}
+.call .ctl{grid-area:ctl;width:auto}
+.host{position:relative;margin:0;grid-area:host;min-height:0;border-radius:28px;overflow:hidden;background:var(--navy) center 20%/cover no-repeat;transition:box-shadow .45s}
+.host.on{box-shadow:0 0 0 3px #D6206E}
+.host canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.host canvas.ready{opacity:1}
+.who{position:absolute;left:14px;bottom:14px;z-index:1;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(10,9,32,.78);color:#fff;font-size:15px;font-weight:650}
+.eq{display:flex;gap:3px;align-items:center;height:16px}
+.talk .sub{width:auto;min-height:2.7em;margin:0;text-align:left;font-size:clamp(18px,min(2.1vw,4vh),29px);line-height:1.35}
+.sub span{color:#A7A3D0;transition:color .12s}.sub .said{color:#fff}
+.reply{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.reply button{min-height:42px;padding:0 16px;border-radius:21px 21px 4px 21px;border:0;background:#26235c;color:#fff;font-weight:650;font-size:15px}.reply button:hover{background:#34306E}
+/* her question takes the place of the scene, so it feels like she is asking you */
+.call .check{grid-area:stage/stage/talk/talk;width:auto;align-self:center;max-height:100%;overflow:auto;padding:clamp(16px,2.6vw,30px);z-index:4}
+.call.ask .stage,.call.ask .talk{visibility:hidden}
+@media(max-width:820px),(max-aspect-ratio:1/1){.call{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,42fr) auto minmax(90px,30fr) auto auto;grid-template-areas:"host" "head" "stage" "talk" "ctl";gap:10px;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+.call .hlx{padding:0}.host{border-radius:22px}.talk .sub{font-size:18px;min-height:4.05em}.call .ctl .ic{width:42px;height:42px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.call{gap:8px 18px;padding:10px 14px}.reply button{min-height:36px}.call .ic{width:40px;height:40px}}
 .eq b{width:3px;height:3px;border-radius:2px;background:#8ED1FC}
 .host.on .eq b{animation:eq .8s ease-in-out infinite}
 .eq b:nth-child(2){animation-delay:-.15s}.eq b:nth-child(3){animation-delay:-.4s}.eq b:nth-child(4){animation-delay:-.25s}.eq b:nth-child(5){animation-delay:-.55s}
 @keyframes eq{0%,100%{height:3px}50%{height:13px}}
-@keyframes breathe{50%{scale:1.015}}
-.tk{flex:1;min-width:0}
-.who{display:block;margin-bottom:4px;font-size:clamp(12px,1.4vw,14px);font-weight:600;color:var(--sky)}
-.talk .sub{width:auto;text-align:left;min-height:2.6em;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -150,9 +159,11 @@ text{font-family:Archivo,system-ui,sans-serif}
 
 <section id="player" hidden aria-label="Induction session">
 <button class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<div class="hlx" aria-live="polite"><span id="hlN"></span><h3 id="hlT"></h3></div>
+<div class="call" id="call">
+<figure class="host" id="host"><canvas id="face" aria-hidden="true"></canvas><figcaption class="who"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="who"></span></figcaption></figure>
+<div class="hlx"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
-<div class="talk"><figure class="host" id="host" aria-hidden="true"><div class="win"><div class="hd" id="hd"><i class="base"></i><i class="mo"></i><i class="jaw"></i><i class="lid"></i><i class="lid"></i></div></div><i class="eq"><b></b><b></b><b></b><b></b><b></b></i></figure><div class="tk"><span class="who" id="who"></span><p class="sub" id="sub" aria-live="polite"></p></div></div>
+<div class="talk"><p class="sub" id="sub" aria-live="polite"></p><div class="reply"><button type="button" id="rep">Say that again</button><button type="button" id="ok">Got it, go on</button></div></div>
 <div class="ctl">
 <button class="ic" id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="ic" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" id="ppI"><path d="M9 6v12M15 6v12"/></svg></button>
@@ -161,14 +172,16 @@ text{font-family:Archivo,system-ui,sans-serif}
 <button class="ic" id="vo" aria-label="Voice-over on" aria-pressed="true"><svg viewBox="0 0 24 24" id="voI"></svg></button>
 </div>
 <div class="check" id="check" hidden>
-<small style="color:var(--sky)">What would you do?</small>
+<small style="color:var(--sky);font-size:15px">What would you do?</small>
 <h3 id="q"></h3>
 <p class="ans" id="a" hidden></p>
-<div class="row"><button class="btn" id="show">Show the answer</button><button class="btn main" id="go">Next session</button></div>
+<div class="row"><button class="btn" id="show">Tell me the answer</button><button class="btn main" id="go">Next session</button></div>
+</div>
 </div>
 </section>
 
 <script src="signs.js?v=2"></script>
+<script src="guide.js?v=1"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -402,79 +415,72 @@ function pick(){if(!syn)return null;const vs=syn.getVoices().filter(v=>/^en/i.te
  return vs.find(v=>!male.test(v.name))||vs[0]||null}
 if(syn){vv=pick();syn.onvoiceschanged=()=>{vv=pick()}}
 const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSL\b/g,'S L').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
-function say(text,done){if(!voice||!syn){done&&done();return}syn.cancel();const u=new SpeechSynthesisUtterance(spoken(text));if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1.06;u.pitch=1.08;u.onstart=()=>talk(true);u.onboundary=e=>{if(e.name==='word'||e.name===undefined)nod()};u.onend=u.onerror=()=>{talk(false);done&&done()};syn.speak(u)}
-function hush(){bt++;if(syn)syn.cancel();talk(false)}
+/* she speaks `text`, after an optional spoken-only lead-in ("Next.", "Sure, once more."). When spans are given, each word lights up as she says it. */
+let cu=null,pace=0;
+const words=s=>s.match(/11:30 PM\S*|\S+/g)||[];
+function say(text,done,lead='',spans=null){
+ if(!voice||!syn){done&&done();return}
+ syn.cancel();clearInterval(pace);
+ const parts=words(text).map(spoken),from=[];let full=lead?lead+' ':'';const skip=full.length;
+ parts.forEach(p=>{from.push(full.length);full+=p+' '});
+ const u=cu=new SpeechSynthesisUtterance(full.trim());if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1;u.pitch=1.04;
+ let heard=false,n=-1;
+ const reach=c=>{if(!spans||c<skip)return;let k=n;while(k+1<from.length&&from[k+1]<=c)k++;for(;n<k;)spans[++n]&&spans[n].classList.add('said')};
+ u.onstart=()=>{if(cu!==u)return;talk(true);
+  /* some voices never report their words: after a moment, keep time by the length of each word instead */
+  const all=full.trim().split(' ');let w=0,c=0,wait=0;const t0=Date.now();
+  pace=setInterval(()=>{if(cu!==u||heard||w>=all.length){clearInterval(pace);return}if(Date.now()-t0<450||Date.now()<wait)return;
+   const x=all[w];if(guide)guide.word(x);reach(c);c+=x.length+1;w++;wait=Date.now()+150+x.length*52+(/[.!?]$/.test(x)?380:/,$/.test(x)?180:0)},30)};
+ u.onboundary=e=>{if(cu!==u||e.name==='sentence')return;heard=true;const x=(/^\S+/.exec(full.slice(e.charIndex))||[''])[0];if(guide)guide.word(x);reach(e.charIndex)};
+ u.onend=u.onerror=()=>{if(cu!==u)return;clearInterval(pace);talk(false);if(spans)spans.forEach(s=>s.classList.add('said'));done&&done()};
+ syn.speak(u)}
+function hush(){bt++;cu=null;clearInterval(pace);if(syn)syn.cancel();talk(false)}
+/* put a line on screen, one span per word */
+function caption(text,read){const p=$('sub');p.classList.remove('in');void p.offsetWidth;p.textContent='';const out=words(text).map((w,k)=>{const s=document.createElement('span');s.textContent=w;if(read)s.className='said';if(k)p.append(' ');p.append(s);return s});p.classList.add('in');return out}
 /* the guide for each group: real people from the BRIX Agency stock portraits (Figma Community) */
 const IMG='https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/';
-/* face map of each photo, as fractions of the 1600 x 960 image: face centre x, eye height and the two eye x's, mouth, chin, face width */
-const HOSTS=[
- {f:'figx-9.jpg',r:'Transport policy',cx:.52,ey:.233,ex:[.483,.563],mx:.52,my:.321,cy:.396,fw:.13},
- {f:'figx-1.jpg',r:'SMART app',cx:.606,ey:.257,ex:[.572,.641],mx:.606,my:.357,cy:.439,fw:.136},
- {f:'figx-6.jpg',r:'SPOCs',cx:.566,ey:.266,ex:[.534,.601],mx:.565,my:.374,cy:.45,fw:.122}];
-let G=HOSTS[0],speaking=false,env=0,raf=0,blinkT=0;
-const still=matchMedia('(prefers-reduced-motion: reduce)');
-function talk(on){speaking=!!on;const h=$('host');if(h)h.classList.toggle('on',speaking);if(speaking)env=Math.max(env,.7)}
-function nod(){env=1}
-/* lay the photo out so the face fills the frame, then place the mouth, jaw and eyelids on it */
-function frame(){const hd=$('hd');if(!hd)return;const W=hd.clientWidth,H=hd.clientHeight;if(!W)return;
- const Wd=W*.46/G.fw,Hd=Wd*.6,fy=(G.ey+G.my)/2,px=W*.5-G.cx*Wd,py=H*.47-fy*Hd,P=(x,y)=>[px+x*Wd,py+y*Hd];
- const url=`url("${IMG+G.f}")`,size=`${Wd}px ${Hd}px`,pos=`${px}px ${py}px`;
- const [base,mo,jaw,l1,l2]=hd.children;
- [base,jaw].forEach(e=>{e.style.backgroundImage=url;e.style.backgroundSize=size;e.style.backgroundPosition=pos});
- const [mX,mY]=P(G.mx,G.my),[,cY]=P(G.mx,G.cy),mw=G.fw*Wd*.42;
- Object.assign(mo.style,{left:mX-mw/2+'px',top:mY-mw*.06+'px',width:mw+'px',height:mw*.42+'px'});
- const jy=mY+(cY-mY)*.5,rx=mw*1.05,ry=(cY-mY)*.85;
- jaw.style.webkitMaskImage=jaw.style.maskImage=`radial-gradient(${rx}px ${ry}px at ${mX}px ${jy}px,#000 62%,transparent 100%)`;
- const lw=G.fw*Wd*.2,lh=lw*.62;
- [[l1,G.ex[0]],[l2,G.ex[1]]].forEach(([l,x])=>{const [X,Y]=P(x,G.ey);Object.assign(l.style,{left:X-lw/2+'px',top:Y-lh*.7+'px',width:lw+'px',height:lh+'px',background:G.skin||'#c99a80'})});
- frame.u=W/132}
-/* eyelid colour: the skin just above each eye, read from the photo */
-function skin(){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=1600;c.height=960;const x=c.getContext('2d');x.drawImage(im,0,0,1600,960);
- const d=x.getImageData(Math.round(((G.ex[0]+G.ex[1])/2)*1600)-4,Math.round((G.ey-.022)*960)-4,8,8).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;
- G.skin=`rgb(${r/n|0},${g/n|0},${b/n|0})`;frame()}catch(e){}};im.src=IMG+G.f}
-function blink(){clearTimeout(blinkT);const hd=$('hd');if(!hd||$('player').hidden||still.matches){blinkT=setTimeout(blink,4000);return}
- hd.classList.add('blink');setTimeout(()=>hd.classList.remove('blink'),120);blinkT=setTimeout(blink,2200+Math.random()*3800)}
-/* every frame: breathing sway, livelier head motion while talking, and the jaw opening with each syllable */
-function live(t){raf=requestAnimationFrame(live);const hd=$('hd');if(!hd||$('player').hidden)return;
- const u=frame.u||1,s=t/1000;
- if(speaking){env=Math.max(env*.965,.35)}else env*=.85;
- const syl=Math.abs(Math.sin(s*15.5))*.7+Math.abs(Math.sin(s*9.3+1.3))*.3,open=still.matches?0:env*syl;
- const rot=still.matches?0:.7*Math.sin(s*.7)+(speaking?.9*Math.sin(s*2.1)+.5*Math.sin(s*3.7):0),ty=still.matches?0:1.2*u*Math.sin(s*.9)+(speaking?-1.2*u*env*Math.abs(Math.sin(s*1.9)):0);
- hd.style.transform=`translateY(${ty}px) rotate(${rot}deg) scale(${1+.012*Math.sin(s*.45)})`;
- const [,mo,jaw]=hd.children;jaw.style.transform=`translateY(${open*3.2*u}px)`;mo.style.opacity=Math.min(1,open*1.6);mo.style.transform=`scaleY(${.25+open})`}
-function setHost(i){const k=Math.max(0,TR.findIndex(g=>g.r.includes(i)));G=HOSTS[k];$('who').textContent='Your guide · '+G.r;frame();requestAnimationFrame(frame);if(!G.skin)skin();if(!raf)raf=requestAnimationFrame(live);blink()}
-addEventListener('resize',()=>frame());
-function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*360+1100):DUR}
-function speakBeat(){const my=++bt;sDone=!voice;if(!voice)return;say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},280)})}
-function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1)}
+const HOSTS=[{k:'policy',f:'figx-9.jpg',to:'the transport policy'},{k:'app',f:'figx-1.jpg',to:'the SMART app'},{k:'spoc',f:'figx-6.jpg',to:'the SPOC tools'}];
+/* the talking face lives in guide.js; without it her photo is still shown */
+let guide=null,G=HOSTS[0],line=[];
+function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
+function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
+ if(!guide&&window.SGGuide)guide=SGGuide($('face'));
+ if(guide){guide.set(G.k);guide.run(true)}else $('host').style.backgroundImage=`url("${IMG+G.f}")`}
+const LEAD=['','Next.','Also:','And one last thing.'];
+function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400+1100):DUR}
+function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},450)},lead,line)}
+function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1,LEAD[beat+1])}
 function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>';$('vo').setAttribute('aria-pressed',voice);$('vo').setAttribute('aria-label',voice?'Turn voice-over off':'Turn voice-over on')}
-function open(i){
- lastFocus=document.activeElement;cur=i;beat=-1;
+function open(i,more){
+ if($('player').hidden)lastFocus=document.activeElement;cur=i;beat=-1;$('call').classList.remove('ask');$('hlN').textContent='';$('hlT').textContent=S[i].t;
  $('player').hidden=false;document.body.style.overflow='hidden';
  $('scene').innerHTML=svg(i);setHost(i);$('cNum').textContent=lbl(i);$('cTitle').textContent=S[i].t;
  $('seg').innerHTML=LES[i].map(()=>'<i><b></b></i>').join('');
  $('check').hidden=true;$('a').hidden=true;$('sub').textContent='';
  const st=$('stage');st.className='stage';void st.offsetWidth;
  if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
- setPlay(true);clearTimeout(timer);hush();say(`Session ${i+1}. ${S[i].t}.`);
- timer=setTimeout(()=>{st.classList.add('open');timer=setTimeout(()=>{st.classList.add('rolling');go(0)},850)},80);
+ setPlay(true);clearTimeout(timer);hush();
+ /* she says hello first, and starts once she has finished; if the voice never answers, start anyway */
+ const my=bt,hi=more?`Great, let's keep going. This one is: ${S[i].t}.`:`Hello! I'm your guide to ${G.to}. Let's go through this one together: ${S[i].t}.`,start=()=>{if(my===bt&&beat<0)go(0)};
+ setTimeout(()=>st.classList.add('open'),80);
+ line=caption(hi,!voice);if(voice)say(hi,start,'',line);timer=setTimeout(start,voice?10000:2600);
  $('pp').focus();
 }
-function go(b){
+function go(b,lead=''){
  clearTimeout(timer);const n=LES[cur].length;
  if(b>=n){end();return}
- beat=Math.max(0,b);$('check').hidden=true;
+ beat=Math.max(0,b);$('check').hidden=true;$('call').classList.remove('ask');
  $('stage').classList.add('open','rolling');
  document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
- const sub=$('sub');sub.classList.remove('in');void sub.offsetWidth;sub.textContent=LES[cur][beat];sub.classList.add('in');
+ line=caption(LES[cur][beat],!voice||!playing);
  const hx=document.querySelector('.hlx');hx.classList.remove('in');void hx.offsetWidth;$('hlN').textContent=String(beat+1).padStart(2,'0')+' / '+String(LES[cur].length).padStart(2,'0');$('hlT').innerHTML=(HL[cur]||[])[beat]||'';hx.classList.add('in');
  left=est(LES[cur][beat]);
  [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',left+'ms')});
- if(playing){arm();speakBeat()}else{hush();$('seg').children[beat].classList.add('paused')}
+ if(playing){arm();speakBeat(lead)}else{hush();$('seg').children[beat].classList.add('paused')}
 }
 function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeout(()=>{tDone=true;next()},left)}
 function end(){
- hush();say(QA[cur][0]);
+ hush();$('call').classList.add('ask');$('hlN').textContent='';$('hlT').textContent='Your turn';say(QA[cur][0],null,'Now a question for you.');
  [...$('seg').children].forEach(e=>e.className='done');
  if(!done.includes(cur)){done.push(cur);save();list()}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
@@ -490,7 +496,7 @@ function toggle(){
  if(playing){clearTimeout(timer);left=Math.max(0,left-(Date.now()-started));setPlay(false);hush()}else{setPlay(true);arm();speakBeat()}
 }
 function close(){
- clearTimeout(timer);hush();$('player').hidden=true;document.body.style.overflow='';
+ clearTimeout(timer);hush();if(guide)guide.run(false);$('player').hidden=true;document.body.style.overflow='';
  history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.();
 }
 /* choose your role: show one set of sessions, remembered on this device */
@@ -505,9 +511,10 @@ $('playAll').onclick=()=>open(TR[+ROLE].r[0]);
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
-$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1])};
-if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();sDone=true;next()}else if(playing&&beat>=0&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
-$('go').onclick=()=>{const n=nxt(cur);n!=null?open(n):close()};
+$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1],null,'Here is the answer.')};
+$('rep').onclick=()=>{setPlay(true);go(beat,'Sure, once more.')};$('ok').onclick=()=>{setPlay(true);go(beat+1,LEAD[beat+1])};
+if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();line.forEach(s=>s.classList.add('said'));if(beat<0)go(0);else{sDone=true;next()}}else if(playing&&beat>=0&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
+$('go').onclick=()=>{const n=nxt(cur);n!=null?open(n,true):close()};
 addEventListener('keydown',e=>{if($('player').hidden)return;
  if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(beat+1);else if(e.key==='ArrowLeft')go(beat-1);
  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
@@ -516,5 +523,6 @@ addEventListener('hashchange',route);
 list();route();
 }
 </script>
+<script type="module" src="motion.js?v=1"></script>
 </body>
 </html>
