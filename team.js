@@ -126,23 +126,51 @@ q("#rF").onchange=function(){var f=this.files[0];this.value="";q("#rAtt").classL
   if(f.size>8*1048576)return say(q("#rE"),"Files must be under 8 MB.");
   say(q("#rE"),"Sending "+f.name+"…",true);
   toData(f).then(function(d){return post({data:d,name:f.name,text:q("#rx").value.trim()})})};
-/* voice notes */
-var rec=null,chunks=[],t0=0,tick=null;
-q("#rMic").onclick=function(){var b=this;
-  if(rec&&rec.state==="recording"){rec.stop();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder)return say(q("#rE"),"This browser cannot record voice notes.");
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-    chunks=[];rec=new MediaRecorder(s);rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-    rec.onstop=function(){s.getTracks().forEach(function(t){t.stop()});clearInterval(tick);b.classList.remove("rec");q("#rT").classList.add("hide");q("#rx").classList.remove("hide");
-      var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});if(blob.size<1500)return;
-      toData(blob).then(function(d){return post({data:d,name:"voice-note."+((rec.mimeType||"").indexOf("mp4")>-1?"m4a":"webm")})})};
-    rec.start();t0=Date.now();b.classList.add("rec");b.setAttribute("aria-label","Stop and send the voice note");q("#rx").classList.add("hide");q("#rT").classList.remove("hide");
-    tick=setInterval(function(){var s2=Math.floor((Date.now()-t0)/1000);q("#rT").textContent="● "+Math.floor(s2/60)+":"+String(s2%60).padStart(2,"0");if(s2>=120)rec.stop()},250);
-  }).catch(function(){say(q("#rE"),"Allow the microphone to record a voice note.")})};
+/* voice notes: tap the mic to record, then send or cancel; up to 2 minutes */
+var rec=null,chunks=[],t0=0,tick=null,mStream=null,mCtx=null,mRaf=0,cancelled=false;
+function pickType(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return"";var l=["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"];for(var i=0;i<l.length;i++)if(MediaRecorder.isTypeSupported(l[i]))return l[i];return""}
+var rv=document.createElement("div");rv.className="rv hide";rv.id="rV";
+rv.innerHTML='<button class="ib rx" id="rX" type="button" aria-label="Cancel the voice note"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button><span class="rd" aria-hidden="true"></span><canvas id="rW" width="320" height="40" aria-hidden="true"></canvas><span class="rt" id="rT2">0:00</span>';
+q("#t-room .cmp").insertBefore(rv,q("#rMic"));
+var rcss=document.createElement("style");rcss.textContent="#t-room .rv{flex:1 1 200px;display:flex;align-items:center;gap:10px;min-width:0}#t-room .rv.hide{display:none}#t-room .rv canvas{flex:1;min-width:60px;height:40px}#t-room .rv .rd{width:10px;height:10px;border-radius:50%;background:#FF3B30;animation:rpulse 1.2s infinite}#t-room .rv .rt{font:600 14px/1 system-ui;color:var(--ink);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}#t-room .cmp .ib.rx{background:rgba(255,59,48,.16);color:#FF6B5E}#t-room .cmp.recording #rx,#t-room .cmp.recording #rPl{display:none}@media (prefers-reduced-motion:reduce){#t-room .rv .rd{animation:none}}";document.head.appendChild(rcss);
+function micUI(on){var m=q("#rMic");q("#t-room .cmp").classList.toggle("recording",on);rv.classList.toggle("hide",!on);m.classList.toggle("rec",false);
+  m.classList.toggle("snd",on);m.setAttribute("aria-label",on?"Send the voice note":"Record a voice note");
+  m.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>':'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+  q("#rs").classList.toggle("hide",on)}
+function wave(st){try{mCtx=new(window.AudioContext||window.webkitAudioContext)();var an=mCtx.createAnalyser();an.fftSize=256;mCtx.createMediaStreamSource(st).connect(an);
+  var cv=q("#rW"),g=cv.getContext("2d"),buf=new Uint8Array(an.frequencyBinCount),hist=[];
+  (function draw(){mRaf=requestAnimationFrame(draw);an.getByteTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;s+=v*v}hist.push(Math.min(1,Math.sqrt(s/buf.length)*4));
+    var n=Math.floor(cv.width/5);if(hist.length>n)hist.shift();g.clearRect(0,0,cv.width,cv.height);g.fillStyle=getComputedStyle(cv).color||"#F7F6FB";
+    hist.forEach(function(lv,i){var h=Math.max(3,lv*cv.height);g.globalAlpha=.45+.55*lv;g.fillRect(cv.width-(hist.length-i)*5,(cv.height-h)/2,3,h)})})()}catch(e){}}
+function stopMic(){cancelAnimationFrame(mRaf);clearInterval(tick);if(mStream)mStream.getTracks().forEach(function(t){t.stop()});mStream=null;if(mCtx&&mCtx.close)mCtx.close().catch(function(){});mCtx=null;micUI(false)}
+function finish(cancel){cancelled=!!cancel;if(rec&&rec.state!=="inactive"){try{rec.stop()}catch(e){stopMic()}}else stopMic()}
+q("#rX").onclick=function(){finish(true);say(q("#rE"),"Voice note cancelled.",true);setTimeout(function(){if(q("#rE").textContent==="Voice note cancelled.")say(q("#rE"),"")},2000)};
+q("#rMic").onclick=function(){
+  if(rec&&rec.state==="recording"){finish(false);return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return say(q("#rE"),"This browser can't record voice notes. Try Chrome, Edge or Safari.");
+  say(q("#rE"),"");
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
+    mStream=s;chunks=[];cancelled=false;var type=pickType();
+    try{rec=type?new MediaRecorder(s,{mimeType:type,audioBitsPerSecond:48000}):new MediaRecorder(s)}catch(e){rec=new MediaRecorder(s)}
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onerror=function(){say(q("#rE"),"Recording stopped because of a microphone problem.");stopMic()};
+    rec.onstop=function(){var mt=rec.mimeType||type||"audio/webm",secs=(Date.now()-t0)/1000;stopMic();
+      if(cancelled)return;
+      if(secs<1){say(q("#rE"),"Hold on a little longer: voice notes need at least 1 second.");return}
+      var blob=new Blob(chunks,{type:mt.split(";")[0]});if(!blob.size)return say(q("#rE"),"Nothing was recorded. Check your microphone.");
+      if(blob.size>8*1048576)return say(q("#rE"),"That voice note is too long to send.");
+      say(q("#rE"),"Sending voice note…",true);
+      toData(blob).then(function(d){return post({data:d,name:"voice-note."+(mt.indexOf("mp4")>-1?"m4a":mt.indexOf("ogg")>-1?"ogg":"webm")},q("#rMic"))}).then(function(){if(q("#rE").textContent==="Sending voice note…")say(q("#rE"),"")})};
+    rec.start(250);t0=Date.now();micUI(true);wave(s);
+    tick=setInterval(function(){var s2=Math.floor((Date.now()-t0)/1000),left=120-s2;q("#rT2").textContent=Math.floor(s2/60)+":"+String(s2%60).padStart(2,"0");
+      if(left<=10&&left>0)q("#rT2").textContent+=" · "+left+"s left";if(s2>=120)finish(false)},250);
+  }).catch(function(e){stopMic();say(q("#rE"),e&&e.name==="NotAllowedError"?"Allow the microphone for this site to record a voice note.":e&&e.name==="NotFoundError"?"No microphone was found on this device.":"The microphone couldn't start. Close other apps that use it and try again.")})};
+/* leaving the room or signing out stops a recording without sending it */
+document.addEventListener("visibilitychange",function(){if(document.hidden&&rec&&rec.state==="recording")finish(false)});
 
 var oTab=window.tab;
 window.tab=function(t){
-  clearInterval(rPoll);inRoom=t==="room";q("#t-room").classList.toggle("hide",!inRoom);
+  clearInterval(rPoll);if(t!=="room"&&rec&&rec.state==="recording")finish(true);inRoom=t==="room";q("#t-room").classList.toggle("hide",!inRoom);
   if(!inRoom)return oTab(t);
   clearInterval(poll);
   document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="room")});
