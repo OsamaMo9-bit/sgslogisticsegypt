@@ -60,18 +60,18 @@ function burst(el,ev){
 function layers(){var l=mk("tfx-l",document.documentElement);C.forEach(function(c){var i=document.createElement("i");i.style.background=c==="#0F0E2D"?"radial-gradient(120% 90% at 50% 100%,#221F55,#0F0E2D)":c;l.appendChild(i)});return l}
 function leave(a,ev){
  var p=center(a),x=ev&&ev.clientX?ev.clientX:p[0],y=ev&&ev.clientY?ev.clientY:p[1],R=far(x,y),l=layers(),done=false;
- [].forEach.call(l.children,function(i,k){i.animate([{clipPath:circ(x,y,"0px")},{clipPath:circ(x,y,R)}],{duration:520,delay:k*90,easing:EASE,fill:"both"})});
+ [].forEach.call(l.children,function(i,k){i.animate([{clipPath:circ(x,y,"0px")},{clipPath:circ(x,y,R)}],{duration:230,delay:k*35,easing:EASE,fill:"both"})});
  try{sessionStorage.setItem(KEY,JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(e){}
  function go(){if(done)return;done=true;location.href=a.href}
- setTimeout(go,520+2*90+20);
+ setTimeout(go,230);
 }
 function arrive(){
  var s=null;try{s=JSON.parse(sessionStorage.getItem(KEY)||"null");sessionStorage.removeItem(KEY)}catch(e){}
  if(!s||Date.now()-s.t>6000||still())return;
  var l=layers(),x=s.x*innerWidth,y=s.y*innerHeight,R=far(x,y),k=0,ch=[].slice.call(l.children).reverse();
  /* navy first, then violet, then magenta, each peeling back into the tap point */
- ch.forEach(function(i){i.animate([{clipPath:circ(x,y,R)},{clipPath:circ(x,y,"0px")}],{duration:620,delay:120+k*90,easing:EASE,fill:"both"});k++});
- setTimeout(function(){l.remove()},120+3*90+640);
+ ch.forEach(function(i){i.animate([{clipPath:circ(x,y,R)},{clipPath:circ(x,y,"0px")}],{duration:320,delay:20+k*45,easing:EASE,fill:"both"});k++});
+ setTimeout(function(){l.remove()},20+3*45+340);
 }
 addEventListener("pageshow",function(e){if(e.persisted)[].forEach.call(document.querySelectorAll(".tfx-l"),function(n){n.remove()})});
 

@@ -13,7 +13,7 @@ var SX=[{p:0,v:0},{p:.32,v:-.24},{p:.64,v:.24},{p:1,v:0}],SY=[{p:0,v:.97},{p:.32
 var cam={lon:31,lat:27.6,z:1.08,ox:.5,oy:.5,pr:0};
 var lens=ROADS.map(function(r){var c=[0];for(var i=1;i<r.length;i++)c.push(c[i-1]+Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]));return c});
 function along(ri,t){var r=ROADS[ri],c=lens[ri],d=t*c[c.length-1];for(var i=1;i<c.length;i++){if(d<=c[i]){var u=(d-c[i-1])/(c[i]-c[i-1]);return[r[i-1][0]+(r[i][0]-r[i-1][0])*u,r[i-1][1]+(r[i][1]-r[i-1][1])*u]}}return r[r.length-1]}
-function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);base=Math.min(H*.72/9.8,W*.9/10.8);stars=[];for(var i=0;i<150;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.2+.3,Math.random()*.5+.2])}
+function size(){DPR=1;W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);base=Math.min(H*.72/9.8,W*.9/10.8);stars=[];for(var i=0;i<150;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.2+.3,Math.random()*.5+.2])}
 size();addEventListener('resize',size);
 var S=1;
 function P(lo,la){return[(lo-cam.lon)*K*S+cam.ox*W,-(la-cam.lat)*S+cam.oy*H]}
@@ -40,7 +40,8 @@ function draw(){
  for(var n=0;n<CITIES.length;n++){var ct=CITIES[n],cp=P(ct[1],ct[2]);var pr=(TW*.6+n*.4)%1;cx.strokeStyle='rgba(255,210,122,'+(1-pr)*.8+')';cx.lineWidth=1.5;cx.beginPath();cx.arc(cp[0],cp[1],(5+pr*16)*sz,0,6.283);cx.stroke();cx.fillStyle='#ffd27a';cx.shadowColor='#ffd27a';cx.shadowBlur=12;cx.beginPath();cx.arc(cp[0],cp[1],4*sz,0,6.283);cx.fill();cx.shadowBlur=0;
   cx.font='600 '+Math.round(clamp(12*sz,12,20))+'px Inter,system-ui,sans-serif';cx.fillStyle='#f3f6ff';cx.textAlign='left';cx.fillText(ct[0],cp[0]+9*sz,cp[1]+4)}
 }
-function frame(now){requestAnimationFrame(frame);if(document.hidden)return;var dt=Math.min(.05,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
+/* a faint moving backdrop: 15 pictures a second is enough, and saves the phone's battery */
+function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<62)return;var dt=Math.min(.1,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
  var ms=document.documentElement.scrollHeight-innerHeight,pT=ms>0?clamp(scrollY/ms,0,1):0;cam.pr+=(pT-cam.pr)*Math.min(1,dt*4.5);
  var side=clamp(W/1200,.3,1),tl,tt,tz,tx,ty;
  if(false){tl=30.58;tt=30.62;tz=5.2;tx=.5;ty=.46}else{tl=31;tt=27.6;tz=1.08;tx=.5;ty=.5}

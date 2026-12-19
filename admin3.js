@@ -73,10 +73,10 @@ window.tab=function(t){
 function paintTabs(){qa("#tb button").forEach(function(b){b.classList.toggle("hide",!canTab(b.dataset.t))})}
 function first(){var b=qa("#tb button").filter(function(x){return canTab(x.dataset.t)})[0];return b?b.dataset.t:"set"}
 /* admin.html asks this right after sign in */
-window.firstTab=function(){base=null;paintTabs();paintRep();pulse();if(me&&me.starting){setTimeout(function(){say(q("#sM"),"Choose your own PIN now. Your starting PIN stops working 8 hours after it was given.")},300);return"set"}return first()};
+window.firstTab=function(){base=marks=null;paintTabs();paintRep();pulse();if(me&&me.starting){setTimeout(function(){say(q("#sM"),"Choose your own PIN now. Your starting PIN stops working 8 hours after it was given.")},300);return"set"}return first()};
 
 /* ================= alarm: one small check every 5 seconds ================= */
-var base=null,box=document.createElement("div"),title=document.title,unread=0,siren=0;box.className="al3";box.setAttribute("aria-live","assertive");document.body.appendChild(box);
+var base=null,marks=null,box=document.createElement("div"),title=document.title,unread=0,siren=0;box.className="al3";box.setAttribute("aria-live","assertive");document.body.appendChild(box);
 function banner(cls,h,p,go){var d=document.createElement("div");d.className=cls;d.innerHTML="<b></b><p></p><div class=\"rw\"><button type=\"button\">Open</button><button type=\"button\" class=\"x\" aria-label=\"Dismiss\">&times;</button></div>";q("b",d).textContent=h;q("p",d).textContent=p;
   var end=function(){d.remove();if(cls==="sos"&&!q(".sos",box)){clearInterval(siren);siren=0}};qa("button",d)[0].onclick=function(){end();go()};qa("button",d)[1].onclick=end;
   while(box.children.length>3){var o=q(":scope>div:not(.sos)",box);if(!o)break;o.remove()}box.appendChild(d);if(cls!=="sos")setTimeout(end,12000)}
@@ -88,6 +88,9 @@ function pulse(){if(!window.cr)return;
     if(!window.me)return;
     if(JSON.stringify(r.access)!==JSON.stringify(me.access||null)||r.level!==me.level){me.access=r.access;me.level=r.level;paintTabs();paintRep();if(now&&!canTab(now))tab(first())}
     var n=q("#txN");n.textContent=r.tix>99?"99+":r.tix;n.classList.toggle("hide",!r.tix);
+    /* tell the room, the chat and the call watcher only when there is something new */
+    var nr=marks&&r.mr!==marks.mr&&can("room"),nc=marks&&r.mc!==marks.mc&&can("chat");marks={mr:r.mr,mc:r.mc};
+    if(nr||nc){document.dispatchEvent(new CustomEvent("sgs-new",{detail:{room:!!nr,chat:!!nc}}));if(nc&&now==="chat"){loadThreads();if(window.th)loadThread(true)}}
     var c=r.chat||{row:0},m=r.room||{row:0},s=r.sos||{row:0};
     if(!base){base={c:c.row,m:m.row,s:s.row};return}
     if(s.row>base.s){base.s=s.row;mark();SN.sos();clearInterval(siren);var k=0;siren=setInterval(function(){if(++k>30){clearInterval(siren);siren=0;return}SN.sos()},2200);banner("sos","SOS: "+(s.name||s.thread),"Needs help now. Call them.",function(){can("chat")?openChat(s.thread,s.name):tab("room")});base.c=Math.max(base.c,c.row);base.m=Math.max(base.m,m.row);return}

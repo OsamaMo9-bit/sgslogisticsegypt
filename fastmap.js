@@ -10,7 +10,6 @@ var LIB="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl",STYLE=
 var job=null,gl=null,off=false,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Google ---------- */
-["https://www.google.com","https://maps.gstatic.com","https://maps.googleapis.com"].forEach(function(h){var l=document.createElement("link");l.rel="preconnect";l.href=h;document.head.appendChild(l)});
 function google(ll,z,pin){return"https://www.google.com/maps?"+(pin?"q=":"ll=")+ll[0]+","+ll[1]+"&z="+z+"&hl=en&output=embed"}
 function team(ll,z){return TEAM+(ll?"&ll="+ll[0]+","+ll[1]+"&z="+z:"")}
 function frame(el,url,title){var f=el.querySelector("iframe.gm");if(f&&f.getAttribute("data-u")===url)return f;

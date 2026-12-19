@@ -49,7 +49,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
    graded the same way so they sit together: a navy tint, a magenta glow from the left, a sky-blue edge on the right */
 var PX="https://images.pexels.com/photos/",
 PIC={
-start:{f:"img/13.jpg",p:"50% 30%",a:"A smiling colleague in a bright office"},
+start:{f:"img/13-s.webp",p:"50% 30%",a:"A smiling colleague in a bright office"},
 faq:{x:8154423,p:"62% 22%",a:"A colleague reading a policy booklet in a bright office"},
 quiz:{x:8938637,p:"60% 45%",a:"A colleague working through questions on a laptop"},
 fb:{x:7582648,p:"50% 12%",a:"Two colleagues writing notes together at a table"},

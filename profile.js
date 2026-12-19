@@ -104,7 +104,7 @@ function fill(){
 }
 function loadPF(){
   if(!cr)return;
-  api("profileGet",[who()]).then(function(r){PF=r;fill();mapUp()}).catch(function(){});
+  api("profileGet",[who()]).then(function(r){PF=r;fill();if(tab==="profile")mapUp();else later()}).catch(function(){});
 }
 
 /* map: Leaflet + OpenStreetMap, loaded only when the Profile tab opens */
@@ -133,6 +133,8 @@ function mapUp(){
   if(tab==="profile")SGSMap.warm();
   if(!q("#zpMapNote").textContent)note(pos?"This is your pickup point. Use Move the pin to change it.":"Press Choose on the map, then tap your pickup point.");
 }
+/* get Google Maps ready in the background, only when the page is quiet and the connection is good */
+function later(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||"")))return;setTimeout(function(){if(!cr||document.hidden||q("#zpMap iframe"))return;window.requestIdleCallback?requestIdleCallback(mapUp):mapUp()},4000)}
 function moved(p){pos=p;note("Pin set. Drag it if it is not exactly at your pickup point, then press Done.")}
 function stopEdit(){edit=false;if(fm){fm.stop();fm=null}if(map){map.remove();map=null;pin=null}}
 q("#zpEd").onclick=function(){

@@ -8,9 +8,9 @@
    eye: centre x, half width, corner y, top y, bottom y, slope. mouth: left corner, right corner, where teeth meet the lower lip.
    side: the same woman turned to her right. nose: where it sits. low: where the lower lip dips, -1 to 1. round: how full its curve is */
 var FACES = {
-  guide: { f: "img/13.jpg", a: .5625, cx: .501, fw: .12, chin: .4295, round: .75,
+  guide: { f: "img/13.webp", a: .5625, cx: .501, fw: .12, chin: .4295, round: .75,
     eyes: [[.4701, .0157, .2575, .2432, .2595, 0], [.53, .0155, .2568, .2429, .2592, -.0015]], l: [.471, .3466], r: [.5306, .3454], lip: .3645,
-    side: { u: "img/12.jpg", a: .5625, cx: .49, nose: .472, fw: .12, chin: .4295, low: -.18, round: .7,
+    side: { u: "img/12.webp", a: .5625, cx: .49, nose: .472, fw: .12, chin: .4295, low: -.18, round: .7,
       eyes: [[.4503, .0133, .2572, .2444, .2594, .0003], [.507, .0165, .2544, .2428, .2586, -.0022]], l: [.4516, .3454], r: [.5077, .346], lip: .3635 } }
 };
 var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}";

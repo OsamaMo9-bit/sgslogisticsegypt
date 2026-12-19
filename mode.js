@@ -88,4 +88,18 @@
   window.addEventListener("pageshow", function () { var t = read(); if (t && t !== current()) apply(t); });
 
   window.sgsTheme = { get: current, set: set };
+
+  /* keep the site's own files on the device (sw.js), so the next visit opens at once */
+  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window)
+    window.addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); }, 1500); });
+  /* fetch a page as soon as someone points at its link */
+  var seen = {}, net = navigator.connection;
+  function ahead(e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || a.origin !== location.origin || !/\.html$/.test(a.pathname) || a.pathname === location.pathname || seen[a.href] || (net && net.saveData)) return;
+    seen[a.href] = 1;
+    var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.href.split("#")[0]; document.head.appendChild(l);
+  }
+  document.addEventListener("pointerover", ahead, { passive: true });
+  document.addEventListener("touchstart", ahead, { passive: true });
 })();

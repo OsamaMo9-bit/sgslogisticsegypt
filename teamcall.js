@@ -134,7 +134,7 @@ function scan(){
     });
   }).catch(noop);
 }
-setInterval(scan,12000);
+setInterval(scan,60000);document.addEventListener("sgs-new",scan);
 var oSub=q("#fi").onsubmit;q("#fi").onsubmit=function(e){oSub.call(this,e);setTimeout(scan,1800);setTimeout(deepLink,1800)};
 q("#so").addEventListener("click",function(){seenTeam=seenEmp=null;if(stopPeek)stopPeek();stopPeek=null;liveCode=null;liveList=[];paintLive();if(V.active())V.show()});
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Transport inductions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#0F0E2D;--navy:#16143F;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--black:#07061A}
 *{box-sizing:border-box;min-width:0}
@@ -240,7 +240,7 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 .sheet .done{width:100%;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
-<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=1"></script>
+<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=2"></script>
 </head>
 <body>
 <nav class="lnav glass" aria-label="Inductions"><div>
@@ -315,7 +315,7 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 </div>
 
 <script src="signs.js?v=2"></script>
-<script src="guide.js?v=5"></script>
+<script src="guide.js?v=6"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -617,7 +617,7 @@ let guide=null,G=HOSTS[0],line=[];
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
 function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
- if(guide){guide.set('guide');guide.run(true);guide.shot('wide')}else $('host').style.backgroundImage='url("img/13.jpg")'}
+ if(guide){guide.set('guide');guide.run(true);guide.shot('wide')}else $('host').style.backgroundImage='url("img/13.webp")'}
 const LEAD=['','Next,','Also,','And one last point:'];
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400*(.94/rate())+1100):DUR}
 function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},800)},lead,line)}

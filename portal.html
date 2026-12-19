@@ -254,14 +254,14 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
 .lv{display:none;margin-top:18px}.lv.on{display:block;animation:svin .5s var(--ease) both}
-</style><link rel="stylesheet" href="theme.css">
+</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="theme.css?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SGS Transport">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="tabfx.js?v=1"></script>
-<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=1"></script>
+<script src="tabfx.js?v=2"></script>
+<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=2"></script>
 </head>
 <body class="out">
 <div id="scn" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -483,7 +483,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
 var me=null,cr=null,tr=null,titles=[],accts=[],tab="home",last=0,poll=null,photos=[];
 function save(){try{sessionStorage.setItem("sgs",JSON.stringify({u:me,c:cr}))}catch(e){}}
-function show(t){tab=t;document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0});clearInterval(poll);if(t==="help"){loadChat();poll=setInterval(loadChat,8000)}if(t==="ref")loadRef();if(t==="guide"&&!tr)loadTrain()}
+function show(t){tab=t;document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+t)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});window.scrollTo({top:0});clearInterval(poll);if(t==="help"){loadChat();poll=setInterval(function(){if(!document.hidden)loadChat()},8000)}if(t==="ref")loadRef();if(t==="guide"&&!tr)loadTrain()}
 function enter(u,pin){me=u;cr={login:u.id,pin:pin};save();document.body.classList.remove("out");$("#so").classList.remove("hide");home();note();show("home")}
 function home(){var h=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getHours(),g=h<5?"Good evening":h<12?"Good morning":h<18?"Good afternoon":"Good evening";$("#hG").textContent=g+", "+esc(me.name.split(" ")[0]);$("#hP").textContent=me.pickup?"Pickup "+me.pickup:"Pickup time not set";$("#hQ").textContent=(me.program==="Training"?"Training · "+me.account+" wave "+me.wave:"Production")+" · "+me.city;$("#hW").href="https://wa.me/?text="+encodeURIComponent("I am on my way with SGS transport. Employee "+me.id+(me.pickup?", pickup "+me.pickup:"")+".");$("#hT").textContent=me.passed?"Passed. Your certificate is ready.":"Not passed yet. It takes about five minutes."}
 function note(){fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:"getAnnouncement",a:[]})}).then(function(r){return r.json()}).then(function(j){var n=$("#hN");if(j&&j.text){n.textContent=j.text;n.classList.remove("hide")}else n.classList.add("hide")}).catch(function(){})}
@@ -574,21 +574,21 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <script>
 (function(){var c=document.getElementById('lC');if(!c)return;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-l');c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.lv').forEach(function(v){v.classList.toggle('on',v.id==='lv-'+k)})})})();
 </script>
-<style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
-<script src="bg.js" defer></script>
-<script src="fastmap.js?v=1"></script>
-<script src="portal2.js?v=24"></script>
+<style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .25s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},90)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
+<script src="bg.js?v=2" defer></script>
+<script src="fastmap.js?v=2"></script>
+<script src="portal2.js?v=25"></script>
 <script src="voicecall.js?v=3"></script>
-<script src="portal-call.js?v=2"></script>
-<script src="profile.js?v=2"></script>
+<script src="portal-call.js?v=3"></script>
+<script src="profile.js?v=3"></script>
 <script src="photo.js?v=1"></script>
 <script src="faq.js?v=1"></script>
 <script src="ask.js?v=4"></script>
 <script src="signs.js?v=2"></script>
-<script src="look.js?v=5"></script>
+<script src="look.js?v=6"></script>
 <script src="trip.js?v=3"></script>
 <script src="polish.js?v=1"></script>
 <script src="steps.js?v=1"></script>
-<script src="plus.js?v=2"></script>
+<script src="plus.js?v=3"></script>
 </body></html>

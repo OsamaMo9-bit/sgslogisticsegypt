@@ -43,9 +43,11 @@ var mo=new MutationObserver(function(){mo.disconnect();deco();mo.observe(q("#cH"
 mo.observe(q("#cH"),{childList:true,subtree:true});
 
 /* ring when the team calls, on any tab */
+var hi=0,hu="",turn=0; /* only new messages are asked for, not the whole chat again */
 function check(){
   if(!window.cr||!window.me)return;
-  api("supportList",[{login:cr.login,pin:cr.pin,after:0}]).then(function(r){
+  if(hu!==cr.login){hu=cr.login;hi=0}
+  api("supportList",[{login:cr.login,pin:cr.pin,after:hi}]).then(function(r){(r.items||[]).forEach(function(m){hi=Math.max(hi,m.row)});
     var items=r.items||[];
     items.forEach(function(m){var c=V.find(m.text);if(!c||seen[c])return;seen[c]=1;
       if((!primed&&Date.now()-new Date(m.at).getTime()>2*60e3)||m.by===me.id||V.active()===c)return;
@@ -56,5 +58,5 @@ function check(){
     primed=true;
   }).catch(noop);
 }
-setInterval(check,10000);setTimeout(check,2500);
+setInterval(function(){if(!document.hidden||++turn%3===0)check()},10000);setTimeout(check,2500);
 })();

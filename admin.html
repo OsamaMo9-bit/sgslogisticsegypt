@@ -86,8 +86,8 @@ button{font:inherit;cursor:pointer}
 .mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
-</style><link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=1"></script>
+</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=2"></script>
 </head><body><div class="w">
 <div class="top"><span style="display:flex;align-items:center;gap:14px"><a href="index.html" aria-label="Sutherland, back to the main page"><img class="hl" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="169" height="26" onerror="this.replaceWith(document.createTextNode('SUTHERLAND'))"></a><b>ADMIN</b></span><button class="b g hide" id="so">Sign out</button></div>
 
@@ -117,7 +117,7 @@ function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
 function api(fn,extra){var o={login:cr.login,pin:cr.pin};for(var k in extra)o[k]=extra[k];return fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[o]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})},function(){throw new Error("No connection.")})}
 $("#fi").onsubmit=function(e){e.preventDefault();var b=$("#bi");b.disabled=true;say($("#mi"),"");cr={login:$("#li").value.trim(),pin:$("#pi").value.trim()};api("adminSignIn").then(function(r){b.disabled=false;me=r;$("#in").classList.add("hide");$("#app").classList.remove("hide");$("#so").classList.remove("hide");$("#pi").value="";tab(window.firstTab?firstTab():"ref")}).catch(function(x){b.disabled=false;cr=null;say($("#mi"),x.message)})};
 $("#so").onclick=function(){cr=me=null;clearInterval(poll);$("#app").classList.add("hide");$("#so").classList.add("hide");$("#in").classList.remove("hide")};
-function tab(t){clearInterval(poll);document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["ref","chat","ppl","not"].forEach(function(k){$("#t-"+k).classList.toggle("hide",k!==t)});if(t==="ref")loadRef();if(t==="chat"){loadThreads();poll=setInterval(function(){loadThreads();if(th)loadThread(true)},8000)}if(t==="ppl")loadPeople();if(t==="not")loadNote()}
+function tab(t){clearInterval(poll);document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["ref","chat","ppl","not"].forEach(function(k){$("#t-"+k).classList.toggle("hide",k!==t)});if(t==="ref")loadRef();if(t==="chat"){loadThreads();poll=setInterval(function(){if(document.hidden)return;loadThreads();if(th)loadThread(true)},30000)}if(t==="ppl")loadPeople();if(t==="not")loadNote()}
 document.querySelectorAll("#tb button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 
 function loadRef(){api("refundList").then(function(r){var f=$("#rf").value;var it=r.items.filter(function(x){return!f||x.status===f});$("#rl").innerHTML=it.length?it.map(card).join(""):'<p style="color:var(--soft)">Nothing here.</p>';it.forEach(wire)}).catch(function(x){$("#rl").textContent=x.message})}
@@ -147,8 +147,8 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-p]")
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)close()});
 })();
 </script>
-<style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .55s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},300)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
+<style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .25s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},90)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script>
 /* Settings tab: change my admin PIN */
 (function(){var tb=$("#tb"),nt=$("#t-not");if(!tb||!nt)return;
@@ -167,12 +167,12 @@ fetch(U+"/rest/v1/rpc/sgs_admin_setpin",{method:"POST",headers:{apikey:K,Authori
 </script>
 <script src="signs.js?v=2"></script>
 <script src="voicecall.js?v=3"></script>
-<script src="fastmap.js?v=1"></script>
-<script src="team.js?v=7"></script>
-<script src="admin2.js?v=4"></script>
-<script src="teamcall.js?v=2"></script>
+<script src="fastmap.js?v=2"></script>
+<script src="team.js?v=8"></script>
+<script src="admin2.js?v=5"></script>
+<script src="teamcall.js?v=3"></script>
 <script src="adminplus.js?v=2"></script>
-<script src="admin3.js?v=1"></script>
+<script src="admin3.js?v=2"></script>
 <script src="photo.js?v=1"></script>
-<script src="bg.js" defer></script>
+<script src="bg.js?v=2" defer></script>
 </body></html>

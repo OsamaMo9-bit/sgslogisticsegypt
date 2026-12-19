@@ -126,11 +126,11 @@ if(rid){
 /* ---------- Feedback and Refund: three photos that move on their own ---------- */
 var PA='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',PL='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
 /* real photographs, free to use under the Unsplash License, served from Unsplash */
-function photo(id){return"https://images.unsplash.com/photo-"+id+"?w=1200&h=675&fit=crop&crop=faces&q=75&auto=format"}
+function photo(id){return"https://images.unsplash.com/photo-"+id+"?w="+(innerWidth<700?800:1100)+"&h="+(innerWidth<700?450:619)+"&fit=crop&crop=faces&q=70&auto=format"}
 function slider(host,caps,label,ids){
   var old=host&&q(".ill",host);if(!old)return;
   var d=document.createElement("div");d.className="sl3";d.setAttribute("role","group");d.setAttribute("aria-label",label);
-  d.innerHTML='<div class="tr" dir="ltr">'+caps.map(function(c,i){return'<figure><img src="'+photo(ids[i])+'" alt="" onerror="this.remove()"><figcaption>'+c+"</figcaption></figure>"}).join("")+'</div><button type="button"></button>';
+  d.innerHTML='<div class="tr" dir="ltr">'+caps.map(function(c,i){return'<figure><img loading="lazy" decoding="async" src="'+photo(ids[i])+'" alt="" onerror="this.remove()"><figcaption>'+c+"</figcaption></figure>"}).join("")+'</div><button type="button"></button>';
   old.replaceWith(d);
   var t=q(".tr",d),b=q("button",d),run=!still,paint=function(){b.innerHTML=run?PA:PL;b.setAttribute("aria-label",run?"Pause the photos":"Play the photos")};
   b.onclick=function(){run=!run;paint()};paint();

@@ -4,9 +4,9 @@
 var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
- {n:"Cairo TAW",c:"Cairo",img:"https://d8j0ntlcm91z4.cloudfront.net/user_3NCT5XsloSCUNIjvoFAFDULY4lk/hf_20261218_044215_de983cd0-4767-49f6-97a3-5c9533a559b8.2ab64c178714b0bfb7ec733c28a8dceb5414f3541830c97fd587ecf499b5fe02.png",alt:"The road to the Giza pyramids at golden hour"},
+ {n:"Cairo TAW",c:"Cairo",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/office-cairo.jpg",alt:"The road to the Giza pyramids at golden hour"},
  {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/office-matajer.jpg",alt:"AI image of a modern office building in Alexandria at golden hour"},
- {n:"Alexandria Post Office",c:"Alexandria",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Alexandria_historic_buildings_DSCF5544.jpg/1280px-Alexandria_historic_buildings_DSCF5544.jpg",alt:"Historic buildings on an Alexandria street",cr:"Photo: R Prazeres, CC BY-SA 4.0, Wikimedia Commons"}
+ {n:"Alexandria Post Office",c:"Alexandria",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Alexandria_historic_buildings_DSCF5544.jpg/500px-Alexandria_historic_buildings_DSCF5544.jpg",alt:"Historic buildings on an Alexandria street",cr:"Photo: R Prazeres, CC BY-SA 4.0, Wikimedia Commons"}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}

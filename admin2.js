@@ -117,7 +117,7 @@ window.tab=function(t){
   prev("__none");
   qa('#app > div[id^="t-"]').forEach(function(e){if(e.id!==OWN[t])e.classList.add("hide")});
   qa("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
-  if(t==="rep"){loadRep();rpT=setInterval(loadRep,30000)}else loadAuto();
+  if(t==="rep"){loadRep();rpT=setInterval(function(){if(!document.hidden)loadRep()},30000)}else loadAuto();
 };
 rb.onclick=function(){tab("rep")};ab.onclick=function(){tab("auto")};
 q("#so").addEventListener("click",function(){clearInterval(rpT);firstShow=true;q("#rpK").innerHTML=""});

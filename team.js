@@ -175,10 +175,11 @@ window.tab=function(t){
   clearInterval(poll);
   document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="room")});
   document.querySelectorAll('#app > div[id^="t-"]').forEach(function(e){if(e.id!=="t-room")e.classList.add("hide")});
-  rLast="";loadRoom();rPoll=setInterval(loadRoom,5000);setTimeout(function(){q("#rx").focus()},50);
+  rLast="";loadRoom();rPoll=setInterval(function(){if(!document.hidden)loadRoom()},30000);setTimeout(function(){q("#rx").focus()},50);
 };
 /* unread count while working in other tabs */
-bg=setInterval(function(){if(cr&&!inRoom)loadRoom()},20000);
+/* admin3.js says when something new arrived, so the room is not downloaded again and again */
+document.addEventListener("sgs-new",function(e){if(cr&&e.detail.room)loadRoom()});
 q("#so").addEventListener("click",function(){clearInterval(rPoll);inRoom=false;badge(0);q("#rm").innerHTML="";delete q("#rm").dataset.once});
 var oSub=q("#fi").onsubmit;
 q("#fi").onsubmit=function(e){oSub.call(this,e);setTimeout(function(){if(cr)loadRoom()},1500)};
