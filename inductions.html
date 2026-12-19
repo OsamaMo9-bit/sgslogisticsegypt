@@ -110,7 +110,7 @@ header p{color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:58ch;margin-
 @keyframes ride{0%{translate:0 0}70%,100%{translate:780px 0}}
 .frame .grow,.frame .sweep,.frame .pop,.frame .ride{animation:none}.frame .sweep{stroke-dashoffset:0}
 text{font-family:Archivo,system-ui,sans-serif}
-/* the guide: a real person who talks you through each session */
+/* the guide: an AI presenter who talks you through each session */
 #player{display:block;padding:0;overflow:hidden}
 .call{height:100dvh;max-width:1480px;margin:auto;padding:16px;display:grid;gap:12px clamp(16px,2.4vw,34px);grid-template-columns:minmax(260px,38%) minmax(0,1fr);grid-template-rows:auto minmax(90px,1fr) auto auto;grid-template-areas:"host head" "host stage" "host talk" "host ctl"}
 .call .hlx{grid-area:head;width:auto;padding:8px 60px 0 0;align-items:center}
@@ -124,6 +124,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 .host.on{box-shadow:0 0 0 3px #D6206E}
 .host canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}
 .host canvas.ready{opacity:1}
+.ai{position:absolute;left:12px;top:12px;z-index:2;margin:0;padding:3px 9px;border-radius:999px;background:rgba(10,9,32,.62);color:#E8E7F3;font-size:12px;font-weight:500;line-height:1.4;pointer-events:none}
 .who{position:absolute;left:14px;bottom:14px;z-index:1;display:flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(10,9,32,.78);color:#fff;font-size:15px;font-weight:650}
 .eq{display:flex;gap:3px;align-items:center;height:16px}
 .talk .sub{width:auto;min-height:2.7em;margin:0;text-align:left;font-size:clamp(18px,min(2.1vw,4vh),29px);line-height:1.35}
@@ -196,7 +197,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 <section id="player" hidden role="dialog" aria-modal="true" aria-labelledby="hlT">
 <button type="button" class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="call" id="call">
-<figure class="host" id="host"><canvas id="face" aria-hidden="true"></canvas><figcaption class="who"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="who"></span></figcaption></figure>
+<figure class="host" id="host"><canvas id="face" aria-hidden="true"></canvas><p class="ai">AI presenter</p><figcaption class="who"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="who"></span></figcaption></figure>
 <div class="hlx"><span id="hlN"></span><h3 id="hlT"></h3></div>
 <div class="stage" id="stage"><div id="scene"></div><div class="lb t"></div><div class="lb b"></div><div class="card"><small id="cNum"></small><h2 id="cTitle"></h2></div></div>
 <div class="talk"><p class="sub" id="sub" aria-live="polite"></p><div class="reply"><button type="button" id="rep">Say that again</button><button type="button" id="ok">Got it, go on</button></div></div>
@@ -448,7 +449,7 @@ const syn=window.speechSynthesis||null;let voice=!!syn,vv=null,bt=0,tDone=false,
 try{if(localStorage.getItem('sle-ind-voice')==='0')voice=false}catch(e){}
 /* female voice: prefer known female voices on every platform, never a male one when a female exists */
 function pick(){if(!syn)return null;const vs=syn.getVoices().filter(v=>/^en/i.test(v.lang)),male=/\b(male|daniel|david|mark|george|guy|ryan|christopher|eric|james|thomas|fred|alex|aaron|arthur|oliver|rishi)\b/i;
- for(const p of[/(aria|jenny|libby|sonia|emma|ava|michelle|natasha|clara).*(natural|online)/i,/google uk english female/i,/google us english/i,/samantha|serena|karen|moira|tessa|fiona|victoria|allison|susan|hazel|zira|aria|jenny|libby|sonia|emma|ava|female/i]){const f=vs.find(v=>p.test(v.name)&&!male.test(v.name));if(f)return f}
+ for(const p of[/(aria|jenny|libby|sonia|emma|ava|michelle|natasha|clara|samantha|serena|zoe|karen).*(natural|online|neural|premium|enhanced)/i,/google uk english female/i,/google us english/i,/samantha|serena|karen|moira|tessa|fiona|victoria|allison|susan|hazel|zira|aria|jenny|libby|sonia|emma|ava|female/i]){const f=vs.find(v=>p.test(v.name)&&!male.test(v.name));if(f)return f}
  return vs.find(v=>!male.test(v.name))||vs[0]||null}
 if(syn){vv=pick();syn.onvoiceschanged=()=>{vv=pick()}}
 const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSL\b/g,'S L').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
@@ -460,14 +461,14 @@ function say(text,done,lead='',spans=null){
  syn.cancel();clearInterval(pace);
  const parts=words(text).map(spoken),from=[];let full=lead?lead+' ':'';const skip=full.length;
  parts.forEach(p=>{from.push(full.length);full+=p+' '});
- const u=cu=new SpeechSynthesisUtterance(full.trim());if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=1;u.pitch=1.04;
+ const u=cu=new SpeechSynthesisUtterance(full.trim());if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=.94;u.pitch=1;
  let heard=false,n=-1;
  const reach=c=>{if(!spans||c<skip)return;let k=n;while(k+1<from.length&&from[k+1]<=c)k++;for(;n<k;)spans[++n]&&spans[n].classList.add('said')};
  u.onstart=()=>{if(cu!==u)return;talk(true);
   /* some voices never report their words: after a moment, keep time by the length of each word instead */
   const all=full.trim().split(' ');let w=0,c=0,wait=0;const t0=Date.now();
   pace=setInterval(()=>{if(cu!==u||heard||w>=all.length){clearInterval(pace);return}if(Date.now()-t0<450||Date.now()<wait)return;
-   const x=all[w];if(guide)guide.word(x);reach(c);c+=x.length+1;w++;wait=Date.now()+150+x.length*52+(/[.!?]$/.test(x)?380:/,$/.test(x)?180:0)},30)};
+   const x=all[w];if(guide)guide.word(x);reach(c);c+=x.length+1;w++;wait=Date.now()+160+x.length*55+(/[.!?:]$/.test(x)?450:/,$/.test(x)?220:0)},30)};
  u.onboundary=e=>{if(cu!==u||e.name==='sentence')return;heard=true;const x=(/^\S+/.exec(full.slice(e.charIndex))||[''])[0];if(guide)guide.word(x);reach(e.charIndex)};
  u.onend=u.onerror=()=>{if(cu!==u)return;clearInterval(pace);talk(false);if(spans)spans.forEach(s=>s.classList.add('said'));done&&done()};
  syn.speak(u)}
@@ -479,12 +480,12 @@ const HOSTS=[{to:'the transport policy'},{to:'the SMART app'},{to:'the SPOC tool
 /* the talking face lives in guide.js; without it her photo is still shown */
 let guide=null,G=HOSTS[0],line=[];
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
-function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your AI guide';
+function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
  if(guide){guide.set('guide');guide.run(true);guide.shot('wide')}else $('host').style.backgroundImage='url("img/13.jpg")'}
-const LEAD=['','Next.','Also:','And one last thing.'];
+const LEAD=['','Next,','Also,','And one last point:'];
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400+1100):DUR}
-function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},450)},lead,line)}
+function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},800)},lead,line)}
 function next(){if(tDone&&sDone&&playing&&!$('player').hidden)go(beat+1,LEAD[beat+1])}
 function voIcon(){$('voI').innerHTML=voice?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>';$('vo').setAttribute('aria-pressed',voice);$('vo').setAttribute('aria-label',voice?'Turn voice-over off':'Turn voice-over on')}
 const BACK=()=>[document.querySelector('header'),$('reel'),document.querySelector('.tools')];
@@ -499,7 +500,7 @@ function open(i,more){
  if(location.hash!=='#s'+(i+1)){if(fresh&&!/^#s\d+$/.test(location.hash))history.pushState({ind:1},'','#s'+(i+1));else history.replaceState(history.state,'','#s'+(i+1))}
  setPlay(true);clearTimeout(timer);hush();
  /* she says hello first, and starts once she has finished; if the voice never answers, start anyway */
- const my=bt,hi=more?`Great, let's keep going. This one is: ${S[i].t}.`:`Hello! I'm your guide to ${G.to}. Let's go through this one together: ${S[i].t}.`,start=()=>{if(my===bt&&beat<0)go(0)};
+ const my=bt,hi=more?`Good. Now let's look at ${S[i].t}.`:`Hi, and welcome. I'll walk you through ${G.to}. Let's look at ${S[i].t}.`,start=()=>{if(my===bt&&beat<0)go(0)};
  setTimeout(()=>st.classList.add('open'),80);
  line=caption(hi,!voice);if(voice)say(hi,start,'',line);timer=setTimeout(start,voice?10000:2600);
  $('pp').focus();
@@ -533,11 +534,11 @@ function recap(){
  $('hlN').textContent='';$('hlT').textContent=S[cur].t+', in short';
  const my=bt;morph(()=>{$('call').className='call sum';box.hidden=false;if(guide)guide.shot(0)});
  const go1=()=>{if(my===bt&&playing)timer=setTimeout(()=>{if(my===bt&&playing)end()},1300)};
- if(voice&&playing)say(say1.trim(),go1,'So, in short.',marks);else{[...box.children].forEach(d=>d.classList.add('lit'));if(playing)timer=setTimeout(go1,4200)}
+ if(voice&&playing)say(say1.trim(),go1,'So, to recap.',marks);else{[...box.children].forEach(d=>d.classList.add('lit'));if(playing)timer=setTimeout(go1,4200)}
 }
 function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeout(()=>{tDone=true;next()},left)}
 function end(){
- clearTimeout(timer);hush();beat=LES[cur].length;$('recap').hidden=true;$('call').className='call ask';$('hlN').textContent='';$('hlT').textContent='Your turn';if(guide)guide.shot(3);say(QA[cur][0],null,'Now a question for you.');
+ clearTimeout(timer);hush();beat=LES[cur].length;$('recap').hidden=true;$('call').className='call ask';$('hlN').textContent='';$('hlT').textContent='Your turn';if(guide)guide.shot(3);say(QA[cur][0],null,'Quick question for you.');
  [...$('seg').children].forEach(e=>e.className='done');
  if(!done.includes(cur)){const fi=lastFocus&&lastFocus.dataset?lastFocus.dataset.i:null;done.push(cur);save();list();if(fi!=null)lastFocus=document.querySelector('#reel .frame[data-i="'+fi+'"]')}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
@@ -575,8 +576,8 @@ $('playAll').onclick=()=>open(TR[+ROLE].r[0]);
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
-$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1],null,'Here is the answer.')};
-$('rep').onclick=()=>{setPlay(true);go(beat,'Sure, once more.')};$('ok').onclick=()=>{setPlay(true);go(beat+1,LEAD[beat+1])};
+$('show').onclick=()=>{$('a').hidden=false;$('show').hidden=true;$('go').focus();hush();say(QA[cur][1],null,'Here\'s the answer.')};
+$('rep').onclick=()=>{setPlay(true);go(beat,'Sure, here it is again.')};$('ok').onclick=()=>{setPlay(true);go(beat+1,LEAD[beat+1])};
 if(syn){voIcon();$('vo').onclick=()=>{voice=!voice;try{localStorage.setItem('sle-ind-voice',voice?'1':'0')}catch(e){}voIcon();if(!voice){hush();line.forEach(s=>s.classList.add('said'));if(!$('check').hidden)return;if(beat<0)go(0);else if(beat>=LES[cur].length)recap();else{sDone=true;next()}}else if(playing&&beat>=0&&beat<LES[cur].length&&$('check').hidden)speakBeat()}}else $('vo').hidden=true;
 $('go').onclick=()=>{const n=nxt(cur);n!=null?open(n,true):close()};
 addEventListener('keydown',e=>{if($('player').hidden)return;
