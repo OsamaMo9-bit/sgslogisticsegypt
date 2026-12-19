@@ -181,7 +181,7 @@ if(pg&&V){
 }
 /* ---------- my tasks, on Home: given by the Logistics team ---------- */
 var hm=q("#v-home"),tkB=null;
-function callG(fn,o){var x={login:cr.login,pin:cr.pin};for(var k in o)x[k]=o[k];return fetch(U+"/rest/v1/rpc/sgs_call_g",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[x]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})})}
+function callG(fn,o,w){var x={login:cr.login,pin:cr.pin};for(var k in o)x[k]=o[k];return fetch(U+"/rest/v1/rpc/sgs_call_"+(w||"g"),{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[x]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})})}
 function tasks(){if(!window.cr||!hm)return;callG("myTasks").then(function(r){
   if(!r.items.length){if(tkB)tkB.remove();tkB=null;return}
   if(!tkB){tkB=document.createElement("div");tkB.id="tasks";tkB.className="sec";var a=q(".stats",hm);a?a.before(tkB):hm.appendChild(tkB);
@@ -192,6 +192,15 @@ var tcs=document.createElement("style");tcs.textContent=".tkr{display:flex;gap:1
 var os=window.show;window.show=function(t){os(t);if(t==="home")tasks()};
 if(window.cr)tasks();var soB=q("#so");if(soB)soB.addEventListener("click",function(){if(tkB)tkB.remove();tkB=null});
 /* an alert about a new message opens the chat */
-var oe=window.enter;if(typeof oe==="function")window.enter=function(u,p){oe(u,p);if(location.hash==="#help")show("help");setTimeout(meta,800)};
+/* the owner reset this PIN: choose your own before going on */
+function ownPin(u,p){var o=document.getElementById("npO");if(o)o.remove();if(!u||!u.start)return;
+  o=document.createElement("div");o.id="npO";o.style.cssText="position:fixed;inset:0;z-index:9400;display:grid;place-items:center;padding:16px;background:rgba(8,7,30,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
+  o.innerHTML='<form role="dialog" aria-modal="true" aria-labelledby="npH" autocomplete="off" style="width:min(420px,100%);padding:26px 22px;border-radius:30px;background:#1D1A52;color:#F7F6FB;font-family:inherit"><h2 id="npH" style="margin:0 0 8px;font-size:24px;color:inherit">Choose your own PIN</h2><p style="margin:0 0 16px;color:#C9C6E6;font-size:16px;line-height:1.45">You signed in with a starting PIN. Choose a new one that only you know.</p>'+[["a","New PIN, 4 to 8 digits"],["b","Write it again"]].map(function(x){return'<label style="display:block;margin:0 0 14px;font-size:15px;color:#C9C6E6">'+x[1]+'<input name="'+x[0]+'" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="new-password" required style="display:block;width:100%;box-sizing:border-box;min-height:50px;margin-top:6px;padding:0 14px;border:1px solid #4A4690;border-radius:14px;background:#12103A;color:#F7F6FB;font:inherit;font-size:18px"></label>'}).join("")+'<p role="alert" style="margin:0 0 10px;color:#FFB3AD;font-size:15px"></p><button style="width:100%;min-height:50px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:inherit;font-weight:650;font-size:17px">Save my PIN</button><button type="button" style="width:100%;min-height:48px;margin-top:6px;border:0;background:none;color:#C9C6E6;font:inherit;font-size:16px">Sign out</button></form>';
+  document.body.appendChild(o);var f=o.firstChild,m=f.querySelector("[role=alert]"),bs=f.querySelectorAll("button");setTimeout(function(){f.elements.a.focus()},60);
+  bs[1].onclick=function(){o.remove();document.getElementById("so").click()};
+  o.onkeydown=function(e){if(e.key!=="Tab")return;var z=document.activeElement;if(e.shiftKey&&z===f.elements.a){e.preventDefault();bs[1].focus()}else if(!e.shiftKey&&z===bs[1]){e.preventDefault();f.elements.a.focus()}};
+  f.onsubmit=function(e){e.preventDefault();var n=f.elements.a.value;m.textContent="";if(n!==f.elements.b.value){m.textContent="The two PINs are not the same.";return}bs[0].disabled=true;var used=cr.pin;
+    callG("myPin",{npin:n,pin:used},"h").then(function(){u.start=false;if(window.me)me.start=false;o.remove();if(String(used).indexOf("tok:")!==0)window.enter(u,n);else if(typeof save==="function")save()}).catch(function(x){bs[0].disabled=false;m.textContent=x.message})}}
+var oe=window.enter;if(typeof oe==="function")window.enter=function(u,p){oe(u,p);ownPin(u,p);if(location.hash==="#help")show("help");setTimeout(meta,800)};
 if(location.hash==="#help"&&window.cr)show("help");
 })();
