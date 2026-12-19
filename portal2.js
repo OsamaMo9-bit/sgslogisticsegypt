@@ -115,7 +115,7 @@ var CAT={"Routing, Rostering, TAT & Employee Address":["Routing Concern","Roster
 var RQ=[
 ["When can I ask for a refund?","Use the portal when a cab was late or no cab came. Send the trip within 7 days of the date it happened."],
 ["My cab broke down on the way.","A replacement cab is sent as soon as possible. If none is available, the commuting cost from the breakdown point to your office or home is reimbursed once the hotline confirms it. Call "+HOT+" at once."],
-["My cab is more than 15 minutes late.","Call the hotline, choose your city, then press 3 for trip tracking. After 15 minutes the transport admin validates another cab (Uber access) for you."],
+["My cab is more than 15 minutes late.","Call the hotline and choose your city. After 15 minutes the transport admin validates another cab (Uber access) for you."],
 ["Can I take a taxi at night?","Female employees must not take a taxi during the night window. Call the hotline and a replacement is arranged."],
 ["What does not qualify?","Emergency cabs are only for medical emergencies inside the transport window, approved by the BU Head. They are not for personal trips, stations or airports, a missed pickup, or addresses outside the boundary. Logistics and vendors are not responsible for trips requested outside your schedule."],
 ["What do I need to apply?","The trip date, whether it was a pickup or a drop, the amount in EGP, how you want to be paid, what happened, and up to 3 photos such as a receipt."],
