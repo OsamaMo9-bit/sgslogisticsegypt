@@ -9,7 +9,10 @@ var IMG = "https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/sit
    eye: centre x, half width, corner y, top y, bottom y, slope. mouth: left corner, right corner, where teeth meet the lower lip */
 var FACES = {
   policy: { f: "figx-9.jpg", cx: .522, fw: .118, chin: .398,
-    eyes: [[.4905, .0155, .2395, .2275, .2415, 0], [.5465, .0155, .233, .2215, .2365, -.003]], l: [.491, .317], r: [.553, .311], lip: .3385 },
+    eyes: [[.4905, .0155, .2395, .2275, .2415, 0], [.5465, .0155, .233, .2215, .2365, -.003]], l: [.491, .317], r: [.553, .311], lip: .3385,
+    /* the same woman turned to her right (our left). a: height / width. nose: where it sits. low: where the lower lip dips, -1 to 1 */
+    side: { u: "img/image-f0e34766429dad2de7d0e4a599fdaf6ebbed16485283e6f5ed91ca3a447474cd.jpg", a: .5625, cx: .507, nose: .488, fw: .118, chin: .413,
+      eyes: [[.4712, .0122, .2452, .2368, .2505, .002], [.5213, .0156, .2432, .2322, .2455, -.0027]], l: [.4729, .3273], r: [.5266, .3259], lip: .3488, low: -.2, round: .62 } },
   app: { f: "figx-1.jpg", cx: .606, fw: .124, chin: .4385,
     eyes: [[.571, .0165, .2628, .2525, .2665, 0], [.635, .0145, .2555, .2442, .2595, -.0025]], l: [.572, .353], r: [.639, .345], lip: .3755 },
   spoc: { f: "figx-6.jpg", cx: .565, fw: .118, chin: .45,
@@ -17,19 +20,19 @@ var FACES = {
 };
 var VS = "attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}";
 var FS = [
-"precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 view;",            /* view: x0,y0,w,h in photo units (y already x .6) */
+"precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 view;",            /* view: x0,y0,w,h in photo units (y already scaled by height / width) */
 "uniform vec3 face;uniform float chin;uniform vec4 e1,e2;uniform vec4 e1b,e2b;uniform vec4 mo;uniform float lip;",
-"uniform float open,narrow,lid,brow,yaw,pitch,roll,px,time;uniform vec2 sh,gaze;uniform float br;",
+"uniform float open,narrow,lid,brow,yaw,pitch,roll,px,time,asp,flip,nose,low,rnd;uniform vec2 sh,gaze;uniform float br;",
 /* the head as a solid: a rounded skull with a nose in front of it */
 "vec2 R(){return vec2(face.z*.8,face.z*1.06);}",
-"float relief(vec2 p){vec2 d=(p-face.xy)/R();float e=max(0.,1.-dot(d,d));vec2 n=(p-vec2(face.x,mix(e1.z,lip,.52)))/vec2(face.z*.12,face.z*.2);return e+.26*exp(-dot(n,n));}",
+"float relief(vec2 p){vec2 d=(p-face.xy)/R();float e=max(0.,1.-dot(d,d));vec2 n=(p-vec2(nose,mix(e1.z,lip,.52)))/vec2(face.z*.12,face.z*.2);return e+.26*exp(-dot(n,n));}",
 "float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}",
-"vec3 pic(vec2 p){return texture2D(t,vec2(p.x,p.y/.6)).rgb;}",
+"vec3 pic(vec2 p){return texture2D(t,vec2(p.x,p.y/asp)).rgb;}",
 "void blink(inout vec2 P,vec4 e,vec4 b){float u=(P.x-e.x)/e.y;if(abs(u)>=1.)return;float k=1.-u*u,c=e.z+b.y*u,top=mix(c,e.w+b.y*u,k),bot=mix(c,b.x+b.y*u,k);",
 " float z=top-face.z*.1,edge=mix(top,bot,lid);if(P.y>z&&P.y<edge)P.y=z+(P.y-z)*(top-z)/max(edge-z,1e-5);",
 /* the iris slides inside the open eye */
 " else if(P.y>=edge&&P.y<bot){float h=bot-top,s=(P.y-top)/max(h,1e-5),q=k*smoothstep(0.,.22,s)*(1.-smoothstep(.78,1.,s));P.x-=gaze.x*e.y*.42*q;P.y-=gaze.y*h*.22*q;}}",
-"void main(){vec2 P=view.xy+v*view.zw;float fw=face.z;vec2 hc=face.xy;",
+"void main(){vec2 P=view.xy+vec2(mix(v.x,1.-v.x,flip),v.y)*view.zw;float fw=face.z;vec2 hc=face.xy;",
 " P.y+=br*fw*smoothstep(chin,chin+fw*.9,P.y);",
 /* head: turn about the neck, fading out into the hair, shoulders and background */
 " float r=length((P-hc)/vec2(fw*1.15,fw*1.3));float w=1.-smoothstep(.55,1.75,r);",
@@ -42,7 +45,7 @@ var FS = [
 /* mouth */
 " float mx=(mo.x+mo.z)*.5,hw=(mo.z-mo.x)*.5;",
 " vec2 mq=(P-vec2(mx,lip))/vec2(fw*.5,fw*.3);P.x=mx+(P.x-mx)*(1.+narrow*exp(-dot(mq,mq)));",
-" float x=(P.x-mx)/hw,k=max(0.,1.-x*x),base=mix(mo.y,mo.w,clamp(x*.5+.5,0.,1.)),L=base+(lip-(mo.y+mo.w)*.5)*pow(k,.88);",
+" float x=(P.x-mx)/hw,m1=x<low?(x-low)/(1.+low):(x-low)/(1.-low),k=max(0.,1.-m1*m1),base=mix(mo.y,mo.w,clamp(x*.5+.5,0.,1.)),L=base+(lip-(mo.y+mo.w)*.5)*pow(k,rnd);",
 " float g=0.,deep=0.,under=P.y>L?0.:(1.-smoothstep(0.,fw*.03,L-P.y))*min(k*4.,1.)*min(open*1.8,1.);if(P.y>L){float D=open*fw*.068,below=P.y-L,kk=smoothstep(D*pow(k,.7),chin-L,below);",
 "  float m=D*mix(pow(k,.7),exp(-pow((P.x-mx)/(fw*.4),2.)),kk)*(1.-smoothstep(chin+D-fw*.02,chin+fw*.5,P.y));",
 "  float y=P.y-m;deep=(L-y);g=smoothstep(0.,max(px*1.5,fw*.008),deep)*step(.001,open);deep=below/max(D,1e-5);P.y=max(y,L);}",
@@ -61,6 +64,8 @@ var OPEN = { a: 1, o: .8, e: .62, i: .5, u: .42, y: .42, r: .34, l: .4, w: .22, 
 var ROUND = { o: .8, u: 1, w: 1, q: .7 };
 /* camera positions, cut to in turn like an interview: zoom, how far she sits from the middle, which way she faces */
 var SHOTS = [{ z: 1, x: 0, yaw: 0 }, { z: 1.22, x: .05, yaw: .75 }, { z: .92, x: -.05, yaw: -.75 }, { z: 1.3, x: 0, yaw: .15 }];
+/* a guide who also has a side photo gets real side cameras; flip turns her the other way, towards the board */
+var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, flip: 1, z: 1.3, x: -.02, yaw: 0 }];
 
 window.SGGuide = function (canvas) {
   var gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
@@ -77,7 +82,7 @@ window.SGGuide = function (canvas) {
   var loc = {}, U = function (n) { return n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(p, n)) };
   var tex = {}, F = null, T = null, raf = 0, on = false, last = 0, speaking = false, quiet = 0;
   var S = { open: 0, narrow: 0, lid: 0, brow: 0, yaw: 0, pitch: 0, gx: 0, gy: 0, roll: 0, x: 0, y: 0, nod: 0, nodV: 0 }, seq = [], look = 0, lookAt = 0, blinkAt = 1.5, blinkT = -1, browT = 0, words = 0;
-  var cam = SHOTS[0], camT = 0, aside = null, dart = 0, dartAt = 0;
+  var who = null, cam = SHOTS[0], camT = 0, aside = null, dart = 0, dartAt = 0;
 
   function load(f, then) {
     if (tex[f]) return then(tex[f]);
@@ -88,7 +93,7 @@ window.SGGuide = function (canvas) {
       [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]) });
       then(tex[f] = x);
     };
-    im.src = IMG + f;
+    im.src = f.indexOf("/") > 0 ? f : IMG + f;
   }
   function draw() {
     if (!T || !F) return;
@@ -102,18 +107,20 @@ window.SGGuide = function (canvas) {
     /* each shot pushes in very slowly, with a little hand-held drift */
     var now = performance.now() / 1000, moving = on && !still.matches, push = cam.z * (moving ? 1 + .05 * (1 - Math.exp(-(now - camT) / 9)) : 1);
     vw /= push; vh /= push;
-    var z = Math.min(1, .58 / vh, .96 / vw); vw *= z; vh *= z;
-    var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * .6, hy = (ey + F.chin * .6) / 2;
+    var A = F.a || .6, side = cam.flip ? -1 : 1;
+    var z = Math.min(1, (A - .02) / vh, .96 / vw); vw *= z; vh *= z;
+    var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * A, hy = (ey + F.chin * A) / 2;
     var hx = moving ? Math.sin(now * .47) * .004 + Math.sin(now * .29 + 2) * .004 : 0, hv = moving ? Math.sin(now * .38 + 1) * .004 : 0;
-    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + cam.x + hx))), y0 = Math.max(.006, Math.min(.594 - vh, hy - vh * (.42 + hv)));
-    gl.uniform1f(U("time"), now % 1000); gl.uniform2f(U("gaze"), S.gx, S.gy);
+    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + (cam.x + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
+    gl.uniform1f(U("time"), now % 1000); gl.uniform2f(U("gaze"), S.gx * side, S.gy);
+    gl.uniform1f(U("asp"), A); gl.uniform1f(U("flip"), cam.flip ? 1 : 0); gl.uniform1f(U("nose"), F.nose || F.cx); gl.uniform1f(U("low"), F.low || 0); gl.uniform1f(U("rnd"), F.round || .88);
     gl.bindTexture(gl.TEXTURE_2D, T);
     gl.uniform4f(U("view"), x0, y0, vw, vh); gl.uniform1f(U("px"), vw / cw);
-    gl.uniform3f(U("face"), F.cx, hy, F.fw); gl.uniform1f(U("chin"), F.chin * .6);
-    F.eyes.forEach(function (e, k) { gl.uniform4f(U("e" + (k + 1)), e[0], e[1], e[2] * .6, e[3] * .6); gl.uniform4f(U("e" + (k + 1) + "b"), e[4] * .6, e[5] * .6, 0, 0) });
-    gl.uniform4f(U("mo"), F.l[0], F.l[1] * .6, F.r[0], F.r[1] * .6); gl.uniform1f(U("lip"), F.lip * .6);
-    ["open", "narrow", "lid", "brow", "yaw", "pitch", "roll"].forEach(function (n) { gl.uniform1f(U(n), S[n]) });
-    gl.uniform2f(U("sh"), S.x, S.y); gl.uniform1f(U("br"), S.br || 0);
+    gl.uniform3f(U("face"), F.cx, hy, F.fw); gl.uniform1f(U("chin"), F.chin * A);
+    F.eyes.forEach(function (e, k) { gl.uniform4f(U("e" + (k + 1)), e[0], e[1], e[2] * A, e[3] * A); gl.uniform4f(U("e" + (k + 1) + "b"), e[4] * A, e[5] * A, 0, 0) });
+    gl.uniform4f(U("mo"), F.l[0], F.l[1] * A, F.r[0], F.r[1] * A); gl.uniform1f(U("lip"), F.lip * A);
+    ["open", "narrow", "lid", "brow", "yaw", "pitch", "roll"].forEach(function (n) { gl.uniform1f(U(n), S[n] * (n === "yaw" || n === "roll" ? side : 1)) });
+    gl.uniform2f(U("sh"), S.x * side, S.y); gl.uniform1f(U("br"), S.br || 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   function ease(k, to, speed, dt) { S[k] += (to - S[k]) * (1 - Math.exp(-dt * speed)) }
@@ -147,7 +154,7 @@ window.SGGuide = function (canvas) {
   canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); on = false; canvas.classList.remove("ready") });
 
   return {
-    set: function (name) { var face = FACES[name]; if (!face || face === F) return; canvas.classList.remove("ready"); F = face; load(face.f, function (x) { if (F !== face) return; T = x; draw(); canvas.classList.add("ready"); go() }) },
+    set: function (name) { var face = FACES[name]; if (!face || face === who) return; canvas.classList.remove("ready"); who = F = face; cam = SHOTS[0]; load(face.f, function (x) { if (who !== face) return; T = x; draw(); canvas.classList.add("ready"); go() }); if (face.side) load(face.side.u, function () {}) },
     speak: function (yes) { speaking = !!yes; if (!yes) seq = []; else { browT = performance.now() / 1000 + .5 } },
     /* called as each word starts: turn its letters into mouth shapes */
     word: function (w, perLetter) {
@@ -158,7 +165,10 @@ window.SGGuide = function (canvas) {
       if (words % 9 === 0) browT = performance.now() / 1000 + .35;
     },
     /* cut to another camera */
-    shot: function (n) { if (still.matches) return; cam = SHOTS[n % SHOTS.length]; camT = performance.now() / 1000; S.yaw = cam.yaw * .8; S.gx = -S.yaw * .75; draw() },
+    shot: function (n) { if (still.matches || !who) return;
+      var list = who.side ? SIDES : SHOTS, next = list[n % list.length];
+      if (next.side && !tex[who.side.u]) next = SHOTS[1]; /* side photo still on its way */
+      cam = next; F = cam.side ? who.side : who; T = tex[cam.side ? F.u : F.f] || T; camT = performance.now() / 1000; S.yaw = cam.yaw * .8; S.gx = -S.yaw * .75; draw() },
     /* look away for a moment, for example at the board beside her */
     glance: function (x, y, secs) { aside = { x: x, y: y, end: performance.now() / 1000 + secs } },
     run: function (yes) { on = !!yes; last = performance.now() / 1000; blinkAt = last + 1.2; draw(); go() },
