@@ -50,7 +50,8 @@ function check(){
     items.forEach(function(m){var c=V.find(m.text);if(!c||seen[c])return;seen[c]=1;
       if((!primed&&Date.now()-new Date(m.at).getTime()>2*60e3)||m.by===me.id||V.active()===c)return;
       if(Date.now()-new Date(m.at).getTime()>10*60e3)return;
-      V.incoming({title:"Logistics team is calling",sub:(m.name?m.name+" · ":"")+"internet call",from:m.name||"Logistics",onYes:function(){answer(c)}});
+      if(V.active())V.busy(c,me.name);
+      V.incoming({onNo:function(){V.busy(c,me.name)},title:"Logistics team is calling",sub:(m.name?m.name+" · ":"")+"internet call",from:m.name||"Logistics",onYes:function(){answer(c)}});
     });
     primed=true;
   }).catch(noop);

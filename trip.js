@@ -35,7 +35,7 @@ var css=document.createElement("style");css.textContent=[
 
 var sec=document.createElement("div");sec.className="tp hide";sec.id="tpS";
 sec.innerHTML=
-'<div><h3>On your trip</h3><p class="lead">Tap a sign to tell the Logistics team. Your location is added when your phone allows it.</p>'+
+'<div><h3>On your trip</h3><p class="lead">Tap a sign to tell the Logistics team. Share my trip tells them too. Your location is added when your phone allows it.</p>'+
 '<div class="tp-btns">'+["board","late","sos","arrived"].map(function(k){return'<button type="button" data-k="'+k+'">'+S.svg(k)+"<span>"+S.label[k]+"</span></button>"}).join("")+'</div>'+
 '<div class="tp-share"><button type="button" class="btn s" id="tpSh">Share my trip</button></div><div class="tp-msg" id="tpM" role="status"></div></div>'+
 '<div><h3>My week</h3><p class="lead">Set your working days and shift times. We use them for your pickup and drop reminders.</p><div class="wk" id="wk"></div>'+
@@ -65,8 +65,10 @@ q("#tpSh").onclick=function(){var m=q("#tpM"),d=new Date(new Date().toLocaleStri
   say2(m,"Getting your location…",true);
   loc().then(function(p){
     var t="I'm on my way with Sutherland transport"+(me&&me.name?" ("+me.name.split(" ")[0]+")":"")+"."+(w&&w.on?" My shift today is "+w.start+" to "+w.end+".":"")+(p.lat?" Live location: https://maps.google.com/?q="+p.lat+","+p.lng:"");
-    if(navigator.share)return navigator.share({title:"My trip",text:t}).then(function(){say2(q("#tpM"),"Shared.",true)},function(){say2(q("#tpM"),"")});
-    location.href="https://wa.me/?text="+encodeURIComponent(t);say2(q("#tpM"),"")})};
+    var tell=function(){if(!cr)return Promise.resolve();var o=who();o.kind="shared";if(p.lat){o.lat=p.lat;o.lng=p.lng}return api("tripEvent",[o]).catch(function(){})};
+    if(navigator.share)return navigator.share({title:"My trip",text:t}).then(function(){return tell().then(function(){say2(q("#tpM"),"Shared. The Logistics team can see it too.",true)})},function(){say2(q("#tpM"),"")});
+    return tell().then(function(){
+    location.href="https://wa.me/?text="+encodeURIComponent(t);say2(q("#tpM"),"")})})};
 
 /* my week */
 function drawWeek(items){

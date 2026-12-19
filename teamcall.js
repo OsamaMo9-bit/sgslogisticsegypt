@@ -120,7 +120,8 @@ function scan(){
     codes.forEach(function(x){if(seenTeam[x.c])return;seenTeam[x.c]=1;
       if(x.m.mine||V.active()===x.c||Date.now()-new Date(x.m.at).getTime()>10*60e3)return;
       var who=x.m.name||x.m.by||"A teammate";
-      V.incoming({title:who+" started a team call",sub:"Logistics team room · internet call",from:who,onYes:function(){join(x.c)}});
+      V.incoming({title:who+" started a team call",sub:"Logistics team room · internet call",from:who,onYes:function(){join(x.c)},onNo:function(){V.busy(x.c,myName())}});
+      if(V.active())V.busy(x.c,myName());
     });
   }).catch(noop);
   api("supportThreads").then(function(r){
@@ -128,7 +129,8 @@ function scan(){
     if(seenEmp===null){seenEmp={};items.forEach(function(t){var c=V.find(t.text);if(c)seenEmp[c]=1});return}
     items.forEach(function(t){var c=V.find(t.text);if(!c||seenEmp[c])return;seenEmp[c]=1;
       if(t.role==="admin"||V.active()===c)return;
-      V.incoming({title:(t.name||t.thread)+" is calling",sub:"Employee "+t.thread+" · internet call",from:t.name,onYes:function(){join(c,t.name||t.thread,"Connecting you to "+(t.name||"the employee")+"…")}});
+      if(V.active())V.busy(c,myName());
+      V.incoming({title:(t.name||t.thread)+" is calling",sub:"Employee "+t.thread+" · internet call",from:t.name,onNo:function(){V.busy(c,myName())},onYes:function(){join(c,t.name||t.thread,"Connecting you to "+(t.name||"the employee")+"…")}});
     });
   }).catch(noop);
 }

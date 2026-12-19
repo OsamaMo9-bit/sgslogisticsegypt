@@ -148,6 +148,18 @@ var I={
 function svg(p){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+"</svg>"}
 var styled=false;function style(){if(styled)return;styled=true;var s=document.createElement("style");s.textContent=CSS;document.head.appendChild(s)}
 
+/* ---------- call sounds: start, waiting, joined, left, mute, unmute, hang up, busy ---------- */
+var sx=null,SEQ={start:[[523,0,.12],[784,.14,.22]],wait:[[425,0,.9]],join:[[660,0,.1],[990,.11,.2]],left:[[660,0,.1],[440,.11,.2]],mute:[[520,0,.08],[350,.09,.13]],unmute:[[350,0,.08],[520,.09,.13]],end:[[494,0,.14],[392,.16,.14],[262,.32,.3]],busy:[[480,0,.32],[480,.55,.32],[480,1.1,.32],[480,1.65,.32]]};
+function play(k){try{sx=sx||new(window.AudioContext||window.webkitAudioContext)();if(sx.state==="suspended")sx.resume();var v=k==="wait"?.05:.13;
+  (SEQ[k]||[]).forEach(function(n){var o=sx.createOscillator(),g=sx.createGain(),t=sx.currentTime+n[1];o.type="sine";o.frequency.value=n[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setValueAtTime(v,t+n[2]*.7);g.gain.linearRampToValueAtTime(0,t+n[2]);o.connect(g);g.connect(sx.destination);o.start(t);o.stop(t+n[2]+.02)})}catch(e){}}
+function waiting(c){c.ringN=0;c.ringT=setInterval(function(){if(c.ended||c.t0||c.roster.length||++c.ringN>15){clearInterval(c.ringT);return}play("wait")},4000)}
+/* tell a caller you are busy, without joining the call */
+function busy(room,name){var m={t:"busy",to:"*",name:String(name||"").slice(0,60)};
+  if(window.SGS_CALL_TRANSPORT){var x=transport(room,"",{status:function(s){if(s==="ok"){x.send(m);setTimeout(x.leave,300)}},peers:noop});return}
+  loadLib().then(function(){var cl=mkClient(),ch=cl.channel("sgs-call-"+room,{config:{broadcast:{self:false,ack:true}}});
+    ch.subscribe(function(s){if(s==="SUBSCRIBED")ch.send({type:"broadcast",event:"sig",payload:m}).catch(noop).then(function(){cl.removeAllChannels().catch(noop)})})}).catch(noop)}
+function onBusy(c,m){if(c.roster.length)return;clearInterval(c.ringT);play("busy");status((String(m.name||"").split(" ")[0]||"The other person")+" is busy right now. Stay on the line, or leave and send a message.",true)}
+
 /* ---------- one call at a time ---------- */
 var C=null;
 function fmt(ms){var s=Math.max(0,Math.floor(ms/1000));var h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")}
@@ -209,7 +221,7 @@ function open(o){
         else if(s==="nolib")status("Couldn't reach the call service. Check your internet and try again.",true);
         else status("The connection dropped. Trying again…",true)}
     });
-    track(c);
+    track(c);play("start");waiting(c);
     tick();
     if(o.video)camera(true);
   }).catch(function(e){
@@ -223,7 +235,7 @@ function show(full){var c=C;if(!c)return;
   else{c.ov.classList.remove("on");setTimeout(function(){if(C===c&&!c.ov.classList.contains("on"))c.ov.hidden=true},450);c.pill.classList.add("on");try{c.prevFocus&&c.prevFocus.focus&&c.prevFocus.focus()}catch(e){}}
 }
 function status(t,bad){var c=C;if(!c)return;var e=c.q("vcSt");e.textContent=t||"";e.classList.toggle("bad",!!bad)}
-function mute(on){var c=C;if(!c)return;c.muted=on;if(c.stream)c.stream.getAudioTracks().forEach(function(t){t.enabled=!on});
+function mute(on){var c=C;if(!c)return;if(c.muted!==on)play(on?"mute":"unmute");c.muted=on;if(c.stream)c.stream.getAudioTracks().forEach(function(t){t.enabled=!on});
   ["vcMu","vcPm"].forEach(function(id){var b=c.q(id);b.setAttribute("aria-pressed",String(on));b.querySelector("svg").outerHTML=svg(on?I.micOff:I.mic)});
   c.q("vcMu").querySelector("span").textContent=on?"Unmute":"Mute";c.q("vcPm").setAttribute("aria-label",on?"Unmute":"Mute");
   track(c);
@@ -254,8 +266,9 @@ function showCams(c,g,list){
 /* ---------- people in the call ---------- */
 function onPeers(c,list){
   if(c.ended)return;
-  var seen={};list.forEach(function(p){seen[p.id]=p});
+  var seen={},was=c.roster.length;list.forEach(function(p){seen[p.id]=p});
   c.roster=list.filter(function(p){return p.id!==c.key}).sort(function(a,b){return a.at-b.at});
+  if(c.roster.length>was){clearInterval(c.ringT);play("join")}else if(c.roster.length<was)play("left");
   if(c.roster.length>=MAX)status("This call is full ("+MAX+" people). Some people may not hear everyone.",true);
   c.roster.forEach(function(p){if(!c.peers[p.id]&&c.key<p.id)connect(c,p.id,true)});
   Object.keys(c.peers).forEach(function(id){if(!seen[id])drop(c,id)});
@@ -283,6 +296,7 @@ function connect(c,id,init,sid){
 }
 function flush(p){var l=p.cand;p.cand=[];l.forEach(function(x){p.pc.addIceCandidate(x).catch(noop)})}
 function onSignal(c,m){
+  if(m&&m.t==="busy"&&!c.ended){onBusy(c,m);return}
   if(!m||m.to!==c.key||c.ended)return;
   var p=c.peers[m.from];
   if(m.t==="offer"){
@@ -293,7 +307,7 @@ function onSignal(c,m){
   }else if(m.t==="ice"){
     if(!p||p.sid!==m.s)return;
     if(p.pc.remoteDescription&&p.pc.remoteDescription.type)p.pc.addIceCandidate(m.c).catch(noop);else p.cand.push(m.c);
-  }else if(m.t==="bye"){if(p)drop(c,m.from);c.roster=c.roster.filter(function(r){return r.id!==m.from});paint()}
+  }else if(m.t==="bye"){if(p)drop(c,m.from);if(c.roster.some(function(r){return r.id===m.from}))play("left");c.roster=c.roster.filter(function(r){return r.id!==m.from});paint()}
 }
 function close(p){clearTimeout(p.timer);try{p.pc.ontrack=p.pc.onicecandidate=p.pc.onconnectionstatechange=null;p.pc.close()}catch(e){}if(p.audio){p.audio.srcObject=null;p.audio.remove()}}
 function drop(c,id){var p=c.peers[id];if(!p)return;close(p);delete c.peers[id];if(c.ana[id]){try{c.ana[id].src.disconnect()}catch(e){}delete c.ana[id]}}
@@ -335,7 +349,7 @@ function loop(){
 function tick(){var c=C;if(!c||c.ended)return;var t=c.t0?fmt(Date.now()-c.t0):c.roster.length?"Connecting…":"Waiting";c.q("vcTm").textContent=t;c.q("vcPt").textContent=c.t0?t+" · tap to return":"Tap to return";c.timers.push(setTimeout(tick,1000))}
 
 function leave(c,silent){
-  if(c.ended)return;c.ended=true;
+  if(c.ended)return;c.ended=true;clearInterval(c.ringT);if(!silent)play("end");
   Object.keys(c.peers).forEach(function(id){if(c.tx)c.tx.send({t:"bye",to:id,from:c.key});drop(c,id)});
   if(c.tx)c.tx.leave();
   if(c.vt){c.vt.onended=null;c.vt.stop();c.vt=null}
@@ -403,7 +417,7 @@ function decorate(root,sel,label,onJoin){
 }
 
 window.SGSCall={
-  open:open,peek:peek,incoming:incoming,decorate:decorate,
+  open:open,busy:busy,sound:play,peek:peek,incoming:incoming,decorate:decorate,
   code:function(){return rid(12)},
   find:function(t){var m=MARK.exec(String(t||""));return m?m[1].toLowerCase():null},
   text:function(lead,code){return lead+" Join: #call-"+code},

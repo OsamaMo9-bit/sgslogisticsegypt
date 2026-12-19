@@ -155,7 +155,8 @@ function deco(){
 }
 function badge(n){var b=q('nav button[data-t="help"]');if(!b)return;var e=q(".hb",b);if(!n){if(e)e.remove();return}if(!e){if(getComputedStyle(b).position==="static")b.style.position="relative";e=document.createElement("span");e.className="hb";b.appendChild(e)}e.textContent=n>9?"9+":n;e.setAttribute("aria-label",n+" new messages")}
 function meta(){if(!window.cr||!window.me||document.hidden)return;var open=tab==="help";
-  callD("meta",open&&window.last?{read:last}:{}).then(function(r){state=r;badge(open?0:r.unread);if(open)deco()}).catch(noop)}
+  callD("meta",open&&window.last?{read:last}:{}).then(function(r){state=r;badge(open?0:r.unread);
+  var ls=q("#v-help .mh span");if(ls&&r.last){var on=Date.now()-new Date(r.last).getTime()<12e4,same=new Date(r.last).toDateString()===new Date().toDateString();ls.textContent=on?"Online now":"Last seen "+(same?"":new Date(r.last).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Africa/Cairo"})+" ")+hhmm(r.last)}if(open)deco()}).catch(noop)}
 setInterval(function(){if(tab==="help")meta()},6000);setInterval(function(){if(tab!=="help")meta()},25000);setTimeout(meta,3500);
 if(cH){
   new MutationObserver(function(l){if(l.some(function(m){return[].some.call(m.addedNodes,function(n){return n.classList&&n.classList.contains("bub")})}))deco()}).observe(cH,{childList:true});

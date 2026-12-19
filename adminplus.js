@@ -46,18 +46,21 @@ if(te){var ev=document.createElement("button");ev.className="tc-btn vid";ev.type
 /* ---------- alerts on this device: new messages, calls, meetings ---------- */
 var can="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window,ab=q("#apA"),sub=null;
 function u8(s){var p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
-function alUI(on){if(ab){ab.textContent=on?"Alerts are on":"Turn on alerts";ab.setAttribute("aria-pressed",String(on))}}
+function alUI(on){[ab].concat(qa("[data-al]")).forEach(function(b){if(b){b.textContent=on?"Alerts are on":"Turn on alerts";b.setAttribute("aria-pressed",String(on))}})}
+/* messages show in the Team room and in Settings */
+function alSay(t,ok){say(q("#rE"),t,ok);var s=q("#s3M");if(s)say(s,t,ok)}
+window.SGSAlerts={toggle:function(){if(ab)ab.click()},find:function(){if(cr)findSub()}};
 function save(s){var j=s.toJSON();return callD("alertOn",{endpoint:s.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth}).then(function(){sub=s;remember(cr.login);alUI(true)})}
 if(ab)ab.onclick=function(){
-  if(!can)return say(q("#rE"),"This browser can't show alerts. On iPhone, add the site to the Home Screen first.");
-  ab.disabled=true;say(q("#rE"),"");
+  if(!can)return alSay("This browser can't show alerts. On iPhone, add the site to the Home Screen first.");
+  ab.disabled=true;alSay("");
   var done=function(){ab.disabled=false};
-  if(sub){callD("alertOff",{endpoint:sub.endpoint}).then(function(){sub=null;remember("");alUI(false);say(q("#rE"),"Alerts are off on this device.",true)}).catch(function(x){say(q("#rE"),x.message)}).then(done);return}
+  if(sub){callD("alertOff",{endpoint:sub.endpoint}).then(function(){sub=null;remember("");alUI(false);alSay("Alerts are off on this device.",true)}).catch(function(x){alSay(x.message)}).then(done);return}
   Notification.requestPermission().then(function(p){if(p!=="granted")throw new Error("Allow notifications for this site in your browser, then try again.");return navigator.serviceWorker.register("sw.js",{scope:"./"})})
    .then(function(){return Promise.all([navigator.serviceWorker.ready,callD("alertKey")])})
    .then(function(a){return a[0].pushManager.getSubscription().then(function(s){return s||a[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(a[1].key)})})})
-   .then(save).then(function(){say(q("#rE"),"Alerts are on. This device now gets team alerts for messages, calls and meetings.",true)})
-   .catch(function(x){say(q("#rE"),x.message||"Alerts could not be turned on.")}).then(done);
+   .then(save).then(function(){alSay("Alerts are on. This device now gets team alerts for messages, calls and meetings.",true)})
+   .catch(function(x){alSay(x.message||"Alerts could not be turned on.")}).then(done);
 };
 function remember(v){try{v?localStorage.setItem("sgs_adm_al",v):localStorage.removeItem("sgs_adm_al")}catch(e){}}
 /* show the right label when this admin already turned alerts on here */
@@ -72,7 +75,8 @@ card.innerHTML='<div class="hd"><h3>Meetings and events</h3><button class="b g" 
  '<label>Date and time (Cairo)<input id="evW" type="datetime-local" required></label><label>Length<select id="evM"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="480">All day</option></select></label>'+
  '<label>Place<input id="evP" maxlength="80" placeholder="Online call, or an office"></label><label class="wd">Note<input id="evO" maxlength="300"></label><div class="r wd"><button class="b" id="evS">Save and tell the team</button></div></form>'+
  '<div class="msg" id="evE" role="status"></div><ul id="evL"></ul>';
-var fc=q("#t-room>.c");room.insertBefore(card,fc);
+/* its own tab, Meet (admin3.js adds the button) */
+var ms=document.createElement("div");ms.id="t-meet";ms.className="hide";ms.innerHTML='<h2>Meet</h2><p style="color:var(--soft);margin-top:6px">Plan meetings and events, say if you are going, and join the call from here.</p>';ms.appendChild(card);q("#app").appendChild(ms);
 var items=[];
 function cz(d,o){o.timeZone="Africa/Cairo";return new Date(d).toLocaleString("en-GB",o)}
 function cairoNow(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute}
@@ -93,8 +97,9 @@ q("#evL").addEventListener("click",function(e){var b=e.target.closest("button[da
 function ics(v){var f=function(d){return new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,"")},t=function(s){return String(s||"").replace(/([\\;,])/g,"\\$1").replace(/\r?\n/g,"\\n")},s=new Date(v.starts).getTime();
   var x=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SGS Logistics Egypt//EN","BEGIN:VEVENT","UID:sgs-"+v.id+"@sgslogisticsegypt","DTSTAMP:"+f(Date.now()),"DTSTART:"+f(s),"DTEND:"+f(s+v.mins*6e4),"SUMMARY:"+t(v.title),"LOCATION:"+t(v.place),"DESCRIPTION:"+t(v.note),"BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY","DESCRIPTION:"+t(v.title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   var l=document.createElement("a");l.href=URL.createObjectURL(new Blob([x],{type:"text/calendar"}));l.download="meeting.ics";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},800)}
-setInterval(function(){if(cr&&!room.classList.contains("hide"))loadEv()},20000);
-var ot=window.tab;window.tab=function(t){ot(t);if(t==="room"&&cr){loadEv(true);findSub()}};
+setInterval(function(){if(cr&&!ms.classList.contains("hide"))loadEv()},20000);
+window.SGSMeet=function(){loadEv(true)};
+var ot=window.tab;window.tab=function(t){ot(t);if(t==="room"&&cr)findSub()};
 
 /* ---------- employee chat: reactions and read receipts ---------- */
 var EM=["❤️","👍","👎","😂","‼️","❓"],NM=["Love","Like","Dislike","Laugh","Emphasise","Question"],cm=q("#cm"),state={seen:0,reacts:[]},forT=null;
@@ -102,7 +107,7 @@ function deco(){if(forT!==th)return;var by={};state.reacts.forEach(function(r){(
   qa(".bub[data-r]",cm).forEach(function(b){var t=(by[b.dataset.r]||[]).join(""),o=q(".rx",b);b.tabIndex=0;if((o?o.textContent:"")===t)return;if(o)o.remove();b.classList.toggle("hasrx",!!t);if(t){o=document.createElement("span");o.className="rx";o.textContent=t;b.appendChild(o)}});
   var mine=qa(".bub.me[data-r]",cm),m=mine[mine.length-1],r=q(".rdl",cm);if(!m)return;if(!r){r=document.createElement("div");r.className="rdl"}
   var x=+m.dataset.r<=state.seen?"Read"+(state.seenAt?" "+cz(state.seenAt,{hour:"2-digit",minute:"2-digit"}):""):"Delivered";if(r.textContent!==x)r.textContent=x;if(m.nextSibling!==r)m.after(r)}
-function meta(){if(!cr||!th||document.hidden||q("#t-chat").classList.contains("hide"))return;var t=th,b=qa(".bub[data-r]",cm).pop();callD("meta",{thread:t,read:b?+b.dataset.r:0}).then(function(r){if(t!==th)return;state=r;forT=t;deco()}).catch(noop)}
+function meta(){if(!cr||!th||document.hidden||q("#t-chat").classList.contains("hide"))return;var t=th,b=qa(".bub[data-r]",cm).pop();callD("meta",{thread:t,read:b?+b.dataset.r:0}).then(function(r){if(t!==th)return;state=r;forT=t;deco();var l=q("#apSeen");if(!l){l=document.createElement("div");l.id="apSeen";q("#cv .tc-ch").after(l)}if(window.seenTxt)l.innerHTML=seenTxt(r.last)}).catch(noop)}
 setInterval(meta,6000);
 if(cm){new MutationObserver(function(l){if(l.some(function(m){return[].some.call(m.addedNodes,function(n){return n.classList&&n.classList.contains("bub")})})){deco();meta()}}).observe(cm,{childList:true});
   var tray=function(b){var o=q(".tbk");if(o){var same=o.parentNode===b;o.remove();if(same)return}var cur=(state.reacts.filter(function(r){return r.mine&&String(r.row)===b.dataset.r})[0]||{}).e,t=document.createElement("div");t.className="tbk";
