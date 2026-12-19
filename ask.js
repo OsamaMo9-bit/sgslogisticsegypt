@@ -2,6 +2,7 @@
    A searchable, tappable question bank grouped by topic. Every answer repeats a fact that is
    already on this site (Policy FAQ, SPOC guide and FAQ, Refund FAQ, Library, Trip rules).
    If the answer is not here, "Didn't find it?" leads to the Help chat, the internet call and the hotline.
+   "Asked most" taps open six common answers, and a "Have a question?" card on Home opens Ask.
    Ask is the first set inside the FAQ tab (Ask, Policy FAQ, SPOC FAQ). Load after portal2.js and faq.js. Colours follow the Sutherland Kit and mode.js day / dark. */
 (function () {
 "use strict";
@@ -212,7 +213,7 @@ v.appendChild(xp);
 var ld = q(".lead", v); if (ld) ld.textContent = "Ask a question, or open the full Policy FAQ and SPOC FAQ.";
 
 /* search */
-var S = q("#akS", v), R = q("#akR", v), N = q("#akN", v), EM = q("#akE", v), topic = "";
+var S = q("#akS", v), R = q("#akR", v), N = q("#akN", v), EM = q("#akE", v), topic = "", P = null;
 function norm(s) { return String(s).toLowerCase().replace(/[\u2019']/g, "").replace(/[-_]/g, " "); }
 function words(s) { return norm(s).split(/\s+/).filter(Boolean); }
 B.forEach(function (b) { b.hay = norm([b[1], b[2], b[4], SRC[b[3]][0]].join(" ")); });
@@ -239,6 +240,7 @@ function render() {
   EM.hidden = n > 0;
   var tn = topic ? T.filter(function (t) { return t[0] === topic; })[0][1] : "";
   N.textContent = n ? (n + (n === 1 ? " answer" : " answers") + (tn ? " in " + tn : "") + (ws.length ? " for \u201c" + S.value.trim() + "\u201d" : "")) : "No answers found.";
+  if (P) P.hidden = !!(ws.length || topic);
 }
 var tmr; S.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(render, 90); });
 S.addEventListener("keydown", function (e) { if (e.key === "Escape") { S.value = ""; render(); } });
@@ -298,6 +300,52 @@ if (!/^#faq/.test(location.hash)) askOn();
 /* older links to an "ask" tab open the FAQ tab on Ask */
 var oShow = window.show;
 window.show = function (x) { if (x === "ask") { oShow("faq"); askOn(); window.scrollTo({ top: 0 }); return; } oShow(x); };
+
+/* "Asked most": six common questions, one tap opens the answer (shown before any search or topic) */
+var POP = ["My cab is more than 15 minutes late.", "What are the cancellation cut-offs?", "Is there a penalty for no-shows?", "When can I ask for a refund?", "I forgot my app password.", "Who gets free transport?"]
+  .filter(function (t) { return B.some(function (b) { return b[1] === t; }); });
+if (POP.length) {
+  P = document.createElement("div"); P.className = "ak-p"; P.id = "akP";
+  P.innerHTML = '<p class="ak-ph">Asked most</p><div class="ak-pp">' + POP.map(function (t) { return '<button type="button" data-q="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") + "</div>";
+  q(".ak-c", pane).insertAdjacentElement("afterend", P);
+  P.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-q]"); if (!b) return;
+    var d = qa("details.ak-q", R).filter(function (x) { var s = q("summary", x); return s && s.textContent === b.dataset.q; })[0]; if (!d) return;
+    d.open = true;
+    try { d.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) { d.scrollIntoView(); }
+    var su = q("summary", d); if (su) su.focus({ preventScroll: true });
+  });
+}
+/* "Have a question?" card on Home opens Ask with the search box ready */
+var hs = q("#v-home .stats");
+if (hs && !q("#akHm")) {
+  var hm = document.createElement("button"); hm.type = "button"; hm.className = "ak-hm"; hm.id = "akHm";
+  hm.innerHTML = '<span class="i">' + I.find + '</span><span><b>Have a question?</b><small>Search ' + B.length + " quick answers</small></span>" + I.go;
+  hm.onclick = function () { show("ask"); setTimeout(function () { S.focus(); }, 350); };
+  hs.insertAdjacentElement("beforebegin", hm);
+}
+var st2 = document.createElement("style"); st2.textContent = [
+"#v-faq .ak-p{margin:6px 0 4px}",
+"#v-faq .ak-ph{margin:0 2px 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}",
+"#v-faq .ak-pp{display:flex;flex-wrap:wrap;gap:8px}",
+"#v-faq .ak-pp button{min-height:44px;padding:10px 14px;border-radius:16px;border:1.5px solid rgba(142,209,252,.3);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s}",
+"#v-faq .ak-pp button:hover{border-color:#D6206E}",
+"#v-faq .ak-pp button:active{transform:scale(.96)}",
+"#v-faq .ak-pp button:focus-visible{outline:3px solid #8ED1FC;outline-offset:2px}",
+".ak-hm{display:flex;align-items:center;gap:14px;width:100%;margin:18px 0 0;min-height:64px;padding:12px 16px;border-radius:22px;border:1px solid rgba(142,209,252,.3);background:linear-gradient(140deg,#16143F,#0F0E2D);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}",
+".ak-hm:active{transform:scale(.98)}",
+".ak-hm:focus-visible{outline:3px solid #8ED1FC;outline-offset:2px}",
+".ak-hm .i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#D6206E}",
+".ak-hm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+".ak-hm>span:nth-child(2){flex:1;display:grid;gap:2px}",
+".ak-hm b{font-size:17px;font-weight:700}",
+".ak-hm small{font-size:14px;color:#C9C6E6}",
+".ak-hm>svg{opacity:.7}",
+"html[data-theme=light] #v-faq .ak-pp button{border-color:rgba(22,20,63,.28);background:#fff;color:#16143F;box-shadow:0 10px 26px -20px rgba(22,20,63,.4)}",
+"html[data-theme=light] #v-faq .ak-pp button:focus-visible{outline-color:#D6206E}",
+"html[data-theme=light] .ak-hm:focus-visible{outline-color:#D6206E}",
+"@media(prefers-reduced-motion:reduce){#v-faq .ak-pp button,.ak-hm{transition:none}}"
+].join("\n"); document.head.appendChild(st2);
 
 render();
 /* deep links: #ask, or #ask=words to open with a search */
