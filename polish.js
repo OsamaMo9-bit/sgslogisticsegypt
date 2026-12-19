@@ -102,7 +102,7 @@ if(cv){
   qa("p",cv).forEach(function(p){if(/^01000094944 · 1 Alexandria/.test(p.textContent.trim())){
     var m=document.createElement("div");m.className="ivr";
     m.innerHTML='<div><kbd>1</kbd>Alexandria</div><div><kbd>2</kbd>Cairo</div>'+
-      '<div class="lv2"><kbd>1</kbd>Information</div><div class="lv2"><kbd>2</kbd>Complaints</div><div class="lv2"><kbd>3</kbd>Trip tracking</div><div class="lv2"><kbd>4</kbd>Urgent admin</div>';
+      '<div class="lv2"><kbd>1</kbd>Information</div><div class="lv2"><kbd>2</kbd>Complaints</div><div class="lv2"><kbd>4</kbd>Urgent admin</div>';
     p.textContent="01000094944, then choose:";p.insertAdjacentElement("afterend",m)}});
 }
 })();
