@@ -61,6 +61,8 @@ var ROUND = { o: .8, u: 1, w: 1, q: .7 };
 var SHOTS = [{ z: 1, x: 0, yaw: 0 }, { z: 1.22, x: .05, yaw: .75 }, { z: .92, x: -.05, yaw: -.75 }, { z: 1.3, x: 0, yaw: .15 }];
 /* a guide who also has a side photo gets real side cameras; flip turns her the other way, towards the board */
 var SIDES = [{ z: 1, x: 0, yaw: 0 }, { z: 1.12, x: .03, yaw: .5 }, { side: 1, flip: 1, z: 1.04, x: -.03, yaw: 0 }, { z: 1.3, x: 0, yaw: .1 }, { side: 1, flip: 1, z: 1.3, x: -.02, yaw: 0 }];
+/* the opening: far enough back to fill the whole screen, with room beside her for the title */
+var WIDE = { z: .64, x: .16, yaw: 0, wide: 1 };
 
 window.SGGuide = function (canvas) {
   var gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
@@ -106,7 +108,7 @@ window.SGGuide = function (canvas) {
     var z = Math.min(1, (A - .02) / vh, .96 / vw); vw *= z; vh *= z;
     var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * A, hy = (ey + F.chin * A) / 2;
     var hx = moving ? Math.sin(now * .47) * .004 + Math.sin(now * .29 + 2) * .004 : 0, hv = moving ? Math.sin(now * .38 + 1) * .004 : 0;
-    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + (cam.x + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
+    var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + ((cam.wide && W < H ? 0 : cam.x) + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
     gl.uniform1f(U("time"), now % 1000); gl.uniform2f(U("gaze"), S.gx * side, S.gy);
     gl.uniform1f(U("asp"), A); gl.uniform1f(U("flip"), cam.flip ? 1 : 0); gl.uniform1f(U("nose"), F.nose || F.cx); gl.uniform1f(U("low"), F.low || 0); gl.uniform1f(U("rnd"), F.round || .88);
     gl.bindTexture(gl.TEXTURE_2D, T);
@@ -161,7 +163,7 @@ window.SGGuide = function (canvas) {
     },
     /* cut to another camera */
     shot: function (n) { if (still.matches || !who) return;
-      var list = who.side ? SIDES : SHOTS, next = list[n % list.length];
+      var list = who.side ? SIDES : SHOTS, next = n === "wide" ? WIDE : list[n % list.length];
       if (next.side && !tex[who.side.u]) next = SHOTS[1]; /* side photo still on its way */
       cam = next; F = cam.side ? who.side : who; T = tex[cam.side ? F.u : F.f] || T; camT = performance.now() / 1000; S.yaw = cam.yaw * .8; S.gx = -S.yaw * .75; draw() },
     /* look away for a moment, for example at the board beside her */
