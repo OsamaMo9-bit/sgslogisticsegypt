@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F0E2D">
+<title>Get the app · SGS Logistics Egypt</title>
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+/* the admin app and the employee app install separately */
+var ADMIN=/[?&]for=admin/.test(location.search);
+(function(){var l=document.createElement("link");l.rel="manifest";l.href=ADMIN?"admin.webmanifest":"manifest.webmanifest";document.head.appendChild(l);
+try{var t=localStorage.getItem("sgs-theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.className="day"}catch(e){}})();
+</script>
+<style>
+:root{--bg:#0F0E2D;--card:#1B1948;--ink:#F7F6FB;--soft:#C9C6E6;--line:#37336F;--sky:#8ED1FC;--mag:#D6206E;--ok:#5EE0A0;--bad:#FF9C94;--warn:#FFD27A}
+.day{--bg:#F3F3F9;--card:#fff;--ink:#16143F;--soft:#55597A;--line:#D9DAE6;--sky:#0B5A91;--ok:#1E7E34;--bad:#B3150E;--warn:#8A5A00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 60px}a{color:var(--sky)}.bk{display:inline-flex;align-items:center;min-height:44px}
+header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:14px 0 26px}header img{width:84px;height:84px;border-radius:21px;box-shadow:0 16px 40px -16px rgba(0,0,0,.6)}h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}header p{margin:6px 0 0;color:var(--soft)}
+h2{font-size:23px;letter-spacing:-.02em;margin:38px 0 12px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--mag);color:#fff;font:650 17px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}.b.g{background:rgba(142,209,252,.16);color:var(--ink)}.day .b.g{background:#E6E8F2}[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--card)}.tabs button{min-height:48px;border:0;border-radius:14px;background:none;color:var(--soft);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:#4A47A3;color:#fff}
+.box{margin-top:12px;padding:20px 22px;border-radius:24px;background:var(--card)}ol{margin:0;padding-left:24px}li{margin:8px 0}li::marker{color:var(--sky);font-weight:700}.box p{margin:14px 0 0;color:var(--soft)}
+.ck{list-style:none;margin:0;padding:6px 22px;border-radius:24px;background:var(--card)}.ck li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:13px 0;border-top:1px solid var(--line)}.ck li:first-child{border:0}.ck b{font-weight:600}.ck span{text-align:right;color:var(--soft)}.ck .ok{color:var(--ok)}.ck .bad{color:var(--bad)}.ck .warn{color:var(--warn)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none;padding:8px 0}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;padding-left:16px;font-size:24px;color:var(--sky)}details[open] summary::after{content:"\2212"}details p{margin:0 0 18px;color:var(--soft);max-width:65ch}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+</style></head><body><main>
+<a class="bk" id="bk" href="portal.html">Back to the portal</a>
+<header><img src="icon-192.png" alt="" width="84" height="84"><div><h1 id="h">Get the SGS Transport app</h1><p id="sub">Your trips, reminders and chat, one tap from your home screen. Free, with no store account.</p></div></header>
+<button class="b" id="go" type="button" hidden>Install the app</button>
+<p id="st" role="status"></p>
+
+<h2>Install it on your device</h2>
+<div class="tabs" role="tablist" aria-label="Your device"><button type="button" role="tab" data-k="and">Android</button><button type="button" role="tab" data-k="ios">iPhone, iPad</button><button type="button" role="tab" data-k="win">Windows, Mac</button></div>
+<div class="box" id="and" role="tabpanel"><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap <b>Install the app</b> above. If you don't see it, tap the three dots at the top right, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open the app from your home screen and sign in.</li><li>Tap <b>Allow</b> when it asks to send notifications.</li></ol><p>On Samsung Internet, tap the menu, then Add page to, then Home screen.</p></div>
+<div class="box" id="ios" role="tabpanel" hidden><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (a square with an arrow up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open the app <b>from your home screen</b>, sign in, and turn on alerts.</li></ol><p>Alerts need iOS 16.4 or newer, and they work only in the app on your home screen, not in a Safari tab.</p></div>
+<div class="box" id="win" role="tabpanel" hidden><ol><li>Open this page in <b>Edge</b> or <b>Chrome</b>.</li><li>Click <b>Install the app</b> above, or the install icon at the right end of the address bar.</li><li>Choose <b>Install</b>. The app opens in its own window.</li><li>To keep it close, right-click its icon and choose <b>Pin to taskbar</b>.</li></ol><p>On a Mac with Safari: File, then Add to Dock. On a work computer your IT team may block installing. The website works the same.</p></div>
+
+<h2>Check my connection</h2>
+<ul class="ck" id="ck"></ul>
+<p><button class="b g" id="re" type="button">Check again</button></p>
+
+<h2>Questions about the app</h2>
+<details><summary>Is it in Google Play or the App Store?</summary><p>No. You install it from this page. Install it only from osamamo9-bit.github.io/sgslogisticsegypt, and never from a file or link someone sends you.</p></details>
+<details><summary>Is there an APK file?</summary><p>You don't need one. On Android, Chrome makes and installs the app for you, and it updates by itself. If someone sends you an APK with our name, don't install it. Tell the Logistics team.</p></details>
+<details><summary>Can I install an APK on an iPhone or Windows?</summary><p>No. APK files work only on Android. On an iPhone use Add to Home Screen, and on Windows use Install in Edge or Chrome.</p></details>
+<details><summary>Is this the same as the SMART app?</summary><p>No. SMT Employee is the app where you board, track your cab and cancel trips. You get it from Google Play or the App Store. This app is for your shifts, reminders, guide, refunds and chat with the Logistics team.</p></details>
+<details><summary>How do I update it?</summary><p>You don't have to. It gets the newest version each time you open it with internet.</p></details>
+<details><summary>I get no alerts. What do I do?</summary><p>Run the check above. If alerts are blocked, open your phone's Settings, find this app or your browser, and allow notifications. On an iPhone, open the app from the home screen. Also check that Focus or Do Not Disturb is off.</p></details>
+<details><summary>When do reminders arrive?</summary><p>Before your pickup and your drop, using the shifts you saved in My week. If My week is empty, there is nothing to remind you about.</p></details>
+<details><summary>Does it work without internet?</summary><p>Pages you opened before can still open. Chat, trips and sign in need internet. When the connection returns, the app reconnects by itself.</p></details>
+<details><summary>I forgot my PIN.</summary><p>Ask the Logistics team. They give you a starting PIN that works for 8 hours, and then you choose your own.</p></details>
+<details><summary>Is my sign-in safe?</summary><p>You stay signed in with a private key on your device, not with your PIN. Sign out if you share your phone or computer, and never give your PIN to anyone, including the Logistics team.</p></details>
+<details><summary>How do I remove it?</summary><p>Remove it like any other app: press and hold its icon on a phone, or uninstall it from the Start menu on Windows. Your account stays.</p></details>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),dev=ios?"ios":/Android/.test(ua)?"and":"win",ev=null,inApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(ADMIN){$("h").textContent="Get the SGS Admin app";$("sub").textContent="Team room, chats, SOS alerts and reports, one tap away. For the Logistics team only.";$("bk").href="admin.html";$("bk").textContent="Back to the admin page"}
+if(ios&&ADMIN)$("st").textContent="Open the admin page in Safari first, then add it to your home screen from there.";
+function tab(k){document.querySelectorAll(".tabs button").forEach(function(b){var on=b.dataset.k===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.dataset.k).hidden=!on})}
+document.querySelector(".tabs").onclick=function(e){if(e.target.dataset.k)tab(e.target.dataset.k)};
+document.querySelector(".tabs").onkeydown=function(e){var L=["and","ios","win"],i=L.indexOf(e.target.dataset.k),d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?2:0;if(d&&i>-1){var k=L[(i+d)%3];tab(k);document.querySelector('[data-k="'+k+'"]').focus()}};tab(dev);
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;$("go").hidden=false});
+addEventListener("appinstalled",function(){$("go").hidden=true;$("st").textContent="Installed. Open it from your home screen or Start menu."});
+$("go").onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;$("go").hidden=true})};
+var URL0="https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/";
+function row(n,t,c){var l=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=n;s.textContent=t;s.className=c||"";l.append(b,s);$("ck").append(l);return function(t2,c2){s.textContent=t2;s.className=c2||""}}
+function check(){$("ck").textContent="";
+ row("Internet",navigator.onLine===false?"Not connected":"Connected",navigator.onLine===false?"bad":"ok");
+ var srv=row("Sign-in and chat server","Checking…"),t0=performance.now(),c=new AbortController(),tm=setTimeout(function(){c.abort()},12000);
+ fetch(URL0,{mode:"no-cors",cache:"no-store",signal:c.signal}).then(function(){var ms=Math.round(performance.now()-t0);srv(ms>3000?"Working, but slow":"Working",ms>3000?"warn":"ok")}).catch(function(){srv("Can't reach it. Try mobile data or another Wi-Fi.","bad")}).then(function(){clearTimeout(tm)});
+ var N=window.Notification,can=N&&"PushManager" in window&&"serviceWorker" in navigator;
+ row("Alerts and reminders",!can?(ios?"Open the app from your home screen":"Not supported in this browser"):N.permission==="granted"?"Allowed":N.permission==="denied"?"Blocked in your settings":"Not turned on yet. Sign in to turn them on.",!can?"warn":N.permission==="granted"?"ok":N.permission==="denied"?"bad":"warn");
+ var of=row("Opens without internet","Checking…");if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){of("Ready","ok")}).catch(function(){of("Not available here","warn")});else of("Not supported in this browser","warn");
+ row("Installed",inApp?"Yes, you are in the app":"You are in the browser",inApp?"ok":"")}
+$("re").onclick=check;check();
+})();
+</script></body></html>
