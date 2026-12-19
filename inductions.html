@@ -181,7 +181,7 @@ text{font-family:Archivo,system-ui,sans-serif}
 </section>
 
 <script src="signs.js?v=2"></script>
-<script src="guide.js?v=1"></script>
+<script src="guide.js?v=2"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -445,7 +445,7 @@ let guide=null,G=HOSTS[0],line=[];
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
 function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
- if(guide){guide.set(G.k);guide.run(true)}else $('host').style.backgroundImage=`url("${IMG+G.f}")`}
+ if(guide){guide.set(G.k);guide.run(true);guide.shot(0)}else $('host').style.backgroundImage=`url("${IMG+G.f}")`}
 const LEAD=['','Next.','Also:','And one last thing.'];
 function est(s){return voice?Math.max(DUR,s.split(/\s+/).length*400+1100):DUR}
 function speakBeat(lead=''){const my=++bt;sDone=!voice;if(!voice)return;line.forEach(s=>s.classList.remove('said'));say(LES[cur][beat],()=>{if(my!==bt)return;sDone=true;setTimeout(()=>{if(my===bt)next()},450)},lead,line)}
@@ -474,13 +474,15 @@ function go(b,lead=''){
  document.querySelectorAll('#scene [data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=beat));
  line=caption(LES[cur][beat],!voice||!playing);
  const hx=document.querySelector('.hlx');hx.classList.remove('in');void hx.offsetWidth;$('hlN').textContent=String(beat+1).padStart(2,'0')+' / '+String(LES[cur].length).padStart(2,'0');$('hlT').innerHTML=(HL[cur]||[])[beat]||'';hx.classList.add('in');
+ /* a new camera for each point, and she looks over at the board as it changes */
+ if(guide){guide.shot(beat+1);const wide=$('stage').getBoundingClientRect().left>$('host').getBoundingClientRect().left+40;guide.glance(wide?1:0,wide?.15:1,1.1)}
  left=est(LES[cur][beat]);
  [...$('seg').children].forEach((e,k)=>{e.className=k<beat?'done':k===beat?'run':'';e.style.setProperty('--dur',left+'ms')});
  if(playing){arm();speakBeat(lead)}else{hush();$('seg').children[beat].classList.add('paused')}
 }
 function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeout(()=>{tDone=true;next()},left)}
 function end(){
- hush();$('call').classList.add('ask');$('hlN').textContent='';$('hlT').textContent='Your turn';say(QA[cur][0],null,'Now a question for you.');
+ hush();$('call').classList.add('ask');$('hlN').textContent='';$('hlT').textContent='Your turn';if(guide)guide.shot(3);say(QA[cur][0],null,'Now a question for you.');
  [...$('seg').children].forEach(e=>e.className='done');
  if(!done.includes(cur)){done.push(cur);save();list()}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
