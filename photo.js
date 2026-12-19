@@ -74,7 +74,10 @@ function fetchAll(){var ids=Object.keys(want).slice(0,60);if(!ids.length||!windo
   F("many",{ids:ids}).then(function(r){Object.keys(r.items).forEach(function(i){PH[i]=r.items[i]});all();if(Object.keys(want).length)fetchAll()}).catch(function(){ids.forEach(function(i){delete PH[i]})})}
 function add(host,id,name,before){var a=q(":scope>.phv",host);if(!a){a=document.createElement("span");a.className="phv";a.setAttribute("aria-hidden","true");host.insertBefore(a,before||host.firstChild)}
   var im=ask(id),k=id+(im?im.length:0)+name;if(a.dataset.k!==k){a.dataset.k=k;face(a,name,im)}}
+/* a face anywhere: <span class="phv" data-face="ID" data-name="Name"> */
+window.SGSFace=function(e){var im=ask(e.dataset.face),k=im?im.length:0;if(e.dataset.k!==String(k)){e.dataset.k=k;face(e,e.dataset.name,im)}};
 function all(){
+  qa("[data-face]").forEach(SGSFace);
   qa("#cl .cl[data-t]").forEach(function(c){var b=q("b",c);c.classList.add("wph");add(c,c.dataset.t,b&&b.firstChild?b.firstChild.nodeValue:"")});
   qa("#rvT tr[data-id]").forEach(function(r){var b=q("td>b",r);if(b)add(b.parentNode,r.dataset.id,b.textContent)});
   qa("#rMem div[data-id]").forEach(function(d){var i=q("i",d),im=ask("adm:"+d.dataset.id);if(im&&i.dataset.k!==String(im.length)){i.dataset.k=String(im.length);face(i,"",im);i.style.backgroundSize="cover"}});

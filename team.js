@@ -88,7 +88,7 @@ function members(list){
   q("#rMem").innerHTML=(list||[]).map(function(p){var on=p.last&&now-new Date(p.last).getTime()<15*60000;
     return'<div data-id="'+esc(p.id)+'" title="'+esc(p.name)+(p.level==="owner"?" · owner":"")+'"><i class="'+(p.level==="owner"?"ow":"")+(on?" on":"")+'">'+esc(ini(p.name))+"</i><b>"+esc(p.me?"You":p.name.split(" ")[0])+"</b>"+(p.me||!window.seenTxt?"":seenTxt(p.last))+"</div>"}).join("");
 }
-function paint(items){
+function paint(items){if(window.SGSRoom){SGSRoom.paint(items);return}
   var ch=q("#rm");items=items.slice().sort(function(a,b){return new Date(a.at)-new Date(b.at)||a.row-b.row});
   var sig=items.map(function(m){return m.row}).join(",");
   if(sig===rLast&&ch.childElementCount)return;rLast=sig;
@@ -113,8 +113,9 @@ function loadRoom(){return api("roomList",{after:0}).then(function(r){
   else badge(items.filter(function(m){return m.row>seen()&&!m.mine}).length);
 }).catch(function(){})}
 function badge(k){var e=q("#rN");e.textContent=k>99?"99+":k;e.classList.toggle("hide",!k)}
-function post(o,b){b=b||q("#rs");b.disabled=true;say(q("#rE"),"");
-  return api("roomSend",o).then(function(){b.disabled=false;q("#rx").value="";rLast="";loadRoom()}).catch(function(x){b.disabled=false;say(q("#rE"),x.message)})}
+window.SGSRoomLoad=function(){return loadRoom()};
+function post(o,b){if(window.SGSRoom)SGSRoom.tag(o);b=b||q("#rs");b.disabled=true;say(q("#rE"),"");
+  return api("roomSend",o).then(function(){b.disabled=false;if(!window.SGSRoom)q("#rx").value="";rLast="";loadRoom()}).catch(function(x){b.disabled=false;if(window.SGSRoom&&o.text)SGSRoom.fail();say(q("#rE"),x.message)})}
 function send(){var t=q("#rx").value.trim();if(!t)return;post({text:t})}
 q("#rs").onclick=send;
 q("#rx").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
@@ -175,7 +176,7 @@ window.tab=function(t){
   clearInterval(poll);
   document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t==="room")});
   document.querySelectorAll('#app > div[id^="t-"]').forEach(function(e){if(e.id!=="t-room")e.classList.add("hide")});
-  rLast="";loadRoom();rPoll=setInterval(function(){if(!document.hidden)loadRoom()},30000);setTimeout(function(){q("#rx").focus()},50);
+  rLast="";loadRoom();rPoll=setInterval(function(){if(!document.hidden)loadRoom()},30000);setTimeout(function(){if(!matchMedia("(max-width:820px)").matches)q("#rx").focus({preventScroll:true})},50);
 };
 /* unread count while working in other tabs */
 /* admin3.js says when something new arrived, so the room is not downloaded again and again */

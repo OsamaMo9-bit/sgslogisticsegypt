@@ -8,15 +8,18 @@ var LOGO='<img class="sx-logo" src="img/4.png" alt="">',SUTH='<img class="sx-sut
 var top='<div class="sx-top"><span class="sx-pill">'+LOGO+'</span></div>';
 function scr(inner){return'<div class="sx-phone" aria-hidden="true"><div class="sx-screen"><i class="sx-notch"></i>'+inner+'<div class="sx-foot">'+SUTH+'</div></div></div>'}
 var star='<svg viewBox="0 0 46 46"><polygon points="23,2 29,17 45,17 32,27 37,43 23,33 9,43 14,27 1,17 17,17"/></svg>';
+/* the real SMART app signs, from signs.js */
+function sg(k,c){return window.SGSign?'<i class="sx-sg '+(c||"")+'">'+SGSign.svg(k)+"</i>":""}
+var FBK='<i class="sx-sg"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M92 118h328q34 0 34 34v168q0 34-34 34H250l-88 76v-76H92q-34 0-34-34V152q0-34 34-34z" fill="#2C7BE5"/><path d="M256 150l25 54 59 7-44 40 12 58-52-29-52 29 12-58-44-40 59-7z" fill="#FFC93C"/></svg></i>';
 var S={
 login:scr('<div class="sx-login"><p class="sx-word">'+LOGO+'</p><p class="sx-in">SE + ID number</p><p class="sx-in">ID number</p><p class="sx-link">Forgot Password?</p><p class="sx-btn">Sign In</p></div>'),
-board:scr(top+'<p class="sx-hi">Today\'s trip</p><div class="sx-card"><p class="sx-k">Pickup</p><p class="sx-v">07:30</p><p class="sx-k">Vehicle</p><p class="sx-v sm">Reg. no.</p><p class="sx-k">Show</p><p class="sx-v sm">Your Sutherland ID</p></div><p class="sx-btn go">Board</p>'),
-call:scr(top+'<p class="sx-hi">Your driver</p><div class="sx-tiles"><div class="sx-tile on"><i class="sx-ic ph"></i><span>IVR call</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Where is My Cab</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Trip Cancellation</span></div><div class="sx-tile"><i class="sx-ic"></i><span>Feedback</span></div></div><p class="sx-note">IVR shows 60 minutes before pickup, once a driver is allocated.</p>'),
-cab:scr(top+'<p class="sx-hi">Where is My Cab</p><div class="sx-map"><svg viewBox="0 0 200 180"><path d="M0 40H200M0 100H200M0 150H200M50 0V180M120 0V180M170 0V180" stroke="#E3E8F0" stroke-width="6"/><path class="sx-route" d="M20 160L50 100L120 100L120 40L180 20" fill="none" stroke="#29B6F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="sx-cab" r="9" fill="#D6206E"><animateMotion dur="6s" repeatCount="indefinite" path="M20 160L50 100L120 100L120 40L180 20"/></circle><circle cx="180" cy="20" r="7" fill="#1FD14B"/></svg></div><p class="sx-note">Active 30 minutes before your first pickup.</p>'),
-cancel:scr(top+'<div class="sx-menu"><p class="sx-mh">Emp ID</p><p>Home</p><p>Profile</p><p>View Roster</p><p class="hl">Route Cancellation</p><p>Rate Us</p><p>Tag Geocode</p><p>Travel Preference</p><p>Logout</p></div>'),
+board:scr(top+'<p class="sx-hi rw">'+sg("board","sm")+'Today\'s trip</p><div class="sx-card"><p class="sx-k">Pickup</p><p class="sx-v">07:30</p><p class="sx-k">Vehicle</p><p class="sx-v sm">Reg. no.</p><p class="sx-k">Show</p><p class="sx-v sm">Your Sutherland ID</p></div><p class="sx-btn go">Board</p>'),
+call:scr(top+'<p class="sx-hi">Your driver</p><div class="sx-tiles"><div class="sx-tile on">'+sg("call")+'<span>IVR call</span></div><div class="sx-tile">'+sg("cab")+'<span>Where is My Cab</span></div><div class="sx-tile">'+sg("cancel")+'<span>Trip Cancellation</span></div><div class="sx-tile">'+FBK+'<span>Feedback</span></div></div><p class="sx-note">IVR shows 60 minutes before pickup, once a driver is allocated.</p>'),
+cab:scr(top+'<p class="sx-hi rw">'+sg("cab","sm")+'Where is My Cab</p><div class="sx-map"><svg viewBox="0 0 200 180"><path d="M0 40H200M0 100H200M0 150H200M50 0V180M120 0V180M170 0V180" stroke="#E3E8F0" stroke-width="6"/><path class="sx-route" d="M20 160L50 100L120 100L120 40L180 20" fill="none" stroke="#29B6F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="sx-cab" r="9" fill="#D6206E"><animateMotion dur="6s" repeatCount="indefinite" path="M20 160L50 100L120 100L120 40L180 20"/></circle><circle cx="180" cy="20" r="7" fill="#1FD14B"/></svg></div><p class="sx-note">Active 30 minutes before your first pickup.</p>'),
+cancel:scr(top+'<div class="sx-menu"><p class="sx-mh">Emp ID</p><p>Home</p><p>Profile</p><p>View Roster</p><p class="hl rw">'+sg("cancel","xs")+'Route Cancellation</p><p>Rate Us</p><p>Tag Geocode</p><p>Travel Preference</p><p>Logout</p></div>'),
 geo:scr(top+'<p class="sx-hi">Tag Geocode</p><div class="sx-map"><svg viewBox="0 0 200 180"><path d="M0 50H200M0 120H200M60 0V180M150 0V180" stroke="#E3E8F0" stroke-width="7"/><path d="M100 46c-15 0-26 11-26 25 0 19 26 45 26 45s26-26 26-45c0-14-11-25-26-25z" fill="#D6206E"/><circle cx="100" cy="71" r="9" fill="#fff"/></svg></div><p class="sx-in">Choose the nearest point</p><p class="sx-btn">Save</p>'),
 rate:scr(top+'<div class="sx-pop"><p class="sx-ph">How was your last trip?</p><div class="sx-kv"><span>Trip type</span><b>Drop</b></div><div class="sx-kv"><span>Vehicle</span><b>Reg. no.</b></div><div class="sx-stars">'+star+star+star+star+star+'</div><p class="sx-ok">Excellent</p><p class="sx-in">Leave your comment</p><p class="sx-btn">Submit</p></div>'),
-panic:scr(top+'<p class="sx-hi">On board</p><div class="sx-panic"><span>Panic</span></div><p class="sx-btn">De-Board</p><p class="sx-btn go">Safe Reach Home</p>'),
+panic:scr(top+'<p class="sx-hi">On board</p><div class="sx-sos">'+sg("sos","big")+'</div><div class="sx-tiles"><div class="sx-tile">'+sg("deboard")+'<span>De-Board</span></div><div class="sx-tile on">'+sg("home")+'<span>Safe Reach Home</span></div></div>'),
 rules:scr(top+'<p class="sx-hi">In the car</p><ul class="sx-no"><li>No smoking</li><li>No food or drinks</li><li>No rubbish</li><li>No personal favours</li><li>No personal questions</li><li>Trip numbers only</li></ul>'),
 feed:scr(top+'<p class="sx-hi">Feedback</p><div class="sx-seg"><span>Suggestion</span><span class="on">Complaint</span><span>Appreciation</span></div><p class="sx-in">Category</p><p class="sx-in">Sub-category</p><p class="sx-in tall">Tell us what happened</p><p class="sx-btn">Submit</p>')
 };
@@ -87,6 +90,10 @@ css.textContent=[
 ".sx-tiles{margin:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}",
 ".sx-tile{background:#fff;border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.05)}",
 ".sx-tile.on{outline:2.5px solid #1FD14B}",
+".sx-sg{display:block;width:3.4em;height:3.4em}.sx-sg svg{display:block;width:100%;height:100%}.sx-sg.sm{width:2.6em;height:2.6em;flex:none}.sx-sg.xs{width:1.9em;height:1.9em;flex:none}.sx-sg.big{width:56%;height:auto;margin:0 auto}.rw{display:flex!important;align-items:center;gap:.5em}.sx-sos .sx-sg{animation:sxr 1.6s ease-in-out infinite}",
+".px-sign{position:absolute;z-index:2;left:clamp(22px,7%,90px);top:clamp(14px,4.5%,34px);width:clamp(50px,7.4vw,96px);filter:drop-shadow(0 16px 26px rgba(0,0,0,.35))}.px-sign svg{display:block;width:100%;height:auto}.px-s.on .px-sign{animation:pxsg .9s .25s cubic-bezier(.2,1.3,.4,1) both}@keyframes pxsg{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}",
+"@media(max-width:760px){.px-sign{top:34%;left:6%;width:64px}}",
+"@media(prefers-reduced-motion:reduce){.px-s.on .px-sign,.sx-sos .sx-sg{animation:none}}",
 ".sx-ic{width:26px;height:26px;border-radius:8px;background:#29B6F6;display:block}",
 ".sx-ic.ph{background:#1FD14B url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z'/%3E%3C/svg%3E\") center/60% no-repeat}",
 ".sx-tile.on .sx-ic{animation:sxr 1.4s ease-in-out infinite}",
@@ -130,6 +137,7 @@ P.forEach(function(p,i){
   var ext=p.h.indexOf("tel:")===0;
   h+='<article class="px-s" role="group" aria-roledescription="slide" aria-label="'+(i+1)+' of '+P.length+': '+p.t+'" style="background:'+p.g+'">'+
     '<p class="px-brand" aria-hidden="true"><img src="img/4.png" alt=""></p>'+
+    ({board:1,call:1,cab:1,cancel:1,panic:1}[p.s]&&window.SGSign?'<div class="px-sign" aria-hidden="true">'+SGSign.svg(p.s==="panic"?"sos":p.s)+'</div>':'')+
     '<h3 class="px-t">'+p.t+'</h3>'+S[p.s]+
     '<div class="px-foot"><a class="px-cta" href="'+p.h+'"'+(ext?'':' tabindex="-1"')+'>'+p.b+'</a><p class="px-line"><b>'+p.c+'</b> · '+p.l+'</p></div></article>';
 });
