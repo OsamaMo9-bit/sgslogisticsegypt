@@ -38,7 +38,7 @@ html[data-pg=app] #bgm,html[data-pg=admin] #bgm{opacity:.07!important}
 html[data-pg=app][data-theme=light] #bgm,html[data-pg=admin][data-theme=light] #bgm{opacity:.04!important}
 html[data-pg=app] body .card,html[data-pg=app] body .gh,html[data-pg=app] body .lc,html[data-pg=admin] body .c{background:var(--i-surf)}
 html[data-pg=app]:not([data-theme=light]) body .lc,html[data-pg=app]:not([data-theme=light]) body .lc b{color:#fff}html[data-pg=app]:not([data-theme=light]) body .lc span{color:#C9C7E6}html[data-pg=app]:not([data-theme=light]) body .lc i{color:#FF8DBB}
-html[data-pg=app] body .ill.pic{max-width:none;max-height:none}html[data-pg=app] body #v-contact .ill.pic{aspect-ratio:2/1;max-height:460px}
+html[data-pg=app] body .ill.pic{max-width:none;max-height:none}html[data-pg=app] body #v-contact .ill.pic{aspect-ratio:auto;height:clamp(190px,46vw,470px)}
 html[data-pg=app] body .seg{background:var(--i-well)}html[data-pg=app][data-theme=light] body .seg{background:#E4E5EF}
 html[data-pg=app] body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),html[data-pg=admin] body :is(#in,.c,#rpV) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){background-color:var(--i-well)}
 html[data-theme=light] body :is(input,select,textarea)::placeholder{color:#6A6E8C;opacity:1}
