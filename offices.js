@@ -74,7 +74,7 @@ var css=document.createElement("style");css.textContent=[
 "@media(max-width:720px){.logos-row.oc{grid-template-columns:1fr;max-width:420px}}"
 ].join("\n");document.head.appendChild(css);
 row.classList.add("oc");
-row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+(o.cr?'<a class="occr" href="'+o.h+'" target="_blank" rel="noopener">'+o.cr+"</a>":"")+"</div>"}).join("");
+row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+"</div>"}).join("");
 /* if a photo fails to load, show the drawn scene */
 [].forEach.call(row.querySelectorAll("img"),function(im,k){im.onerror=function(){var s=SKY[O[k].n];if(s)im.outerHTML=s}});
 })();
