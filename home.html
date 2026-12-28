@@ -113,8 +113,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .mb2 a.g{background:#8ED1FC;color:#16143F}
 .mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
 @media (min-width:640px){.mo{align-items:center}}
-.showcase-grid{grid-template-columns:1fr}.showcase .dash-rows{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}.showcase .dash-row{grid-template-columns:1fr;gap:8px}.showcase-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
-@media (max-width:760px){.showcase .dash-rows{grid-template-columns:1fr;gap:12px}.showcase .dash-row{grid-template-columns:130px 1fr;gap:14px}}
 @media (max-width:980px){.feature-grid{grid-template-columns:repeat(2,1fr)}.showcase-grid{grid-template-columns:1fr;text-align:center}.stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.nav-links{display:none}.nav{padding:18px 20px}.section{padding:clamp(64px,16vw,110px) 20px}}
 @media (max-width:560px){.feature-grid{grid-template-columns:1fr}.dash-row{grid-template-columns:96px 1fr}.hero-actions .btn{flex:1;justify-content:center}.cta-card{padding:40px 22px}.footer{flex-direction:column}}
@@ -156,6 +154,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 <section class="section showcase" id="solutions">
 <div class="showcase-grid">
+<div class="showcase-copy"><span class="eyebrow" data-reveal>Built around Egypt's roads</span><h2 data-reveal style="--rd:90ms">See every route at a glance</h2><p data-reveal style="--rd:180ms">Pick a route, watch the van run it, and check every pickup and drop-off point in the Map app. Live traffic and emergency help are one tap away.</p><a class="btn btn-primary" href="map.html" data-reveal style="--rd:270ms">Open the Map app <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <div class="dashboard" data-reveal style="--rd:160ms">
 <div class="dash-top"><span>Pickup points per route · Cairo</span><span class="dash-live">FY27 plan</span></div>
 <div class="dash-bars" id="dBars" role="img" aria-label="Bar chart: pickup points per route, 19 routes with 1 to 6 stops each, 59 in total. Route 13 has the most with 6."></div>
@@ -165,7 +164,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <div class="dash-row"><span>Route 11 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
 <div class="dash-row"><span>Route 7 · 5 stops</span><span class="dash-track"><span class="dash-fill" style="--w:83%"></span></span></div>
 </div></div></div>
-<div class="showcase-actions" data-reveal style="--rd:240ms"><a class="btn btn-primary" href="map.html">Open the Map app <svg class="i" viewBox="0 0 24 24" style="stroke-width:2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <div class="stats" id="st"></div>
 </section>
 
