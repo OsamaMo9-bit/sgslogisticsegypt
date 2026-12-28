@@ -44,6 +44,12 @@ html:not([data-theme=light]) body :is(input,select,textarea)::placeholder{color:
 html[data-pg=app] body{overflow-x:clip}html[data-pg=app] body .chips{max-width:100%}
 .bk,.mark .lnk{letter-spacing:0!important;font-size:17px!important;font-weight:600!important;text-decoration:none!important}
 
+/* page sizes: one comfortable width on tablets and computers, forms and long text kept narrow enough to read */
+@media(min-width:900px){html[data-pg=app] body .wrap{max-width:1000px!important}html[data-pg=admin] body .w{max-width:1120px}html[data-pg=app] body .view:not(.si) form{max-width:680px}html[data-pg=app] body .lead{max-width:68ch}}
+
+/* home banner: arrows and dots you can see in day mode */
+html[data-theme=light] body .px-b{background:#fff;color:#16143F;border-color:#B9BCD4;opacity:1}html[data-theme=light] body .px-dots button{background-color:#8488AC;opacity:1}html[data-theme=light] body .px-dots button.on{background-color:#D6206E}
+
 /* inductions: round arrows for the row of sessions */
 .mv{display:flex;gap:8px;flex:none}.mv button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--i-fill);color:var(--i-tint);cursor:pointer;transition:transform .22s,opacity .2s}.mv button:active{transform:scale(.92)}.mv button:disabled{opacity:.35;cursor:default}.mv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mv button:focus-visible{outline:3px solid var(--i-tint);outline-offset:2px}
 @media(max-width:560px){.mv{display:none}}
