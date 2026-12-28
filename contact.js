@@ -51,7 +51,7 @@ function init() {
     "#v-contact .ctbn{position:relative;overflow:hidden;margin:18px 0 0;border-radius:22px;height:clamp(140px,20vw,210px);background:#16143F}",
     "#v-contact .ctbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}",
     "#v-contact .ctbn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,45,.92),rgba(15,14,45,.55) 48%,rgba(15,14,45,.05))}",
-    "#v-contact .ctbn div{position:absolute;z-index:1;left:clamp(16px,3vw,28px);top:50%;transform:translateY(-50%);max-width:min(420px,70%)}",
+    "#v-contact .ctbn>div{position:absolute;z-index:1;left:clamp(16px,3vw,28px);top:50%;transform:translateY(-50%);max-width:min(420px,70%)}",
     "#v-contact .ctbn h3{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fff}",
     "#v-contact .ctbn .ctb{margin-top:10px;color:#E6E4F7}",
     "#v-contact .ctbn a.phc{position:absolute;z-index:1;right:10px;bottom:8px;font-size:10px;color:#fff;opacity:.7;text-decoration:none}",
