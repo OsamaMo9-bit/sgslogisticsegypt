@@ -252,6 +252,7 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
 <link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=3"></script>
+<link rel="stylesheet" href="ios.css?v=1">
 </head>
 <body>
 <nav class="lnav glass" aria-label="Inductions"><div>
@@ -277,12 +278,7 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </div>
 <div id="reel" role="tabpanel" aria-labelledby="rt0"></div>
-<div class="tools">>>>>
-<<<<
-<script src="guide.js?v=10"></script>
-====
-<script src="guide.js?v=10"></script>
-<script src="voices.js?v=1"></script><button type="button" class="btn" id="reset">Clear watched marks</button></div>
+<div class="tools"><button type="button" class="btn" id="reset">Clear watched marks</button></div>
 </main>
 
 <section id="player" hidden role="dialog" aria-modal="true" aria-labelledby="hlT">
@@ -309,8 +305,9 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 </div>
 </div>
 </section>
-<script src="signs.js?v=2"></script>
+<script src="signs.js?v=3"></script>
 <script src="guide.js?v=10"></script>
+<script src="voices.js?v=1"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -330,7 +327,7 @@ const S=[
 ${chip(40,36,'A business service, not a right',0)}
 <g data-on="1" transform="translate(596 96)"><rect width="200" height="140" rx="14" fill="${IN}"/><rect width="200" height="38" rx="14" fill="${M}"/>${t(16,27,'Sutherland ID',{size:19,c:'#fff',w:800})}<circle cx="44" cy="86" r="24" fill="${SK}"/>${t(82,80,'Active',{size:20,c:BG,w:800})}${t(82,106,'Tagged B&amp;M',{size:18,c:BG})}</g>
 ${chip(40,100,'Level 5 and above: Special cab, 24 h ahead',2,SK)}
-<g data-on="3">${pin(870,300)}${t(870,178,'Address, landmark,',{a:'middle',size:18,c:SO})}${t(870,200,'mobile in 48 h',{a:'middle',size:18,c:SO})}${t(870,222,'or your SPOC on ETS',{a:'middle',size:16,c:SK,w:700})}</g>`},
+<g data-on="3">${pin(870,300)}${t(880,178,'Address, landmark,',{a:'middle',size:16,c:SO})}${t(880,200,'mobile in 48 h',{a:'middle',size:16,c:SO})}${t(880,222,'or your SPOC on ETS',{a:'middle',size:15,c:SK,w:700})}</g>`},
 {t:'Areas and boundaries',log:'Where you get picked up, and where you walk to a point.',scene:()=>`
 <g data-on="0"><circle cx="620" cy="210" r="170" fill="${M}" fill-opacity=".08" stroke="${M}" stroke-width="3" class="dash"/><circle cx="620" cy="210" r="9" fill="${M}"/>${t(620,248,'Cairo',{a:'middle',size:22,w:800})}${t(620,64,'60 km',{a:'middle',size:24,c:M,w:900})}
 <circle cx="200" cy="190" r="110" fill="${SK}" fill-opacity=".08" stroke="${SK}" stroke-width="3" class="dash"/><circle cx="200" cy="190" r="8" fill="${SK}"/>${t(200,226,'Alexandria',{a:'middle',size:20,w:800})}${t(200,104,'35 km',{a:'middle',size:22,c:SK,w:900})}</g>
@@ -339,9 +336,9 @@ ${chip(40,100,'Level 5 and above: Special cab, 24 h ahead',2,SK)}
 <g data-on="3"><circle cx="880" cy="70" r="10" fill="none" stroke="${IN}" stroke-width="4"/>${t(880,40,'Boundary point',{a:'middle',size:18,c:SO})}${t(880,108,'with approval',{a:'middle',size:16,c:SO})}</g>`},
 {t:'Pickup',log:'Be early, be seen, confirm you boarded.',scene:()=>`${city}${ground}${cab(300,262,'drive')}${pin(620,350)}${person(680,272)}
 ${clock(840,110,'15 min early',0)}
-${chip(40,36,'Driver waits 5 min, then 1 min at each stop',1)}
+${chip(40,36,'Cab waits 5 min, then 1 min at each stop',1)}
 <g data-on="2" transform="translate(720 278)"><rect width="74" height="48" rx="6" fill="${IN}"/><circle cx="20" cy="24" r="10" fill="${SK}"/><path d="M38 18 H64 M38 30 H58" stroke="${BG}" stroke-width="4"/></g>
-<g data-on="3"><g transform="translate(500 70)"><rect width="200" height="58" rx="29" fill="${SK}"/>${t(100,37,'Board or OTP',{a:'middle',size:22,c:BG,w:800})}</g></g>`},
+<g data-on="3"><g transform="translate(500 98)"><rect width="200" height="58" rx="29" fill="${SK}"/>${t(100,37,'Board or OTP',{a:'middle',size:22,c:BG,w:800})}</g></g>`},
 {t:'Drop-off',log:'When cabs leave, and how far they take you.',scene:()=>`${ground}
 <g transform="translate(40 120)"><rect width="200" height="232" fill="#1E1B52"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${22+c*60}" y="${22+r*48}" width="38" height="26" fill="${SK}" opacity="${(r+c)%2?.25:.6}"/>`).join('')).join('')}<rect x="76" y="186" width="48" height="46" fill="${M}"/>${t(100,-14,'Shift logout',{a:'middle',size:20,c:SO})}</g>
 ${cab(290,262,'leave')}${clock(560,100,'Cab leaves +35 min',0)}
@@ -365,17 +362,17 @@ ${no(470,280,`<path d="M-14 -16 V18 M10 -16 V18 M-4 -16 V0" stroke="${IN}" strok
 const LES=[
 ['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials, or contact your SPOC to update your location on the ETS portal.'],
 ['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
-['Be at your pickup point 15 minutes early and contact your driver at least 15 minutes before the trip.','The driver waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the driver. No confirmation counts as a no-show.'],
+['Be at your pickup point 15 minutes early and contact the vendor team (IVR in the app) at least 15 minutes before the trip.','The cab waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the vendor team. No confirmation counts as a no-show.'],
 ['Cabs leave 35 minutes after shift logout. Be at the drop parking 15 minutes before.','Female employees: door-to-door, 24 hours a day.','Male employees: collection point 7 AM to 7 PM, within 1 km of home 8 PM to 6 AM.','If your shift is extended, you take the next available drop.'],
 ['Cancel a pickup at least 6 hours before shift start, a drop at least 2 hours before shift end (app or IVR).','Ad hoc pickups need 6 hours notice, ad hoc drops 2 hours, requested by your manager or SPOC.','Two no-shows a month carry no penalty. From the third, 100 EGP applies to every no-show that month.','Raise a no-show concern within 24 hours.'],
-['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the driver. Call the hotline on the spot, then report in the app within 48 hours.','No smoking, food or drinks in the vehicle. No personal questions or requests to drivers.','Drivers and the Logistics team are one team with you: respect their time and they respect yours.']];
+['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the vendor team. Call the hotline on the spot, then report in the app within 48 hours.','No smoking, food or drinks in the vehicle. No personal questions or requests to the vendor team.','The Logistics team and the vendor team are one team with you: respect their time and they respect yours.']];
 const QA=[
 ['You are a Level 5 employee and need a ride. What do you do?','Use the Special cab request. Free group transport is for B&M employees up to Level 4.5 and contract staff.'],
 ['Your home is in a restricted area. Where do you board?','At the designated collection point, not at your door.'],
-['Your driver has not arrived and the trip time has passed. What next?','Stay at your point and call the driver. At 15 minutes late call the hotline so the transport admin can validate another cab.'],
+['Your cab has not arrived and the trip time has passed. What next?','Stay at your point and call the vendor team. At 15 minutes late call the hotline so the transport admin can validate another cab.'],
 ['Your shift ends late. Will the cab leave without you?','Yes. Cabs leave 35 minutes after shift logout. Tell your manager or SPOC and call the hotline. If your shift is extended, you take the next available drop.'],
 ['You cannot work today, and your shift starts in 3 hours. Can you still cancel your pickup?','No. The cut-off is 6 hours before shift start, so it counts as a no-show. Cancel early next time.'],
-['The driver is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within 48 hours.']];
+['Someone from the vendor team is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within 48 hours.']];
 
 /* ---------- SMART app screens, drawn like the SMT Employee app ---------- */
 const BL='#29B6F6',GR='#1FD14B',RD='#E53935',DK='#1C2B3A',GY='#7A8899';
@@ -423,11 +420,11 @@ ${smart(50,30,0,`<g data-on="3"><circle cx="146" cy="-15" r="9" fill="#fff"/><ci
 ${ring(64,118,156,136,0)}${ring(62,256,156,36,1)}
 <g data-on="2" transform="translate(250 270)"><path d="M0 0a18 18 0 1 0 6-14" stroke="${SK}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 -22l-2 9 9 1" stroke="${SK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 ${chip(310,46,'Roster: your schedule',0,SK)}
-${chip(310,116,'My Routes: cab, driver, time',1)}
-${chip(310,186,'Driver changed? Pull down',2,SK)}
+${chip(310,116,'My Routes: cab and time',1)}
+${chip(310,186,'Cab changed? Pull down',2,SK)}
 ${chip(310,256,'Bell: notifications',3)}`},
 {t:'Every trip in the app',log:'IVR, Where is My Cab, Board, Panic and Safe Reach Home.',scene:()=>`
-${smart(50,30,0,`${sT(26,'Today',{size:15})}${sRow(40,'IVR call driver',{ic:'call'})}${sRow(74,'Where is My Cab',{ic:'cab'})}${sRow(108,'Board',{ic:'deboard'})}${sRow(142,'Panic Button',{ic:'sos'})}${sRow(176,'De-Board',{ic:'deboard'})}${sRow(210,'Safe Reach Home',{ic:'home'})}`)}
+${smart(50,30,0,`${sT(26,'Today',{size:15})}${sRow(40,'IVR: call vendor',{ic:'call'})}${sRow(74,'Where is My Cab',{ic:'cab'})}${sRow(108,'Board',{ic:'deboard'})}${sRow(142,'Panic Button',{ic:'sos'})}${sRow(176,'De-Board',{ic:'deboard'})}${sRow(210,'Safe Reach Home',{ic:'home'})}`)}
 <g data-on="0">${mini('call',780,40,110)}</g><g data-on="1">${mini('cab',780,40,110)}</g><g data-on="2">${mini('sos',780,40,110)}</g><g data-on="3">${mini('home',780,40,110)}</g>
 ${ring(62,122,156,36,0)}${ring(62,156,156,36,1)}${ring(62,190,156,70,2,RD)}${ring(62,258,156,70,3)}
 ${clock(400,110,'60 min: IVR',0)}${clock(600,110,'30 min: cab',1)}
@@ -468,12 +465,12 @@ ${chip(40,250,'Change = replacement, not delete',2)}
 <g data-on="3">${box(480,258,150,'Check IROZ',3)}${box(640,258,150,'Check Smart',3)}${box(800,258,140,'Decide',3,M)}${t(710,350,'Create, replace or reject',{a:'middle',size:18,c:SO})}</g>`}
 );
 LES.push(
-['In the car: no smoking, no food or drinks, and no rubbish. This applies to drivers and employees.','No personal favours or personal questions, between riders and drivers, both ways.','Trip numbers are shared numbers. Never save them as personal contacts.','Lost items, pickups you request outside your schedule, and availability-mode rides without admin help are not the responsibility of the vendor or the Logistics team.'],
-['Report a problem in the SMART app within 48 hours: open Feedback and choose a category and subject.','Feedback is answered within 48 hours.','Disagree with the driver? Do not argue. Contact the team on the spot and let us handle it.','Misconduct toward the support team, or while using the program, is referred to HR, and your transport is on hold until the investigation ends.'],
+['In the car: no smoking, no food or drinks, and no rubbish. This applies to the vendor team and employees.','No personal favours or personal questions, between riders and the vendor team, both ways.','Trip numbers are shared numbers. Never save them as personal contacts.','Lost items, pickups you request outside your schedule, and availability-mode rides without admin help are not the responsibility of the vendor or the Logistics team.'],
+['Report a problem in the SMART app within 48 hours: open Feedback and choose a category and subject.','Feedback is answered within 48 hours.','Disagree with the vendor team? Do not argue. Contact the team on the spot and let us handle it.','Misconduct toward the support team, or while using the program, is referred to HR, and your transport is on hold until the investigation ends.'],
 ['Download SMT Employee from Google Play or the App Store.','Sign in with the user name SE followed by your ID number. Your password is your ID number.','Forgot your password? Tap Forgot Password, enter SE with your ID number, and set a new one with the OTP you receive.','Your trips show only when you are active as B&M in SAP SuccessFactors.'],
 ['Open the menu and choose Tag Geocode.','Select your office city, then your office location.','Search for your address, tap Next, and choose the nearest available point.','Tap Save. Update your address in SuccessFactors first, so both match.'],
-['Roster shows your schedule. Managers can see their team by date.','My Routes: tap plus for today\'s cab, driver and pickup time.','If the driver changes, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
-['IVR appears 60 minutes before pickup, once a driver is allocated, so you can call your driver.','Where is My Cab is active 30 minutes before the first pickup of the trip.','Press Board when you get in. The Panic button works from boarding until you de-board.','Tap De-Board at your destination, then press Safe Reach Home when you are home safe.'],
+['Roster shows your schedule. Managers can see their team by date.','My Routes: tap plus for today\'s cab details and pickup time.','If the cab details change, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
+['IVR appears 60 minutes before pickup, once a cab is allocated, so you can call the vendor team.','Where is My Cab is active 30 minutes before the first pickup of the trip.','Press Board when you get in. The Panic button works from boarding until you de-board.','Tap De-Board at your destination, then press Safe Reach Home when you are home safe.'],
 ['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2 hours ahead.','After each trip, rate it: tap the stars, add a comment, and Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
 ['A Business SPOC manages contact numbers, transport address, collection point, geo-code, adhoc requests and cancellations.','You have the same tools as a Manager, with a wider scope: a Manager covers direct reportees, a SPOC the whole business account.','Employees can view their requests and cancel, but they cannot raise adhoc requests. Managers and SPOCs do.','If someone\'s transport is not planned, it is usually an eligibility flag you can fix in User Management.'],
 ['Next week, Monday to Sunday, goes into WFM IROZ before Friday 11:30 PM.','At 11:30 PM on Friday the roster syncs to Smart Transport for route and vehicle planning.','A change this week, or anything IROZ can no longer take, is an adhoc request in Smart Transport.','Typical triggers: a shift swap, a timing change, an extra working day, or overtime.'],
@@ -482,7 +479,7 @@ LES.push(
 );
 QA.push(
 ['You left your bag in the cab. Who is responsible for it?','You are. Items left in the vehicle are not the vendor\'s or the Logistics team\'s responsibility, so check your seat before you get out.'],
-['The driver took a route you did not like and you are upset. What do you do?','Don\'t argue. Contact the team on the spot, then report it in the app\'s Feedback within 48 hours.'],
+['The cab took a route you did not like and you are upset. What do you do?','Don\'t argue. Contact the team on the spot, then report it in the app\'s Feedback within 48 hours.'],
 ['You installed the app but see no trips. What is the likely reason?','You are not yet active as B&M in SAP SuccessFactors. Ask your manager or SPOC to check your profile.'],
 ['You moved house. What do you update, and in what order?','First your address in SuccessFactors, then Tag Geocode in the app with your new nearest point.'],
 ['Your pickup time changed this morning. Where do you check it?','My Routes on the home screen. Pull down to refresh.'],
@@ -499,21 +496,21 @@ S.push({t:'The icon tray',log:'The six trip icons from the SMART app user manual
 ${chip(40,30,'Icon tray in the SMART app',0,SK)}
 ${ico('cancel',40,0,'Trip Cancellation')}${ico('call',196,0,'IVR')}${ico('cab',352,1,'Where is My Cab')}${ico('sos',508,2,'Panic Button')}${ico('deboard',664,2,'De-Board')}${ico('home',820,3,'Safe Reach Home')}
 ${chip(560,318,'Each icon follows its own timing',3)}`});
-LES.push(['Trip Cancellation shows once your trip sheet ID is generated. IVR shows 60 minutes before pickup, once a driver is allocated, so you can call your driver.','Where is My Cab turns on 30 minutes before the first pickup of the trip, and disappears once you board.','The Panic button is active from boarding until you de-board. De-Board is now in the employee app too: tap it when you reach your destination.','Safe Reach Home appears after you de-board. Press it once you are home safe. Every icon follows its own turnaround time.']);
-QA.push(['Your cab is close and you want to call the driver. Which icon do you tap?','IVR. It shows 60 minutes before pickup, once a driver is allocated.']);
+LES.push(['Trip Cancellation shows once your trip sheet ID is generated. IVR shows 60 minutes before pickup, once a cab is allocated, so you can call the vendor team.','Where is My Cab turns on 30 minutes before the first pickup of the trip, and disappears once you board.','The Panic button is active from boarding until you de-board. De-Board is now in the employee app too: tap it when you reach your destination.','Safe Reach Home appears after you de-board. Press it once you are home safe. Every icon follows its own turnaround time.']);
+QA.push(['Your cab is close and you want to call the vendor team. Which icon do you tap?','IVR. It shows 60 minutes before pickup, once a cab is allocated.']);
 /* new session: one ride in order, built only from facts already in the policy and the SMART app manual */
 const stop=(x,on,k,c,name,when)=>`<g data-on="${on}"><circle cx="${x}" cy="212" r="15" fill="${c}"/><circle cx="${x}" cy="212" r="26" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width="3"/>${mini(k,x-38,78,76)}${t(x,268,name,{a:'middle',size:21,w:800})}${t(x,296,when,{a:'middle',size:17,c:SO})}</g>`;
 S.push({t:'A ride, start to finish',log:'One trip in order, from the hour before pickup to home.',scene:()=>`${ground}
 <path d="M70 212 H890" stroke="${SO}" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/><path class="dash" d="M70 212 H890" stroke="${SK}" stroke-opacity=".5" stroke-width="3"/>
 <g class="ride"><rect x="58" y="196" width="44" height="22" rx="8" fill="${M}"/><circle cx="70" cy="220" r="5" fill="${IN}"/><circle cx="90" cy="220" r="5" fill="${IN}"/></g>
-${stop(130,0,'call',SK,'Call your driver','60 min before')}${stop(370,1,'cab',SK,'Where is My Cab','30 min before')}${stop(610,2,'sos',M,'Board, then ride','ID and OTP')}${stop(850,3,'home',M,'Home safe','De-Board first')}`});
-LES.push(['IVR appears 60 minutes before pickup, once a driver is allocated, so you can call your driver. Be at your pickup point 15 minutes early.','Where is My Cab turns on 30 minutes before the first pickup of the trip. The driver waits 5 minutes at the first point, and 1 minute at each later point.','Show your Sutherland ID when you board, then tap Board in the app or give your OTP to the driver. The Panic button works from boarding until you de-board.','At your destination, tap De-Board. When you are home safe, press Safe Reach Home.']);
+${stop(130,0,'call',SK,'Call the vendor team','60 min before')}${stop(370,1,'cab',SK,'Where is My Cab','30 min before')}${stop(610,2,'sos',M,'Board, then ride','ID and OTP')}${stop(850,3,'home',M,'Home safe','De-Board first')}`});
+LES.push(['IVR appears 60 minutes before pickup, once a cab is allocated, so you can call the vendor team. Be at your pickup point 15 minutes early.','Where is My Cab turns on 30 minutes before the first pickup of the trip. The cab waits 5 minutes at the first point, and 1 minute at each later point.','Show your Sutherland ID when you board, then tap Board in the app or give your OTP to the vendor team. The Panic button works from boarding until you de-board.','At your destination, tap De-Board. When you are home safe, press Safe Reach Home.']);
 QA.push(['It is 40 minutes before your pickup and Where is My Cab is not showing yet. Is something wrong?','No. It turns on 30 minutes before the first pickup of the trip. Be at your pickup point 15 minutes early.']);
 /* a headline for every tip, shown as a title slide above the scene */
 const HL=[
 ['A service, not a right','Who rides free','Level 5 and above','Set up your profile in 48 h'],
 ['Your city boundary','Home pickup inside','Restricted areas','Outside the boundary'],
-['Be there 15 minutes early','How long the driver waits','Show your Sutherland ID','Board or share your OTP'],
+['Be there 15 minutes early','How long the cab waits','Show your Sutherland ID','Board or share your OTP'],
 ['Cabs leave 35 minutes after logout','Women: door to door','Men: points and 1 km','Shift ran late?'],
 ['Cancel in time','Ad hoc rides','The no-show rule','Disagree within 24 hours'],
 ['One hotline, 24/7','Never argue','Car rules','One team'],
@@ -521,15 +518,15 @@ const HL=[
 ['Report it within 48 hours','Answered within 48 hours','Don’t argue: call us','Misconduct goes to HR'],
 ['Get SMT Employee','Sign in with SE + your ID','Forgot it? Use the OTP','Be active as B&amp;M'],
 ['Open Tag Geocode','Pick your office','Find your nearest point','Save it'],
-['Your roster','My Routes','Driver changed? Refresh','Bell and helpdesk'],
-['IVR: call your driver','Where is My Cab','Board, then Panic','De-Board, Safe Reach Home'],
+['Your roster','My Routes','Cab changed? Refresh','Bell and helpdesk'],
+['IVR: call the vendor team','Where is My Cab','Board, then Panic','De-Board, Safe Reach Home'],
 ['Trip Cancellation','Rate every trip','Feedback types','Track your report'],
 ['What a SPOC owns','Manager or SPOC','Who raises adhoc','Fix the flags first'],
 ['Next week goes in IROZ','The Friday 11:30 PM sync','This week: adhoc','Typical triggers'],
 ['Active and B&amp;M','Transport Status: Yes','Address, geo-code, point','All six green'],
 ['6 hours and 2 hours','The 6-hour gap','Replace, don’t delete','How requests are checked'],
 ['Cancel and call','Where is My Cab','Panic and De-Board','Safe Reach Home']];
-HL.push(['60 minutes: call your driver','30 minutes: Where is My Cab','Board with ID or OTP','De-Board, then home safe']);
+HL.push(['60 minutes: call the vendor','30 minutes: Where is My Cab','Board with ID or OTP','De-Board, then home safe']);
 const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7,18]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen, with the same icons as the user manual.',r:[8,9,10,11,17,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
 const trk=i=>TR.find(x=>x.r.includes(i)),KY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg';let N=S.length;
 const lbl=i=>{const g=trk(i);return`Session ${g.r.indexOf(i)+1} of ${g.r.length}`};
@@ -539,7 +536,7 @@ let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const svg=(i)=>`<svg viewBox="0 0 960 400" aria-hidden="true">${S[i].scene()}</svg>`;
 function list(){
- $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${g.n}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><button class="btn" data-play="${k}">Play ${g.n}</button></div><div class="reel">${g.r.map(i=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>${lbl(i)}</small><h3>${S[i].t}</h3><span>${S[i].log}</span></div></button>`).join('')}</div></section>`).join('');
+ $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${g.n}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><button class="btn" data-play="${k}">Play ${g.n}</button><div class="mv"><button type="button" data-mv="-1" aria-label="Earlier sessions"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-mv="1" aria-label="More sessions"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="reel">${g.r.map(i=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>${lbl(i)}</small><h3>${S[i].t}</h3><span>${S[i].log}</span></div></button>`).join('')}</div></section>`).join('');
  $('bar').style.width=(done.length/N*100)+'%';$('count').textContent=`${done.length} of ${N} watched`;
  applyRole();
 }
@@ -769,14 +766,18 @@ function addOwn(){TR.forEach(g=>{g.r=g.r.filter(i=>i<100)});CUSTOM.forEach(c=>{c
  const H=c.p.map(p=>String(p.h));S[i]={t:esc(c.t),log:esc(c.d||''),scene:()=>city+ground+cab(60,262,'drive')+H.map((h,k)=>{const w=h.length*12.2+84,y=34+k*70,m=k%2===0;return`<g data-on="${k}"><rect x="300" y="${y}" width="${w}" height="54" rx="27" fill="${m?M:SK}"/><circle cx="327" cy="${y+27}" r="17" fill="${BG}"/>${t(327,y+34,k+1,{size:19,c:'#fff',w:800,a:'middle'})}${t(356,y+35,esc(h),{size:21,c:m?'#fff':BG,w:700})}</g>`}).join('')};
  LES[i]=c.p.map(p=>String(p.t));HL[i]=H.map(esc);QA[i]=[String(c.q),String(c.a)];TR[c.g].r.push(i)});
  N=TR.reduce((n,g)=>n+g.r.length,0);done=done.filter(i=>i<100||S[i]);}
+/* arrows for the row of sessions; each one rests when there is nothing more that way */
+function arrows(){document.querySelectorAll('#reel .trk:not([hidden])').forEach(s=>{const r=s.querySelector('.reel'),b=s.querySelectorAll('[data-mv]');if(!r||!r.clientWidth)return;b[0].disabled=r.scrollLeft<8;b[1].disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8})}
+$('reel').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const r=b.closest('.trk').querySelector('.reel');r.scrollBy({left:+b.dataset.mv*Math.max(300,r.clientWidth*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('reel').addEventListener('scroll',arrows,true);addEventListener('resize',arrows);$('roles').addEventListener('click',()=>setTimeout(arrows,60));
 function route(){const m=/^#s(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1;if(m&&S[i]&&trk(i))open(i)}
 addOwn();jumps();
 fetch('https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/rpc/sgs_call_h',{method:'POST',headers:{apikey:KY,Authorization:'Bearer '+KY,'Content-Type':'application/json'},body:'{"fn":"indGet","a":[]}'}).then(r=>r.ok?r.json():null).then(r=>{if(!r||!r.set)return;const was=JSON.stringify(CUSTOM);try{localStorage.setItem('sle-ind-set',JSON.stringify(r))}catch(e){}
  SET=SGSVoices.mix(r.set);document.body.classList.toggle('capL',SET.c==='l');if(MUTE===null&&$('player').hidden){voice=!!syn&&SET.v!=='0';voIcon()}
  let own=null;try{own=localStorage.getItem('sle-ind-guide')}catch(e){}if(!own&&$('player').hidden){WHO=SET.d;document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO)}vv=pick();
- if(JSON.stringify(r.items)!==was&&$('player').hidden){CUSTOM=r.items;addOwn();jumps();list();route()}}).catch(()=>{});
+ if(JSON.stringify(r.items)!==was&&$('player').hidden){CUSTOM=r.items;addOwn();jumps();list();route();arrows()}}).catch(()=>{});
 addEventListener('hashchange',route);
-list();route();
+list();route();arrows();
 }
 </script>
 <script>
@@ -831,6 +832,6 @@ still.addEventListener&&still.addEventListener('change',()=>{draw(now());run()})
 run();
 })();
 </script>
-<script src="find.js?v=1" defer></script>
+<script src="find.js?v=2" defer></script>
 </body>
 </html>

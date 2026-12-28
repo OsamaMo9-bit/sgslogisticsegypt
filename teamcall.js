@@ -155,7 +155,7 @@ if(ct){var wrap=document.createElement("div");wrap.className="tc-ch";ct.parentNo
 }
 
 /* ================= quick replies in the employee chat ================= */
-var QD=["Thanks, we're checking this now and will reply shortly.","Your cab is on the way.","Please share your pickup location in My profile so the driver can find you.","Your refund is approved and will be paid soon.","For anything urgent, please call the hotline 01000094944."];
+var QD=["Thanks, we're checking this now and will reply shortly.","Your cab is on the way.","Please share your pickup location in My profile so the cab can find you.","Your refund is approved and will be paid soon.","For anything urgent, please call the hotline 01000094944."];
 function qKey(){return"sgs_qr_"+myId()}
 function qList(){try{var l=JSON.parse(localStorage.getItem(qKey())||"null");return Array.isArray(l)?l:QD.slice()}catch(e){return QD.slice()}}
 function qSave(l){try{localStorage.setItem(qKey(),JSON.stringify(l.slice(0,20)))}catch(e){}}

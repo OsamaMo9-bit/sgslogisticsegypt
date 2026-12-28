@@ -264,6 +264,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="tabfx.js?v=2"></script>
 <link rel="stylesheet" href="mode.css?v=1"><script src="mode.js?v=3"></script>
+<link rel="stylesheet" href="ios.css?v=1">
 </head>
 <body class="out">
 <div id="scn" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -327,7 +328,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="row"><a class="btn g" id="hW" target="_blank" rel="noopener">Share my trip</a><a class="btn g" href="tel:01000094944">Call the hotline</a></div>
 </div>
 <div class="card hide" id="hN" style="margin-top:18px;padding:18px 20px"></div>
-<div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call your driver</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>7</b><small>simple steps for every ride</small></div></div>
+<div class="stats"><div class="stat"><b>15</b><small>minutes before the trip: call the vendor team</small></div><div class="stat"><b>48h</b><small>to hear back on any report</small></div><div class="stat"><b>7</b><small>simple steps for every ride</small></div></div>
 <div class="sec"><h3>Your guide to every ride</h3><p class="lead" id="hT" style="font-size:16px"></p><div class="row"><button class="btn s" id="hI">Explore the guide</button></div></div>
 </section>
 
@@ -388,10 +389,10 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <div class="lv" id="lv-run"><p class="tg">Your home screen</p>
 <div class="gh"><b>Roster</b><span>Self roster shows your schedule. Managers see their team's roster by date.</span></div>
 <div class="gh"><b>Adhoc and Feedback</b><span>Extra trips are raised by your manager or SPOC: pickup 6 hours ahead, drop 2 hours ahead. Feedback is answered within 48 hours.</span></div>
-<div class="gh"><b>My Routes</b><span>Tap + for today's cab, driver and pickup time. Pull down to refresh if the driver changes.</span></div>
+<div class="gh"><b>My Routes</b><span>Tap + for today's cab details and pickup time. Pull down to refresh if the cab details change.</span></div>
 <p class="tg">Every trip</p>
 <div class="gh"><b>Open the app and show your trip info</b><span>Also show your Sutherland ID at every pickup and drop-off.</span></div>
-<div class="gh"><b>Press Board</b><span>Confirm your boarding in the app. Call your driver 15 minutes before the trip starts.</span></div>
+<div class="gh"><b>Press Board</b><span>Confirm your boarding in the app. Call the vendor team 15 minutes before the trip starts.</span></div>
 <div class="gh"><b>Rate the trip</b><span>Tap the stars, add a comment, Submit. Follow it in Menu, Feedback Details.</span></div>
 <p class="tg">In the menu</p>
 <div class="gh"><b>Route Cancellation</b><span>Cancel a pickup at least 6 hours before your shift, a drop at least 2 hours before it ends.</span></div>
@@ -420,21 +421,21 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 
 <div class="sv" id="sv-pol"><h3>Trip rules</h3><p class="lead" style="font-size:16px">Simple rules that keep every ride safe and on time.</p>
 <p class="tg">In the car, not allowed</p>
-<div class="gh"><b>No smoking</b><span>For drivers and employees.</span></div>
+<div class="gh"><b>No smoking</b><span>For the vendor team and employees.</span></div>
 <div class="gh"><b>No food or drinks</b><span>Inside the vehicle.</span></div>
 <div class="gh"><b>No rubbish</b><span>Keep the car clean and clear.</span></div>
 <div class="gh"><b>No personal favours</b><span>Friendly requests are not accepted.</span></div>
 <div class="gh"><b>Trip numbers only</b><span>Shared numbers can't be saved as personal contacts.</span></div>
-<div class="gh"><b>No personal questions</b><span>Between riders and drivers, both ways.</span></div>
+<div class="gh"><b>No personal questions</b><span>Between riders and the vendor team, both ways.</span></div>
 <p class="tg">Always</p>
 <div class="lc"><b>Show your Sutherland ID</b><span>At every pickup and drop-off.</span></div>
 <div class="lc"><b>Press Board</b><span>Confirm boarding in the app.</span></div>
-<div class="lc"><b>Call 15 minutes before</b><span>Contact your driver before the trip starts.</span></div>
+<div class="lc"><b>Call 15 minutes before</b><span>Contact the vendor team before the trip starts.</span></div>
 <p class="tg">Responsibility</p>
 <div class="gh"><b>Lost items</b><span>Vendor and Logistics teams are not responsible for items left in the vehicle.</span></div>
 <div class="gh"><b>Availability mode</b><span>Ride in availability mode with help from the Logistics admins; otherwise we are not responsible.</span></div>
 <div class="gh"><b>Off-schedule requests</b><span>We are not responsible for pickups or drops you request outside your scheduled trip.</span></div>
-<div class="lc"><b>Disagreement with the driver?</b><span>Don't argue. Contact the team on the spot and let us handle it.</span></div>
+<div class="lc"><b>Disagreement with the vendor team?</b><span>Don't argue. Contact the team on the spot and let us handle it.</span></div>
 <div class="lc"><b>Feedback within 48 hours</b><span>Report in the SMART Transport app: open the Feedback window and choose your category and subject.</span></div>
 <p class="warn"><b>Misconduct goes to HR within 48 hours.</b> Misconduct toward the support team, or while using the program, is referred to HR, and your transport service is on hold until the investigation ends.</p></div>
 </section>
@@ -516,8 +517,8 @@ function xtick(){clearTimeout(xt);if(xp)xt=setTimeout(function(){if($("#v-guide"
 $("#xd").onclick=function(e){var b=e.target.closest("button");if(!b)return;xshow(+b.dataset.k);xtick()};
 $("#xPl").onclick=function(){xp=!xp;this.textContent=xp?"Pause":"Play";xtick()};
 xshow(0);xtick();
-var JS=[["Open the app","Check your trip info and driver details."],["Call your driver","At least 15 minutes before the trip starts."],["Be at your point","Your collection point, on time."],["Show and board","Show your trip info and Sutherland ID, then press Board."],["Ride and track","Seatbelt on. Follow the live map."],["Arrive safely","Drop-off as per the drop-off process."]];
-var RS=[["Open your app","Show your trip info to the driver."],["Show your Sutherland ID","At every pickup and drop-off."],["Press Board","Confirm your boarding in the app."],["Call your driver 15 minutes before","At least 15 minutes before the trip starts."],["Driver details changed?","Pull down to refresh, or restart the app."],["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],["Follow the live map","It guides you to your point and the office."]];
+var JS=[["Open the app","Check your trip info and cab details."],["Call the vendor team","At least 15 minutes before the trip starts."],["Be at your point","Your collection point, on time."],["Show and board","Show your trip info and Sutherland ID, then press Board."],["Ride and track","Seatbelt on. Follow the live map."],["Arrive safely","Drop-off as per the drop-off process."]];
+var RS=[["Open your app","Show your trip info to the vendor team."],["Show your Sutherland ID","At every pickup and drop-off."],["Press Board","Confirm your boarding in the app."],["Call the vendor team 15 minutes before","At least 15 minutes before the trip starts."],["Cab details changed?","Pull down to refresh, or restart the app."],["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],["Follow the live map","It guides you to your point and the office."]];
 function stp(a){return a.map(function(x,i){return'<div class="st"><div class="bd">'+(i+1)+"</div><div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div></div>"}).join("")}
 $("#jL").innerHTML='<p class="tg">Your ride in six steps</p>'+stp(JS);
 $("#rL").innerHTML=stp(RS);
@@ -580,19 +581,20 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},90)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script src="bg.js?v=2" defer></script>
 <script src="fastmap.js?v=2"></script>
-<script src="portal2.js?v=28"></script>
+<script src="portal2.js?v=29"></script>
 <script src="voicecall.js?v=3"></script>
 <script src="portal-call.js?v=3"></script>
 <script src="profile.js?v=3"></script>
 <script src="photo.js?v=2"></script>
 <script src="faq.js?v=1"></script>
-<script src="ask.js?v=7"></script>
-<script src="signs.js?v=2"></script>
-<script src="look.js?v=6"></script>
-<script src="trip.js?v=3"></script>
+<script src="ask.js?v=8"></script>
+<script src="signs.js?v=3"></script>
+<script src="look.js?v=7"></script>
+<script src="trip.js?v=4"></script>
 <script src="polish.js?v=2"></script>
 <script src="steps.js?v=1"></script>
-<script src="plus.js?v=5"></script>
+<script src="plus.js?v=6"></script>
 <script src="greet.js?v=1"></script>
-<script src="find.js?v=1" defer></script>
+<script src="signin.js?v=1" defer></script>
+<script src="find.js?v=2" defer></script>
 </body></html>

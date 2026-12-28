@@ -49,7 +49,7 @@ function loc(){return new Promise(function(res){if(!navigator.geolocation)return
   navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=true;res({lat:p.coords.latitude.toFixed(6),lng:p.coords.longitude.toFixed(6)})},function(){if(!done){done=true;res({})}},{enableHighAccuracy:true,timeout:7500,maximumAge:60000})})}
 
 /* trip buttons */
-var TXT={board:"Sent: you are on board.",late:"Sent: the team knows your cab is late. Call your driver too; at 15 minutes call 01000094944.",sos:"SOS sent to the Logistics team. Calling the hotline now.",arrived:"Sent: you arrived safe."};
+var TXT={board:"Sent: you are on board.",late:"Sent: the team knows your cab is late. Call the vendor team too; at 15 minutes call 01000094944.",sos:"SOS sent to the Logistics team. Calling the hotline now.",arrived:"Sent: you arrived safe."};
 qa(".tp-btns button",sec).forEach(function(b){b.onclick=function(){
   var k=b.dataset.k,m=q("#tpM");if(!cr)return;
   if(k==="sos"&&!confirm("Send SOS to the Logistics team and call the hotline 01000094944?"))return;

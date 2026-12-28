@@ -39,7 +39,7 @@ if(hp&&cH&&comp&&cT){
   var head=document.createElement("div");head.className="mh";
   head.innerHTML='<i aria-hidden="true">LT</i><div><b>Logistics team</b><span>Egypt transport · replies here</span></div><a href="tel:01000094944" aria-label="Call the hotline 01000094944"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg></a>';
   hp.insertBefore(head,cH);
-  var opts=[["My cab is late","My cab has not arrived yet."],["Driver can't find me","The driver can't find me at my pickup point."],["I'm at my pickup point","I'm at my pickup point now."],["Cancel my trip","Please cancel my trip today."],["Change my pickup point","I need to change my pickup point."],["Share my location",null]];
+  var opts=[["My cab is late","My cab has not arrived yet."],["Cab can't find me","The cab can't find me at my pickup point."],["I'm at my pickup point","I'm at my pickup point now."],["Cancel my trip","Please cancel my trip today."],["Change my pickup point","I need to change my pickup point."],["Share my location",null]];
   var qo=document.createElement("div");qo.className="qo";qo.setAttribute("aria-label","Quick messages");
   qo.innerHTML=opts.map(function(o,i){return'<button type="button" data-i="'+i+'">'+o[0]+"</button>"}).join("");
   comp.parentNode.insertBefore(qo,comp);
