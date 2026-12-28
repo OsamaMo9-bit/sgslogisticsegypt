@@ -47,7 +47,7 @@ function views() { return [D.querySelector(".view.on"), D.querySelector(".view.o
 function active(t) { var b = t.closest(".t") || t.parentElement; return b && [].filter.call(b.children, function (x) { return x !== t && (x.classList.contains("on") || x.getAttribute("aria-selected") === "true" || x.getAttribute("aria-pressed") === "true" || x.getAttribute("aria-current") && x.getAttribute("aria-current") !== "false") })[0] }
 var glide = null;
 D.addEventListener("click", function (e) {
-  var t = e.target.closest && e.target.closest(TABS); if (!t || still()) return;
+  var t = e.target.closest && e.target.closest(TABS); if (!t || still() || t.closest("[data-seg]")) return; /* maptabs.js moves these itself */
   if (t.tagName === "A") { if (t.getAttribute("aria-current") === "page" && !e.metaKey && !e.ctrlKey) e.preventDefault(); return }
   var was = views(), from = active(t), a = from && from.getBoundingClientRect(), z = t.getBoundingClientRect(), dir = a && z.left < a.left ? -1 : 1;
   if (a && a.width) {

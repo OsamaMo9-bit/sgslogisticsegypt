@@ -58,9 +58,10 @@ G.replace("html ", "html:not([data-theme=light]) ") + "nav{background:rgba(12,10
 
 var st = document.createElement("div"); st.className = "gt"; st.innerHTML = '<div class="gt-w" aria-hidden="true"></div>'; document.body.insertBefore(st, document.body.firstChild);
 var w = document.createElement("div"); w.className = "aw"; w.setAttribute("role", "region"); w.setAttribute("aria-label", "Photo gallery");
-w.innerHTML = '<div class="aw-t"><b></b><span></span></div><div class="aw-r"><button type="button" class="aw-p"></button><div class="aw-g">' + S.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-label="Show photo ' + (i + 1) + ": " + s[2] + '"><img alt="" decoding="async" style="object-position:' + s[1] + '"></button>' }).join("") + "</div></div>";
+/* the photos just play: no pause button and no row of small photos to pick from */
+w.innerHTML = '<div class="aw-t"><b></b><span></span></div>';
 box.appendChild(w);
-var wall = st.firstChild, t = w.querySelector(".aw-t"), p = w.querySelector(".aw-p"), B = [].slice.call(w.querySelectorAll(".aw-g button")), I = [], cur = -1, ask = -1, still = matchMedia("(prefers-reduced-motion: reduce)").matches, run = !still, begun = false, busy = false, due = 0, BIG = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1600 : 1000, root = document.documentElement;
+var wall = st.firstChild, t = w.querySelector(".aw-t"), B = [], I = [], cur = -1, ask = -1, still = matchMedia("(prefers-reduced-motion: reduce)").matches, run = !still, begun = false, busy = false, due = 0, BIG = innerWidth * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1600 : 1000, root = document.documentElement;
 function shown() { return box.classList.contains("on") && !document.hidden }
 
 function slide(i) {
@@ -105,9 +106,7 @@ function wallTo(n, first) {
   });
 }
 
-function mark() { st.classList.toggle("gt-off", !run); p.setAttribute("aria-label", run ? "Pause the photos" : "Play the photos"); p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (run ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z") + '"/></svg>' }
-p.onclick = function () { run = !run; due = Date.now() + 2500; mark() };
-w.querySelector(".aw-g").onclick = function (e) { var b = e.target.closest("button"); if (b && !busy) show(+b.dataset.i, b) };
+function mark() { st.classList.toggle("gt-off", !run) }
 /* swipe over the words on a phone */
 var x0 = null; w.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX }, { passive: true });
 w.addEventListener("touchend", function (e) { if (x0 === null || cur < 0 || busy) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 44) show((cur + (d < 0 ? 1 : S.length - 1)) % S.length) }, { passive: true });
@@ -115,7 +114,6 @@ mark();
 
 function begin() {
   if (begun || !shown()) return; begun = true;
-  B.forEach(function (b, i) { b.firstChild.src = px(S[i][0], 480) });
   var was = 0; try { was = sessionStorage.getItem("sgs-gate"); sessionStorage.setItem("sgs-gate", 1) } catch (e) {}
   if (still || was || !st.animate || (navigator.connection && navigator.connection.saveData)) return show(0);
   root.classList.add("gt-in"); wallTo(0, true); setTimeout(function () { root.classList.remove("gt-in") }, 4200);
