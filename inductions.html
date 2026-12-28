@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="96x96" href="tab.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="tab.svg?v=3">
 <meta name="theme-color" content="#16143F"><link rel="apple-touch-icon" href="app-mask-192.png?v=1">
-<title>Transport inductions</title>
+<title>Library Hub: transport inductions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -30,13 +30,6 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .pbtn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--mag);color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .pbtn:hover{background:#E3307C}
 /* opening: flowing sheets of light, like routes across the city at night */
-.hero{position:relative;min-height:min(86svh,820px);display:flex;align-items:flex-end;overflow:hidden;margin-top:-58px;padding:58px 0 0}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,14,45,.86),rgba(15,14,45,.35) 48%,transparent 72%),linear-gradient(0deg,var(--bg) 2%,rgba(15,14,45,0) 34%)}
-.hero>div{position:relative;z-index:1;width:100%;max-width:1240px;margin:auto;padding:0 max(16px,5vw) clamp(40px,7vh,72px)}
-.hero h1{font-size:clamp(60px,11.5vw,156px);line-height:.92;font-weight:700;letter-spacing:-.055em;background:linear-gradient(180deg,#fff 40%,#cfd9ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
-.hero p{color:var(--soft);font-size:clamp(18px,1.9vw,22px);line-height:1.45;max-width:40ch;margin-top:18px;letter-spacing:-.01em}
-.hero .row{margin-top:28px;align-items:center;gap:14px 22px}
 .lnk{display:inline-flex;align-items:center;min-height:44px;color:var(--sky);font-weight:500;text-decoration:none}
 .lnk:hover{text-decoration:underline}
 /* choose a set, then pick a session */
@@ -228,7 +221,7 @@ body.capL .talk .sub{font-size:clamp(22px,min(2.8vw,5vh),36px)}
 /* choose a session, in the bar and in the settings sheet */
 .jump{min-height:44px;max-width:230px;padding:0 12px;border-radius:14px;border:1px solid rgba(142,209,252,.4);background:#201D54;color:#F7F6FB;font:500 15px/1 Inter,system-ui,sans-serif;text-overflow:ellipsis}
 .sheet .jump{width:100%;max-width:none;margin-bottom:14px}
-html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:#B9B5DA}
+html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-color:#B9B5DA}
 @media(max-width:560px){.lnav b{display:none}.lnav .jump{flex:1 1 0;min-width:0;max-width:none}.lnav .gap{flex:0}}
 /* settings sheet: rises from the bottom on phones, floats on larger screens */
 .scrim{position:fixed;inset:0;z-index:39;background:rgba(5,4,20,.5)}
@@ -252,34 +245,36 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
 <link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
-<script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4">
+<script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4"><link rel="stylesheet" href="lib.css?v=1">
 </head>
 <body>
-<nav class="lnav glass" aria-label="Inductions"><div>
+<nav class="lnav glass" aria-label="Library Hub"><div>
 <a class="back" href="portal.html" aria-label="Back to the portal">Portal</a>
-<b>Inductions</b><select id="jump" class="jump" aria-label="Go to a session"></select><span class="gap"></span>
+<h1>Library Hub</h1><select id="jump" class="jump" aria-label="Go to a session"></select><span class="gap"></span>
 <button type="button" class="pbtn" id="playTop">Play</button>
 </div></nav>
-<header class="hero">
-<canvas id="flow" aria-hidden="true"></canvas>
-<div>
-<h1>Inductions</h1>
-<p>Short guided sessions with a voice-over. The transport policy, the SMART app screen by screen, and a set for SPOCs. Each one ends with a question.</p>
-<div class="row"><button type="button" class="btn main" id="playAll">Play from the start</button><a class="lnk" href="#sets">Choose a set</a></div>
+<header class="bb">
+<div class="bb-ph" id="bbPh" aria-hidden="true"></div>
+<div class="lb-in">
+<p class="bb-set" id="bbSet"></p>
+<h2 id="bbT"></h2>
+<p class="bb-log" id="bbL"></p>
+<div class="bb-row"><button type="button" class="btn main" id="playAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></button><button type="button" class="btn" id="more">Chapters</button><div class="gpk" role="radiogroup" aria-label="Choose your guide"><span>Your guide</span><label><input type="radio" name="pg" value="guide" aria-label="Guide in the navy blazer"><img src="img/g1.webp" alt="" width="56" height="56"></label><label><input type="radio" name="pg" value="blonde" aria-label="Guide in the grey shirt"><img src="img/g2.webp" alt="" width="56" height="56"></label></div></div>
 </div>
 </header>
 <main>
-<div class="pick" id="sets">
+<div class="lb-bar lb-in" id="sets">
 <div class="roles glass" id="roles" role="tablist" aria-label="Choose your sessions"><i class="pill" aria-hidden="true"></i>
+<button type="button" role="tab" id="rta" aria-controls="reel" data-r="a" aria-selected="false">All</button>
 <button type="button" role="tab" id="rt0" aria-controls="reel" data-r="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Transport policy</button>
 <button type="button" role="tab" id="rt1" aria-controls="reel" data-r="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>SMART app user manual</button>
 <button type="button" role="tab" id="rt2" aria-controls="reel" data-r="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOCs user manual</button></div>
-<div class="gpk" role="radiogroup" aria-label="Choose your guide"><span>Your guide</span><label><input type="radio" name="pg" value="guide" aria-label="Guide in the navy blazer"><img src="img/g1.webp" alt="" width="56" height="56"></label><label><input type="radio" name="pg" value="blonde" aria-label="Guide in the grey shirt"><img src="img/g2.webp" alt="" width="56" height="56"></label></div>
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </div>
 <div id="reel" role="tabpanel" aria-labelledby="rt0"></div>
 <div class="tools"><button type="button" class="btn" id="reset">Clear watched marks</button></div>
 </main>
+<dialog class="dt" id="dt" aria-labelledby="dtT"></dialog>
 
 <section id="player" hidden role="dialog" aria-modal="true" aria-labelledby="hlT">
 <button type="button" class="ic x" id="close" aria-label="Close session"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -306,6 +301,7 @@ html[data-theme="light"] .lnav .jump{background:#fff;color:#16143F;border-color:
 </div>
 </section>
 <script src="signs.js?v=3"></script>
+<script src="filmart.js?v=1"></script>
 <script src="guide.js?v=10"></script>
 <script src="voices.js?v=1"></script>
 <script>
@@ -535,11 +531,23 @@ const $=i=>document.getElementById(i),KEY='sle-inductions-done',DUR=4800;
 let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const svg=(i)=>`<svg viewBox="0 0 960 400" aria-hidden="true">${S[i].scene()}</svg>`;
+/* the store: posters, shelves, the featured session and the details sheet */
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const mins=i=>{const ms=LES[i].reduce((n,x)=>n+Math.max(DUR,x.split(/\s+/).length*425+1100),0);return`${Math.max(1,Math.round(ms/60000))} min`};
+const poster=i=>{const f=SGSFilm(i);return`<span class="art${S[i].t.length>20?' lg':''}" style="color:${f.ink}">${f.svg}<b>${S[i].t}</b>${done.includes(i)?'<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':''}</span>`};
+const setName=k=>document.querySelector('#roles [data-r="'+k+'"]').textContent.trim();
+/* featured: the first session not watched yet in the chosen set, or its first one when all are watched */
+function featured(){const r=ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r;return r.find(i=>!done.includes(i))??r[0]}
+function bill(){const i=featured();$('bbSet').textContent=setName(TR.indexOf(trk(i)))+', '+lbl(i).toLowerCase();$('bbT').innerHTML=S[i].t;$('bbL').innerHTML=S[i].log;
+ $('playAll').querySelector('span').textContent=done.includes(i)?'Play again':'Play, '+mins(i);$('bbPh').style.backgroundImage='url("img/'+(WHO==='blonde'?15:13)+'.webp")'}
 function list(){
- $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${g.n}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><button class="btn" data-play="${k}">Play ${g.n}</button><div class="mv"><button type="button" data-mv="-1" aria-label="Earlier sessions"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-mv="1" aria-label="More sessions"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="reel">${g.r.map(i=>`<button class="frame${done.includes(i)?' done':''}" data-i="${i}">${svg(i)}<div><small>${lbl(i)}</small><h3>${S[i].t}</h3><span>${S[i].log}</span></div></button>`).join('')}</div></section>`).join('');
+ $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${setName(k)}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><div class="mv"><button type="button" data-mv="-1" aria-label="Earlier sessions"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-mv="1" aria-label="More sessions"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="reel">${g.r.map(i=>`<button type="button" class="pst" data-i="${i}">${poster(i)}<small>${done.includes(i)?'<em>Watched. </em>':''}${S[i].log}</small></button>`).join('')}</div></section>`).join('');
  $('bar').style.width=(done.length/N*100)+'%';$('count').textContent=`${done.length} of ${N} watched`;
  applyRole();
 }
+function details(i){const d=$('dt');d.innerHTML=`<div class="dt-g">${poster(i)}<div class="dt-b"><div class="hd"><h2 id="dtT">${S[i].t}</h2><p class="m">${lbl(i)}, ${mins(i)}${done.includes(i)?', watched':''}</p></div><p class="l">${S[i].log} It ends with a question.</p><button type="button" class="btn main" data-go="-1">${PLAY}Play</button><ol aria-label="Chapters">${HL[i].map((h,k)=>`<li><button type="button" data-go="${k}"><span>${k+1}</span>${h}${PLAY}</button></li>`).join('')}</ol></div></div><button type="button" class="cl" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+ d.dataset.i=i;d.showModal();d.scrollTop=0;d.querySelector('[data-go]').focus({preventScroll:true})}
+$('dt').addEventListener('click',e=>{const d=$('dt'),b=e.target.closest('[data-go]');if(b){const i=+d.dataset.i,k=+b.dataset.go;d.close();open(i);if(k>=0)go(k)}else if(e.target===d||e.target.closest('.cl'))d.close()});
 let cur=0,beat=0,timer=0,playing=true,left=DUR,started=0,lastFocus=null;
 /* settings, saved on this device: voice on or off, speed, which voice, caption size, and whether to wait after each point */
 /* how sessions sound and move is set by the team in Admin, Automations. A viewer can only turn the voice off, and choose the guide. */
@@ -604,7 +612,7 @@ const HOSTS=[{to:'the transport policy'},{to:'the SMART app'},{to:'the SPOC tool
 let guide=null,G=HOSTS[0],line=[],WHO=SET.d;try{const g=localStorage.getItem('sle-ind-guide');if(g==='blonde'||g==='guide')WHO=g}catch(e){}
 vv=pick();
 function face(){if(guide)guide.set(WHO);else $('host').style.backgroundImage='url("img/'+(WHO==='blonde'?15:13)+'.webp")'}
-document.querySelectorAll('.gpk input').forEach(r=>{r.checked=r.value===WHO;r.onchange=()=>{WHO=r.value;try{localStorage.setItem('sle-ind-guide',WHO)}catch(e){}document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO);vv=pick();if(!$('player').hidden)face()}});
+document.querySelectorAll('.gpk input').forEach(r=>{r.checked=r.value===WHO;r.onchange=()=>{WHO=r.value;try{localStorage.setItem('sle-ind-guide',WHO)}catch(e){}document.querySelectorAll('.gpk input').forEach(o=>o.checked=o.value===WHO);vv=pick();bill();if(!$('player').hidden)face()}});
 function talk(on){$('host').classList.toggle('on',!!on);if(guide)guide.speak(on)}
 function setHost(i){G=HOSTS[Math.max(0,TR.findIndex(g=>g.r.includes(i)))];$('who').textContent='Your guide';
  if(!guide&&window.SGGuide)guide=SGGuide($('face'));
@@ -701,7 +709,7 @@ function arm(){started=Date.now();clearTimeout(timer);tDone=false;timer=setTimeo
 function end(){
  clearTimeout(timer);hush();beat=LES[cur].length;$('recap').hidden=true;$('call').className='call ask';$('hlN').textContent='';$('hlT').textContent='Your turn';if(guide)guide.shot(3);say(QA[cur][0],null,'Quick question for you.');
  [...$('seg').children].forEach(e=>e.className='done');
- if(!done.includes(cur)){const fi=lastFocus&&lastFocus.dataset?lastFocus.dataset.i:null;done.push(cur);save();list();if(fi!=null)lastFocus=document.querySelector('#reel .frame[data-i="'+fi+'"]')}
+ if(!done.includes(cur)){const fi=lastFocus&&lastFocus.dataset?lastFocus.dataset.i:null;done.push(cur);save();list();if(fi!=null)lastFocus=document.querySelector('#reel .pst[data-i="'+fi+'"]')}
  $('q').textContent=QA[cur][0];$('a').textContent=QA[cur][1];$('a').hidden=true;$('show').hidden=false;
  $('go').textContent=nxt(cur)!=null?'Next session':'Back to all sessions';$('check').hidden=false;$('show').focus();
 }
@@ -728,17 +736,19 @@ function close(){
 }
 addEventListener('popstate',()=>{if(!$('player').hidden&&!/^#s\d+$/.test(location.hash))shutPlayer()});
 /* choose your role: show one set of sessions, remembered on this device */
-let ROLE='0';try{ROLE=new URLSearchParams(location.search).get('role')||localStorage.getItem('sle-ind-role')||'0'}catch(e){}
-if(!/^[012]$/.test(ROLE))ROLE='0';
-function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=ROLE!==String(k));document.querySelectorAll('#roles button').forEach(b=>{const on=b.dataset.r===ROLE;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('reel').setAttribute('aria-labelledby','rt'+ROLE);const p=document.querySelector('#roles .pill');if(p)p.style.transform='translateX(calc('+ROLE+' * (100% + 4px)))'}
+let ROLE='0';try{ROLE=new URLSearchParams(location.search).get('role')||localStorage.getItem('sle-ind-shelf')||'a'}catch(e){}
+if(!/^[a012]$/.test(ROLE))ROLE='a';
+function applyRole(){document.querySelectorAll('#reel .trk').forEach((s,k)=>s.hidden=ROLE!=='a'&&ROLE!==String(k));document.querySelectorAll('#roles button').forEach(b=>{const on=b.dataset.r===ROLE;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('reel').setAttribute('aria-labelledby','rt'+ROLE);pill();bill()}
+function pill(){const p=document.querySelector('#roles .pill'),b=document.querySelector('#roles [data-r="'+ROLE+'"]');if(!p||!b.offsetWidth)return;p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)';const h=$('roles');h.scrollTo({left:b.offsetLeft-(h.clientWidth-b.offsetWidth)/2})}
+addEventListener('resize',pill);if(document.fonts)document.fonts.ready.then(pill);
 /* the new set slides in from the side it was chosen on: position only, so it stays readable if the motion stops */
-function choose(r){const side=+r>+ROLE?1:-1;ROLE=r;try{localStorage.setItem('sle-ind-role',ROLE)}catch(_){}applyRole();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('#reel .trk:not([hidden]) .frame, #reel .trk:not([hidden]) .th').forEach((e,k)=>e.animate&&e.animate([{transform:`translateX(${40*side}px)`},{transform:'none'}],{duration:520,delay:k*40,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'}))}
-document.getElementById('roles').addEventListener('keydown',e=>{const K={ArrowRight:1,ArrowLeft:2,Home:'0',End:'2'};if(!(e.key in K))return;e.preventDefault();choose(typeof K[e.key]==='string'?K[e.key]:String((+ROLE+K[e.key])%3));document.querySelector('#roles [data-r="'+ROLE+'"]').focus()});
+function choose(r){const O='a012',side=O.indexOf(r)>O.indexOf(ROLE)?1:-1;ROLE=r;try{localStorage.setItem('sle-ind-shelf',ROLE)}catch(_){}applyRole();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('#reel .trk:not([hidden]) .reel, #reel .trk:not([hidden]) .th').forEach((e,k)=>e.animate&&e.animate([{transform:`translateX(${40*side}px)`},{transform:'none'}],{duration:520,delay:k*40,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'}))}
+document.getElementById('roles').addEventListener('keydown',e=>{const O='a012',K={ArrowRight:1,ArrowLeft:3,Home:'a',End:'2'};if(!(e.key in K))return;e.preventDefault();choose(typeof K[e.key]==='string'?K[e.key]:O[(O.indexOf(ROLE)+K[e.key])%4]);document.querySelector('#roles [data-r="'+ROLE+'"]').focus()});
 document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{if(b.dataset.r!==ROLE)choose(b.dataset.r)});
 function nxt(i){const r=trk(i).r,k=r.indexOf(i);return k<r.length-1?r[k+1]:null}
-$('reel').addEventListener('click',e=>{const f=e.target.closest('.frame');if(f)return open(+f.dataset.i);const p=e.target.closest('[data-play]');if(p)open(TR[+p.dataset.play].r[0])});
-$('playAll').onclick=$('playTop').onclick=()=>open(TR[+ROLE].r[0]);
+$('reel').addEventListener('click',e=>{const f=e.target.closest('.pst');if(f)details(+f.dataset.i)});$('more').onclick=()=>details(featured());
+$('playAll').onclick=$('playTop').onclick=()=>open(featured());
 $('reset').onclick=()=>{done=[];save();list()};
 $('close').onclick=close;$('pp').onclick=toggle;
 $('next').onclick=()=>go(beat+1);$('prev').onclick=()=>go(beat-1);
@@ -779,58 +789,6 @@ fetch('https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/rpc/sgs_call_h',{method:
 addEventListener('hashchange',route);
 list();route();arrows();
 }
-</script>
-<script>
-/* the opening picture: sheets of light folding across the night, with car lights running along their edges.
-   Drawn here, no libraries. It stands still for people who ask for less motion, and rests when it is off screen. */
-(()=>{
-const cv=document.getElementById('flow'),g=cv&&cv.getContext&&cv.getContext('2d');if(!g)return;
-const still=matchMedia('(prefers-reduced-motion: reduce)'),player=document.getElementById('player');
-const L=[
- {b:.36,a:.09,f:1.3,p:0,s:.11,c:['#1c1955','#2b2677'],rim:'142,209,252',ra:.32,car:'142,209,252'},
- {b:.54,a:.11,f:1.1,p:1.7,s:-.08,c:['#261f66','#5d2a8c'],rim:'240,236,255',ra:.42,car:'255,255,255'},
- {b:.70,a:.10,f:1.5,p:3.1,s:.09,c:['#4a1a5e','#D6206E'],rim:'255,210,230',ra:.62,car:'255,120,170'},
- {b:.86,a:.09,f:1.2,p:4.4,s:-.07,c:['#1c3168','#8ED1FC'],rim:'236,248,255',ra:.7,car:'255,255,255'},
- {b:1.04,a:.07,f:1.6,p:5.6,s:.08,c:['#100f30','#1b184c'],rim:'142,209,252',ra:.38,car:'142,209,252'}];
-let W=0,H=0,D=1,raf=0,seen=true,last=0,dots=[];const t0=performance.now(),now=()=>(performance.now()-t0)/1000;
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let k=0;k<46;k++)dots.push([.35+rnd()*.68,.04+rnd()*.42,1.5+rnd()*5.5,rnd()<.6?'255,226,160':rnd()<.5?'142,209,252':'214,32,110',.08+rnd()*.22]);
-function edge(l,T){const P=[],n=56;for(let i=0;i<=n;i++){const u=i/n;P.push([W*(-.05+u*1.1),H*(l.b-.46*u+l.a*Math.sin(u*Math.PI*l.f+l.p+T*l.s)+l.a*.45*Math.sin(u*Math.PI*l.f*2.3+l.p*1.7-T*l.s*1.4))])}return P}
-const line=P=>{g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))};
-function draw(T){
- g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';
- const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0F0E2D');bg.addColorStop(1,'#15134a');g.fillStyle=bg;g.fillRect(0,0,W,H);
- /* far-off city lights, out of focus */
- dots.forEach(([x,y,r,c,a])=>{const R=r*(W/900+.4),q=g.createRadialGradient(x*W,y*H,0,x*W,y*H,R*3);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x*W-R*3,y*H-R*3,R*6,R*6)});
- const small=W<700;
- L.forEach((l,k)=>{const P=edge(l,T);
-  g.save();line(P);g.lineTo(W*1.1,H*1.3);g.lineTo(-W*.1,H*1.3);g.closePath();
-  if(!small){g.shadowColor='rgba(4,3,18,.7)';g.shadowBlur=50;g.shadowOffsetY=-8}
-  const f=g.createLinearGradient(0,H,W,0);f.addColorStop(0,l.c[0]);f.addColorStop(1,l.c[1]);g.fillStyle=f;g.fill();
-  g.shadowColor='transparent';g.clip();
-  const s=g.createLinearGradient(0,H*(l.b-.46),0,H*(l.b+.2));s.addColorStop(0,'rgba(255,255,255,.12)');s.addColorStop(.3,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(6,5,24,.6)');g.fillStyle=s;g.fillRect(0,0,W,H);
-  line(P);g.strokeStyle=`rgba(${l.rim},${l.ra*.28})`;g.lineWidth=16;g.stroke();
-  g.restore();
-  /* the light edge of each sheet */
-  line(P);g.strokeStyle=`rgba(${l.rim},${l.ra})`;g.lineWidth=1.3;g.shadowColor=`rgba(${l.rim},.9)`;g.shadowBlur=small?0:9;g.stroke();g.shadowBlur=0;
-  /* car lights running along the edge, like a long exposure of traffic */
-  g.globalCompositeOperation='lighter';
-  for(let j=0;j<3;j++){const u=(((T*.028+j/3+k*.21)*(k%2?-1:1))%1+1)%1,x=u*(P.length-1),i=Math.floor(x),a=P[i],b=P[Math.min(i+1,P.length-1)],m=x-i,px=a[0]+(b[0]-a[0])*m,py=a[1]+(b[1]-a[1])*m;
-   const r=small?26:40,q=g.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,`rgba(${l.car},.85)`);q.addColorStop(.12,`rgba(${l.car},.35)`);q.addColorStop(1,`rgba(${l.car},0)`);g.fillStyle=q;g.fillRect(px-r,py-r,r*2,r*2)}
-  g.globalCompositeOperation='source-over'});
-}
-function size(){D=Math.min(devicePixelRatio||1,cv.clientWidth<700?1.25:1.5);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=Math.round(W*D);cv.height=Math.round(H*D);draw(now())}
-const ok=()=>seen&&!document.hidden&&player.hidden&&!still.matches;
-const tick=ts=>{raf=0;if(ts-last>33){last=ts;draw(now())}run()};
-const run=()=>{if(!raf&&ok())raf=requestAnimationFrame(tick)};
-size();
-if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else addEventListener('resize',size);
-if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(cv);
-if(window.MutationObserver)new MutationObserver(run).observe(player,{attributes:true,attributeFilter:['hidden']});
-document.addEventListener('visibilitychange',run);
-still.addEventListener&&still.addEventListener('change',()=>{draw(now());run()});
-run();
-})();
 </script>
 <script src="find.js?v=3" defer></script>
 </body>
