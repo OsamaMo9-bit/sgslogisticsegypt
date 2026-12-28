@@ -4,22 +4,23 @@
 <link rel="icon" type="image/png" sizes="96x96" href="tab.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="tab.svg?v=3">
 <meta name="theme-color" content="#16143F">
 <title>Get the app · SGS Logistics Egypt</title>
-<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="app-mask-192.png?v=1">
 <script>
 /* the admin app and the employee app install separately */
 var ADMIN=/[?&]for=admin/.test(location.search);
-(function(){var l=document.createElement("link");l.rel="manifest";l.href=ADMIN?"admin.webmanifest":"manifest.webmanifest";document.head.appendChild(l);
+(function(){var l=document.createElement("link");l.rel="manifest";l.href=ADMIN?"admin.webmanifest?v=2":"manifest.webmanifest?v=2";document.head.appendChild(l);
 try{var t=localStorage.getItem("sgs-theme");if(t==="light")document.documentElement.className="day"}catch(e){}})();
 </script>
+<link rel="stylesheet" href="mode.css?v=2"><script src="mode.js?v=4"></script>
 <style>
 :root{--bg:#0F0E2D;--card:#1B1948;--ink:#F7F6FB;--soft:#C9C6E6;--line:#37336F;--sky:#8ED1FC;--mag:#D6206E;--ok:#5EE0A0;--bad:#FF9C94;--warn:#FFD27A}
-.day{--bg:#F3F3F9;--card:#fff;--ink:#16143F;--soft:#55597A;--line:#D9DAE6;--sky:#0B5A91;--ok:#1E7E34;--bad:#B3150E;--warn:#8A5A00}
+.day{--bg:#F2F2F7;--card:#fff;--ink:#1C1C1E;--soft:#5C5C61;--line:#D8D8DC;--sky:#0066CC;--ok:#1E7E34;--bad:#B3150E;--warn:#8A5A00}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 60px}a{color:var(--sky)}.bk{display:inline-flex;align-items:center;min-height:44px}
 header{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:14px 0 26px}header img{width:84px;height:84px;border-radius:21px;box-shadow:0 16px 40px -16px rgba(0,0,0,.6)}h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}header p{margin:6px 0 0;color:var(--soft)}
 h2{font-size:23px;letter-spacing:-.02em;margin:38px 0 12px}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--mag);color:#fff;font:650 17px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}.b.g{background:rgba(142,209,252,.16);color:var(--ink)}.day .b.g{background:#E6E8F2}[hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--card)}.tabs button{min-height:48px;border:0;border-radius:14px;background:none;color:var(--soft);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:#4A47A3;color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:18px;background:var(--card)}.tabs button{min-height:48px;border:0;border-radius:14px;background:none;color:var(--soft);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.tabs button[aria-selected=true]{background:rgba(255,255,255,.2);color:#fff}.day .tabs{background:rgba(118,118,128,.14)}.day .tabs button[aria-selected=true]{background:#fff;color:#1C1C1E;box-shadow:0 3px 8px rgba(0,0,0,.1)}.day header img{box-shadow:none}
 .box{margin-top:12px;padding:20px 22px;border-radius:24px;background:var(--card)}ol{margin:0;padding-left:24px}li{margin:8px 0}li::marker{color:var(--sky);font-weight:700}.box p{margin:14px 0 0;color:var(--soft)}
 .ck{list-style:none;margin:0;padding:6px 22px;border-radius:24px;background:var(--card)}.ck li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:13px 0;border-top:1px solid var(--line)}.ck li:first-child{border:0}.ck b{font-weight:600}.ck span{text-align:right;color:var(--soft)}.ck .ok{color:var(--ok)}.ck .bad{color:var(--bad)}.ck .warn{color:var(--warn)}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer;list-style:none;padding:8px 0}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;padding-left:16px;font-size:24px;color:var(--sky)}details[open] summary::after{content:"\2212"}details p{margin:0 0 18px;color:var(--soft);max-width:65ch}
@@ -27,7 +28,7 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 </style><script src="tabfx.js?v=3"></script><link rel="stylesheet" href="ios.css?v=4">
 </head><body><main>
 <a class="bk" id="bk" href="portal.html">Back to the portal</a>
-<header><img src="icon-192.png?v=3" alt="" width="84" height="84"><div><h1 id="h">Get the SGS Transport app</h1><p id="sub">Your trips, reminders and chat, one tap from your home screen. Free, with no store account.</p></div></header>
+<header><img src="app-mask-192.png?v=1" alt="" width="84" height="84"><div><h1 id="h">Get the SGS Transport app</h1><p id="sub">Your trips, reminders and chat, one tap from your home screen. Free, with no store account.</p></div></header>
 <button class="b" id="go" type="button" hidden>Install the app</button>
 <p id="st" role="status"></p>
 

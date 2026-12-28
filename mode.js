@@ -33,7 +33,7 @@
     root.setAttribute("data-theme", t);
     root.style.colorScheme = t;
     root.classList.toggle("day", t === "light"); /* the admin page's own day styles key off this class */
-    if (meta) meta.setAttribute("content", t === "light" ? "#F4F3FA" : metaDark);
+    if (meta) meta.setAttribute("content", t === "light" ? "#F2F2F7" : metaDark);
     var b = document.querySelectorAll(".sgs-mode");
     for (var i = 0; i < b.length; i++) label(b[i], t);
   }

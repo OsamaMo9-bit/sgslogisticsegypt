@@ -38,7 +38,7 @@ self.addEventListener("push", function (e) {
     /* system notification: sound on (the phone's notification sound), strong vibration,
        pickup and drop reminders stay on screen until tapped */
     self.registration.showNotification(title, {
-      body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: tag || undefined,
+      body: d.body || "", icon: "app-192.png", badge: "icon-192.png", tag: tag || undefined,
       renotify: true, silent: false, requireInteraction: reminder,
       vibrate: reminder ? [400, 150, 400, 150, 700] : [250, 100, 250],
       timestamp: Date.now(), data: { url: d.url || "portal.html" },

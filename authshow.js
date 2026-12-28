@@ -6,7 +6,7 @@ var box = document.querySelector("#v-auth"); if (!box) return;
 /* photo id, where to keep the crop, title, one line, alt */
 var S = [
   ["8866802", "50% 30%", "We are here to help", "Call the Logistics team on 01000094944.", "Four support agents with headsets in a bright office"],
-  ["4116491", "50% 30%", "Take your seat", "Be ready at your pickup point on time.", "A smiling passenger in a minibus seat"],
+  ["6699529", "74% 40%", "Take your seat", "Be ready at your pickup point on time.", "A smiling passenger sitting on a bright bus, looking at a phone"],
   ["5357606", "60% 40%", "Relax on the way", "Your pickup and drop are planned for you.", "A passenger using a phone in the back seat of a car"],
   ["8867382", "60% 40%", "Learn it together", "Short inductions explain every step.", "Two colleagues with headsets looking at a screen"],
   ["7222316", "50% 30%", "Something wrong on the trip?", "Call the Logistics team straight away.", "A passenger making a phone call in the back seat"],
