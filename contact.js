@@ -13,7 +13,7 @@ var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
 function still() { return !!(RM && RM.matches) || !D.documentElement.animate }
 var HOT = "01000094944";
 var PX = function (id, w) { return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=" + w };
-var VAN = "https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-contact.webp";
+var TOP = PX(7681562, 1600), TOPURL = "https://www.pexels.com/photo/a-group-of-people-wearing-headsets-7681562/";
 function sv(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>' }
 var IC = {
   sos: sv("M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"),
@@ -25,15 +25,15 @@ var IC = {
 };
 /* key, tab name, icon, colour, title, photo, alt, focus, steps */
 var S = [
-  ["sos", "Emergency", "sos", "#E53935", "Emergency or unsafe right now", VAN, "A white Toyota HiAce with the Sutherland logo", "50% 60%",
+  ["sos", "Emergency", "sos", "#E53935", "Emergency or unsafe right now", PX(6415566, 900), "A woman checking her phone on a city street at night", "68% 40%",
     ["Call the hotline " + HOT + ".", "Press 1 for Alexandria or 2 for Cairo.", "Press 4 for urgent admin.", "Then share where you are."]],
-  ["late", "Late cab", "call", "#1FD14B", "My cab is late or there is a problem on the trip", PX(8121753, 900), "A colleague on the phone outside the office", "40% 12%",
+  ["late", "Late cab", "call", "#1FD14B", "My cab is late or there is a problem on the trip", PX(13801669, 900), "A man in the back of a cab looking at his phone", "50% 38%",
     ["Call the hotline " + HOT + " on the spot and choose your city.", "If your cab is more than 15 minutes late, the transport admin validates another cab for you.", "Report what happened in the app within 48 hours."]],
-  ["mail", "Write to us", "mail", "#7A2A8F", "Write to the Logistics team", PX(7582648, 900), "Two colleagues writing notes together at a table", "50% 12%",
+  ["mail", "Write to us", "mail", "#7A2A8F", "Write to the Logistics team", PX(17781874, 900), "Hands typing a message on a laptop", "45% 50%",
     ["Pick a subject.", "Write your message with your route number and date.", "Press Write the email, then send it from your mail app. Replies within 48 hours."]],
-  ["chat", "Chat", "chat", "#0A84FF", "Chat with the Logistics team", "img/13-s.webp", "A smiling colleague in a bright office", "50% 30%",
+  ["chat", "Chat", "chat", "#0A84FF", "Chat with the Logistics team", PX(4240541, 900), "A colleague texting on her phone at her desk", "76% 52%",
     ["Open the chat.", "Write your question. Add your route number if it is about a trip.", "The team replies in the chat within 48 hours."]],
-  ["adm", "Admins", "admin", "#C2185B", "Reach a Logistics Egypt admin", PX(8938637, 900), "A colleague working on a laptop at a table", "60% 45%",
+  ["adm", "Admins", "admin", "#C2185B", "Reach a Logistics Egypt admin", PX(8867482, 900), "A support team standing together by a window", "58% 30%",
     ["Call or email the admin you need."]]
 ];
 
@@ -46,8 +46,8 @@ function init() {
     "#v-contact .ill.pic{display:none!important}#v-contact .ctq,#v-contact .cg{display:none!important}",
     /* banner */
     "#v-contact .ctbn{position:relative;overflow:hidden;margin:18px 0 0;border-radius:22px;height:clamp(130px,18vw,190px);background:#16143F}",
-    "#v-contact .ctbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}",
-    "#v-contact .ctbn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,45,.92),rgba(15,14,45,.55) 48%,rgba(15,14,45,.05))}",
+    "#v-contact .ctbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.9) contrast(1.06) brightness(.97)}",
+    "#v-contact .ctbn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,45,.92),rgba(15,14,45,.55) 48%,rgba(15,14,45,.05)),linear-gradient(135deg,rgba(194,24,91,.22),rgba(22,20,63,.18))}",
     "#v-contact .ctbn>div{position:absolute;z-index:1;left:clamp(16px,3vw,28px);right:16px;top:50%;transform:translateY(-50%);max-width:560px}",
     "#v-contact .ctbn h3{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fff}",
     "#v-contact .ctbn .ctb{margin-top:10px;color:#E6E4F7}",
@@ -69,8 +69,8 @@ function init() {
     "#v-contact .cts-s{scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:400px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}",
     "#v-contact .cts-s.sos{border-color:rgba(229,57,53,.55)}",
     "#v-contact .cts-ph{position:relative;min-height:220px;background:#1D1A52}",
-    "#v-contact .cts-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}",
-    "#v-contact .cts-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,35,.88),rgba(10,9,35,.1) 60%)}",
+    "#v-contact .cts-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.06) brightness(.97)}",
+    "#v-contact .cts-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,35,.88),rgba(10,9,35,.1) 60%),linear-gradient(135deg,rgba(194,24,91,.2),rgba(22,20,63,.16))}",
     "#v-contact .cts-ph>div{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;color:#fff}",
     "#v-contact .cts-ph i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-style:normal;margin-bottom:10px;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}",
     "#v-contact .cts-ph i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
@@ -107,9 +107,10 @@ function init() {
   /* banner, with the 24/7 note on it */
   var pic = v.querySelector(".ill.pic"), badge = v.querySelector(".ctb"), credit = pic && pic.querySelector("a.phc");
   var bn = D.createElement("div"); bn.className = "ctbn";
-  bn.innerHTML = '<img src="' + VAN + '" alt="A white Toyota HiAce with the Sutherland logo" decoding="async"><div><h3>How can we help?</h3></div>';
+  bn.innerHTML = '<img src="' + TOP + '" alt="A smiling support team wearing headsets" decoding="async"><div><h3>How can we help?</h3></div>' +
+    '<a class="phc" href="' + TOPURL + '" target="_blank" rel="noopener">Photo: Mikhail Nilov, Pexels</a>';
   if (badge) bn.querySelector("div").appendChild(badge);
-  if (credit) bn.appendChild(credit);
+  if (credit) credit.remove();
   ctq.parentNode.insertBefore(bn, ctq);
 
   /* the slides */
