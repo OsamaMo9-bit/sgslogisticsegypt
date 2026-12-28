@@ -88,7 +88,7 @@ function init() {
     "#v-contact .cts-to{margin:0;font-size:14px;color:var(--soft)}#v-contact .cts-to b{color:var(--ink);word-break:break-all}",
     "#v-contact .cts-bd .msg:empty{display:none}",
     /* admin cards */
-    "#v-contact .cta{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:1000px){#v-contact .cta{grid-template-columns:1fr 1fr}}",
+    "#v-contact .cta{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#v-contact .cta-c>*{min-width:0}",
     "#v-contact .cta-c{display:grid;grid-template-columns:56px 1fr;gap:12px 14px;align-items:center;padding:16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}",
     "#v-contact .cta-av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;color:#fff;background:linear-gradient(135deg,#D6206E,#5B2266)}",
     "#v-contact .cta-c h5{margin:0;font-size:17px}#v-contact .cta-c p{margin:2px 0 0;font-size:13px;color:var(--soft)}",
