@@ -245,7 +245,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
 <link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
-<script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4"><link rel="stylesheet" href="lib.css?v=1">
+<script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4"><link rel="stylesheet" href="lib.css?v=2">
 </head>
 <body>
 <nav class="lnav glass" aria-label="Library Hub"><div>
@@ -254,13 +254,13 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 <button type="button" class="pbtn" id="playTop">Play</button>
 </div></nav>
 <header class="bb">
-<div class="bb-ph" id="bbPh" aria-hidden="true"></div>
 <div class="lb-in">
 <p class="bb-set" id="bbSet"></p>
 <h2 id="bbT"></h2>
 <p class="bb-log" id="bbL"></p>
-<div class="bb-row"><button type="button" class="btn main" id="playAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></button><button type="button" class="btn" id="more">Chapters</button><div class="gpk" role="radiogroup" aria-label="Choose your guide"><span>Your guide</span><label><input type="radio" name="pg" value="guide" aria-label="Guide in the navy blazer"><img src="img/g1.webp" alt="" width="56" height="56"></label><label><input type="radio" name="pg" value="blonde" aria-label="Guide in the grey shirt"><img src="img/g2.webp" alt="" width="56" height="56"></label></div></div>
+<div class="bb-row"><button type="button" class="btn main" id="playAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></button><button type="button" class="btn" id="more">Chapters</button></div>
 </div>
+<div class="rl" aria-hidden="true"><canvas id="rl"></canvas><i class="rl-tip">View</i></div>
 </header>
 <main>
 <div class="lb-bar lb-in" id="sets">
@@ -269,6 +269,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 <button type="button" role="tab" id="rt0" aria-controls="reel" data-r="0" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 7h7M8 11h5"/></svg>Transport policy</button>
 <button type="button" role="tab" id="rt1" aria-controls="reel" data-r="1" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>SMART app user manual</button>
 <button type="button" role="tab" id="rt2" aria-controls="reel" data-r="2" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg>SPOCs user manual</button></div>
+<div class="gpk" role="radiogroup" aria-label="Choose your guide"><span>Your guide</span><label><input type="radio" name="pg" value="guide" aria-label="Guide in the navy blazer"><img src="img/g1.webp" alt="" width="56" height="56"></label><label><input type="radio" name="pg" value="blonde" aria-label="Guide in the grey shirt"><img src="img/g2.webp" alt="" width="56" height="56"></label></div>
 <div class="meter"><i><b id="bar" style="width:0"></b></i><span id="count">0 watched</span></div>
 </div>
 <div id="reel" role="tabpanel" aria-labelledby="rt0"></div>
@@ -302,6 +303,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 </section>
 <script src="signs.js?v=3"></script>
 <script src="filmart.js?v=1"></script>
+<script src="curve.js?v=1"></script>
 <script src="guide.js?v=10"></script>
 <script src="voices.js?v=1"></script>
 <script>
@@ -539,7 +541,9 @@ const setName=k=>document.querySelector('#roles [data-r="'+k+'"]').textContent.t
 /* featured: the first session not watched yet in the chosen set, or its first one when all are watched */
 function featured(){const r=ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r;return r.find(i=>!done.includes(i))??r[0]}
 function bill(){const i=featured();$('bbSet').textContent=setName(TR.indexOf(trk(i)))+', '+lbl(i).toLowerCase();$('bbT').innerHTML=S[i].t;$('bbL').innerHTML=S[i].log;
- $('playAll').querySelector('span').textContent=done.includes(i)?'Play again':'Play, '+mins(i);$('bbPh').style.backgroundImage='url("img/'+(WHO==='blonde'?15:13)+'.webp")'}
+ $('playAll').querySelector('span').textContent=done.includes(i)?'Play again':'Play, '+mins(i);if(CURVE)CURVE.set(ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r)}
+/* the curved row of posters above the shelves; the shelves hold the same sessions as real buttons */
+let CURVE=null;const plain=h=>{const d=document.createElement('i');d.innerHTML=h;return d.textContent};
 function list(){
  $('reel').innerHTML=TR.map((g,k)=>`<section class="trk"><div class="th"><div><h2>${setName(k)}</h2><p>${g.d}</p></div><span>${g.r.filter(i=>done.includes(i)).length} of ${g.r.length} watched</span><div class="mv"><button type="button" data-mv="-1" aria-label="Earlier sessions"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-mv="1" aria-label="More sessions"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div><div class="reel">${g.r.map(i=>`<button type="button" class="pst" data-i="${i}">${poster(i)}<small>${done.includes(i)?'<em>Watched. </em>':''}${S[i].log}</small></button>`).join('')}</div></section>`).join('');
  $('bar').style.width=(done.length/N*100)+'%';$('count').textContent=`${done.length} of ${N} watched`;
@@ -781,6 +785,8 @@ function arrows(){document.querySelectorAll('#reel .trk:not([hidden])').forEach(
 $('reel').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const r=b.closest('.trk').querySelector('.reel');r.scrollBy({left:+b.dataset.mv*Math.max(300,r.clientWidth*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('reel').addEventListener('scroll',arrows,true);addEventListener('resize',arrows);$('roles').addEventListener('click',()=>setTimeout(arrows,60));
 function route(){const m=/^#s(\d+)$/.exec(location.hash),i=m?+m[1]-1:-1;if(m&&S[i]&&trk(i))open(i)}
+CURVE=window.SGSCurve?SGSCurve($('rl'),{paint:i=>({...SGSFilm(i),title:plain(S[i].t),done:done.includes(i)}),open:details,quiet:()=>!$('player').hidden||$('dt').open}):null;
+$('dt').addEventListener('close',()=>CURVE&&CURVE.run());new MutationObserver(()=>CURVE&&CURVE.run()).observe($('player'),{attributes:true,attributeFilter:['hidden']});
 addOwn();jumps();
 fetch('https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/rpc/sgs_call_h',{method:'POST',headers:{apikey:KY,Authorization:'Bearer '+KY,'Content-Type':'application/json'},body:'{"fn":"indGet","a":[]}'}).then(r=>r.ok?r.json():null).then(r=>{if(!r||!r.set)return;const was=JSON.stringify(CUSTOM);try{localStorage.setItem('sle-ind-set',JSON.stringify(r))}catch(e){}
  SET=SGSVoices.mix(r.set);document.body.classList.toggle('capL',SET.c==='l');if(MUTE===null&&$('player').hidden){voice=!!syn&&SET.v!=='0';voIcon()}
