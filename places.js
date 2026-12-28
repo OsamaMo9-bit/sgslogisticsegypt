@@ -20,14 +20,15 @@ document.head.appendChild(css);
 /* draw the map at a whole number of screen pixels per map pixel */
 function fit(f, w, h) {
   var d = window.devicePixelRatio || 1, s = Math.max(1, Math.round(d)) / d;
-  f.style.width = Math.ceil(w / s) + "px"; f.style.height = Math.ceil(h / s) + "px"; f.style.maxWidth = "none";
+  f.style.width = 2 * Math.ceil(w / s / 2) + "px"; f.style.height = 2 * Math.ceil(h / s / 2) + "px"; f.style.maxWidth = "none"; /* even, so the middle of the map is a whole pixel */
   f.style.transformOrigin = "0 0"; f.style.transform = Math.abs(s - 1) < .01 ? "" : "scale(" + s + ")";
 }
 
 /* Home */
 var af = $("af"), at = $("at"), ao = $("ao"), ax = $("ax"), row = document.querySelector(".logos-row");
 if (af && at && ax) {
-  var ae = af.parentNode, back = null, one = false, lay = function () { if (document.body.classList.contains("aerial")) fit(af, ae.clientWidth, ae.clientHeight - ae.querySelector(".ah").offsetHeight) };
+  var ae = af.parentNode, back = null, one = false, lay = function () { if (!document.body.classList.contains("aerial")) return; var d = window.devicePixelRatio || 1, h = ae.querySelector(".ah").getBoundingClientRect().height; af.style.marginTop = (Math.ceil(h * d - .01) - h * d) / d + "px"; fit(af, ae.clientWidth, Math.min(ae.clientHeight, innerHeight) - h) };
+  if (window.ResizeObserver) new ResizeObserver(lay).observe(ae);
   new MutationObserver(lay).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", lay);
   var open = function (p) { back = document.activeElement; one = true; at.textContent = p.n; af.src = emb(p); ao.href = ext(p); ax.textContent = "Close"; document.body.classList.add("aerial"); lay(); ax.focus() };
