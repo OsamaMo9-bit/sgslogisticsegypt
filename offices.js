@@ -67,7 +67,7 @@ var css=document.createElement("style");css.textContent=[
 ".oc .ocd{position:relative;aspect-ratio:16/11.8;background:#0D1136;border-radius:20px;overflow:hidden;isolation:isolate;box-shadow:0 24px 50px -24px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.14);text-align:left}",
 ".oc .ocd>img,.oc .ocd>svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;z-index:-2;transform-origin:50% 0;transition:transform 6s ease}",
 ".oc .ocd:hover>img,.oc .ocd:hover>svg{transform:scale(1.07)}",
-".oc .ocd::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,17,54,0) 62%,#0D1136 77%)}",
+".oc .ocd::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,17,54,0) 56%,#0D1136 71%)}",
 ".oc .ocd b{position:absolute;left:16px;bottom:30px;font-size:clamp(16px,1.8vw,22px);color:#fff;letter-spacing:-.01em}",
 ".oc .ocd small{position:absolute;left:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75)}",
 ".oc .occr{position:absolute;right:10px;top:8px;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px}",

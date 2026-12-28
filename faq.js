@@ -13,6 +13,7 @@ v.innerHTML='<p class="eye">Transport Level Up</p><h2>FAQ</h2><p class="lead">An
 help.parentNode.insertBefore(v,help.nextSibling);
 var st=document.createElement("style");st.textContent="#fC{margin:10px 0 14px}#v-faq .hp{display:none}#v-faq .hp.on{display:block}";document.head.appendChild(st);
 [pf,sf].forEach(function(e){e.className="hp";v.appendChild(e)});
+v.insertAdjacentHTML("beforeend",'<p style="margin-top:22px;font-size:14px"><a href="credits.html">About the pictures on this site</a></p>');
 function pick(id){
   qa("#fC button").forEach(function(b){var on=b.dataset.f===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
   [pf,sf].forEach(function(e){e.classList.toggle("on",e.id===id)});
