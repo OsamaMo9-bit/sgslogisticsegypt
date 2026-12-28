@@ -37,6 +37,8 @@ html[data-theme=light],html.day{--i-surf:#fff;--i-well:#fff}
 html[data-pg=app] #bgm,html[data-pg=admin] #bgm{opacity:.07!important}
 html[data-pg=app][data-theme=light] #bgm,html[data-pg=admin][data-theme=light] #bgm{opacity:.04!important}
 html[data-pg=app] body .card,html[data-pg=app] body .gh,html[data-pg=app] body .lc,html[data-pg=admin] body .c{background:var(--i-surf)}
+html[data-pg=app]:not([data-theme=light]) body .lc,html[data-pg=app]:not([data-theme=light]) body .lc b{color:#fff}html[data-pg=app]:not([data-theme=light]) body .lc span{color:#C9C7E6}html[data-pg=app]:not([data-theme=light]) body .lc i{color:#FF8DBB}
+html[data-pg=app] body .ill.pic{max-width:none;max-height:none}html[data-pg=app] body #v-contact .ill.pic{aspect-ratio:2/1;max-height:460px}
 html[data-pg=app] body .seg{background:var(--i-well)}html[data-pg=app][data-theme=light] body .seg{background:#E4E5EF}
 html[data-pg=app] body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),html[data-pg=admin] body :is(#in,.c,#rpV) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){background-color:var(--i-well)}
 html[data-theme=light] body :is(input,select,textarea)::placeholder{color:#6A6E8C;opacity:1}
@@ -49,6 +51,9 @@ html[data-pg=app] body{overflow-x:clip}html[data-pg=app] body .chips{max-width:1
 
 /* home banner: arrows and dots you can see in day mode */
 html[data-theme=light] body .px-b{background:#fff;color:#16143F;border-color:#B9BCD4;opacity:1}html[data-theme=light] body .px-dots button{background-color:#8488AC;opacity:1}html[data-theme=light] body .px-dots button.on{background-color:#D6206E}
+
+/* photographer's name on a photo */
+html body .phc{position:absolute;right:12px;bottom:8px;z-index:2;padding:2px 7px;border-radius:7px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:500;line-height:1.4;text-decoration:none}
 
 /* inductions: round arrows for the row of sessions */
 .mv{display:flex;gap:8px;flex:none}.mv button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--i-fill);color:var(--i-tint);cursor:pointer;transition:transform .22s,opacity .2s}.mv button:active{transform:scale(.92)}.mv button:disabled{opacity:.35;cursor:default}.mv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mv button:focus-visible{outline:3px solid var(--i-tint);outline-offset:2px}

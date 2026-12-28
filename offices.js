@@ -4,9 +4,9 @@
 var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
- {n:"Cairo TAW",c:"Cairo",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/office-cairo.jpg",alt:"The road to the Giza pyramids at golden hour"},
- {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/office-matajer.jpg",alt:"AI image of a modern office building in Alexandria at golden hour"},
- {n:"Alexandria Post Office",c:"Alexandria",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Alexandria_historic_buildings_DSCF5544.jpg/500px-Alexandria_historic_buildings_DSCF5544.jpg",alt:"Historic buildings on an Alexandria street",cr:"Photo: R Prazeres, CC BY-SA 4.0, Wikimedia Commons"}
+ {n:"Cairo TAW",c:"Cairo",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-cairo.webp",alt:"A white Toyota HiAce with the Sutherland logo near the Giza pyramids, edited image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
+ {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-matajer.webp",alt:"A white Toyota HiAce with the Sutherland logo by a modern office building, edited AI image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
+ {n:"Alexandria Post Office",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-alexandria.webp",alt:"A white Toyota HiAce with the Sutherland logo by historic buildings in Alexandria, edited photo",cr:"Photo: R Prazeres; van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg"}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
@@ -74,7 +74,7 @@ var css=document.createElement("style");css.textContent=[
 "@media(max-width:720px){.logos-row.oc{grid-template-columns:1fr;max-width:420px}}"
 ].join("\n");document.head.appendChild(css);
 row.classList.add("oc");
-row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+(o.cr?'<a class="occr" href="https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg" target="_blank" rel="noopener">'+o.cr+"</a>":"")+"</div>"}).join("");
+row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+(o.cr?'<a class="occr" href="'+o.h+'" target="_blank" rel="noopener">'+o.cr+"</a>":"")+"</div>"}).join("");
 /* if a photo fails to load, show the drawn scene */
 [].forEach.call(row.querySelectorAll("img"),function(im,k){im.onerror=function(){var s=SKY[O[k].n];if(s)im.outerHTML=s}});
 })();
