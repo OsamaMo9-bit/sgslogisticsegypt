@@ -188,7 +188,7 @@ function paint(){var B=$("#mpB"),h;
 if(city==="cai"){var L=CR.map(function(r,i){return {a:r[0],b:r[1],n:r[2].length+(r[2].length===1?" stop":" stops"),c:hue(i)}});
 h='<div class="mgrid"><div class="mbox">'+cairoSVG(sel)+'</div><div><div class="rl">'+rows(L,function(i){return CR[i][2].length/6*100})+'</div></div></div>'+
 (sel===null?'<p class="tg" style="margin-top:12px">Tap a route to light it up and see its pickup points. Dashed lines join the points of one route. Hollow dots: exact spot still being confirmed.</p>':'<div class="gh"><b>'+E(CR[sel][0])+" · "+E(CR[sel][1])+'</b><span>'+CR[sel][2].length+" pickup "+(CR[sel][2].length===1?"point":"points")+'</span>'+stops(CR[sel][2])+"</div>")+
-'<div class="gh"><b>Cairo TAW office</b><span>64 Banks Center St, New Cairo 1, Cairo</span><p style="margin:10px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=64+Banks+Center+St+New+Cairo" target="_blank" rel="noopener">Directions</a></p></div>'}
+'<div class="gh"><b>Cairo TAW office</b><span>64 Banks Center St, New Cairo 1, Cairo</span><p style="margin:10px 0 0"><a href="https://www.google.com/maps/search/?api=1&query=Sutherland+Global+Services&query_place_id=ChIJmTA_RKM9WBQRRXbfTf3NAjI" target="_blank" rel="noopener">Directions</a></p></div>'}
 else if(city==="alx"){var L2=AX.map(function(a){return {a:a[0],b:a[1],n:"",c:"#D6206E"}});
 h='<div class="mgrid"><div class="mbox">'+alexSVG(sel)+'</div><div><div class="rl">'+rows(L2)+'</div></div></div>'+
 (sel===null?'<p class="tg" style="margin-top:12px">Alexandria runs '+NA+' routes, A1 to A'+NA+'. Tap one to see where it picks up.</p>':'<div class="gh"><b>'+AX[sel][0]+" · "+E(AX[sel][1])+'</b><span dir="rtl">'+E(AX[sel][2])+'</span><p style="margin:10px 0 0"><a href="'+gm(AX[sel][3],AX[sel][4])+'" target="_blank" rel="noopener">Directions to the pickup area</a></p></div>')+
@@ -430,7 +430,7 @@ $$('img[src*="sutherland-logo"]').forEach(function(i){var a=i.closest("a");if(a)
 
 /* Our offices on the Contact tab: each card opens the real location */
 function offices(){var cg=$("#v-contact .cg");if(!cg)return;
-var OF=[["Cairo TAW office","64 Banks Center St, New Cairo 1, Cairo","Cairo","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("64 Banks Center St, New Cairo 1, Cairo, Egypt")],
+var OF=[["Cairo TAW office","64 Banks Center St, New Cairo 1, Cairo","Cairo","https://www.google.com/maps/search/?api=1&query=Sutherland+Global+Services&query_place_id=ChIJmTA_RKM9WBQRRXbfTf3NAjI"],
 ["Alexandria Matajer office","Matajer Mall, 51 Mohamed Fawzy Moaz St, Smouha, Alexandria","Alexandria","https://maps.app.goo.gl/mx8UoaSUcmfL6NiEA"],
 ["Alexandria Post Office site","7th floor, Main Post Building, 1 Mahmoud Said St, Mahatet Misr, Shohada Square, Alexandria","Alexandria","https://maps.app.goo.gl/wG6JqMgXdJa2YB4UA"]];
 var s=document.createElement("style");s.textContent=[
