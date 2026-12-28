@@ -1,21 +1,26 @@
-/* SGS Logistics Gate, Library Hub: the induction sessions as a film store (lib.css v2).
+/* SGS Logistics Gate, Library Hub: the induction sessions as a film store (lib.css v3).
    A featured session, one shelf of posters per set, and a details sheet. The player keeps its own styles. */
 .lnav>div,.lb-in{max-width:1520px}
 .lnav h1{font-size:19px;font-weight:650;letter-spacing:-.02em;margin:0 8px 0 6px;white-space:nowrap}
 .lb-in{margin:auto;padding-inline:max(16px,4vw)}
 
-/* featured session, with the curved row of posters bending round it */
-.bb{position:relative;margin-top:-58px;padding-top:58px;overflow:hidden;text-align:center}
-.bb .lb-in{position:relative;z-index:2;padding-block:clamp(26px,4.4vh,48px) 0;pointer-events:none}
-.bb .btn{pointer-events:auto}
-.bb-set{color:var(--soft);font-size:16px;font-weight:600}
-.bb h2{max-width:15ch;margin:8px auto 0;font:800 clamp(42px,5vw,78px)/.93 Archivo,Inter,sans-serif;font-stretch:78%;letter-spacing:-.022em;text-wrap:balance}
-.bb-log{max-width:40ch;margin:12px auto 0;color:var(--soft);font-size:clamp(16px,1.3vw,18px);line-height:1.45;text-wrap:balance}
-.bb-row{display:flex;justify-content:center;gap:12px;margin-top:18px}
-.bb-row .btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 24px;white-space:nowrap}
+/* featured session */
+.bb{position:relative;margin-top:-58px;padding-top:58px;min-height:min(74svh,700px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.bb-ph{position:absolute;z-index:-1;inset:0 0 0 auto;width:min(100%,1180px);background:center 18%/cover no-repeat;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 52%),linear-gradient(0deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 52%),linear-gradient(0deg,transparent,#000 34%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.bb .lb-in{width:100%;padding-block:40px 36px}
+.bb-set{color:var(--ink);font-size:16px;font-weight:600}
+.bb h2{max-width:11ch;margin-top:6px;font:800 clamp(46px,7.4vw,112px)/.9 Archivo,Inter,sans-serif;font-stretch:78%;letter-spacing:-.025em;text-wrap:balance}
+.bb-log{max-width:38ch;margin-top:16px;font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+.bb-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.bb-row .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 24px;white-space:nowrap}
 .btn svg{width:18px;height:18px;fill:currentColor}
-/* the sides stand tall beside the words, so the row tucks up under them */
-.rl{position:relative;margin-top:clamp(-150px,-8.6vw,-70px);overflow:hidden}
+.bb .gpk{margin-left:auto}
+.bb .gpk span{color:var(--ink)}
+
+/* the curved row: another way to show the sessions */
+.rl{position:relative;max-width:1760px;margin:14px auto 0;overflow:hidden}.rl[hidden],#reel[hidden]{display:none}
+.rl canvas:focus-visible{outline:3px solid var(--sky);outline-offset:-3px;border-radius:12px}
 .rl canvas{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .rl::before,.rl::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:7vw;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .rl::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
@@ -28,8 +33,8 @@
 .lb-bar .roles::-webkit-scrollbar{display:none}
 .lb-bar .roles button{flex:none;flex-direction:row;min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
 .lb-bar .roles .pill{left:0;width:0;transition:transform .42s cubic-bezier(.3,1,.4,1),width .42s cubic-bezier(.3,1,.4,1)}
-.lb-bar .gpk{margin-left:auto;flex:none}.lb-bar .gpk label,.lb-bar .gpk img{width:46px;height:46px}
-.lb-bar .meter{white-space:nowrap}.lb-bar .meter i{flex-basis:90px}
+.vw{flex:none;grid-auto-columns:auto}.vw label{min-height:44px;padding:0 16px}
+.lb-bar .meter{margin-left:auto;white-space:nowrap}.lb-bar .meter i{flex-basis:90px}
 
 /* shelves */
 .trk{margin-top:30px}
@@ -72,16 +77,27 @@
 .dt .cl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 main .tools{max-width:1520px;padding:22px max(16px,4vw) 64px}
 
+@media(min-width:1761px){.rl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+
 /* day mode */
+html[data-theme="light"][data-pg="ind"] .vw label:has(input:checked){background:#fff;color:#1C1C1E;box-shadow:0 3px 8px rgba(0,0,0,.12)}
 html[data-theme="light"] .art{box-shadow:0 14px 26px -18px rgba(60,60,67,.6)}
 html[data-theme="light"] .dt{background:#fff}
 html[data-theme="light"] .dt li button{border-color:rgba(60,60,67,.14)}
 html[data-theme="light"] .dt .cl{background:rgba(60,60,67,.08)}
 html[data-theme="light"] .dt::backdrop{background:rgba(15,14,45,.4)}
 
-@media(max-width:1240px){.lb-bar{flex-wrap:wrap}.lb-bar .gpk{margin-left:0}.lb-bar .meter{margin-left:auto}}
+@media(max-width:1240px){.lb-bar{flex-wrap:wrap}}
+/* narrow screens: the photo sits above the words, never behind them */
+@media(max-width:1000px){
+ .bb{min-height:0;display:block}
+ .bb-ph{inset:52px 0 auto;width:100%;height:290px;background-position:62% 0;-webkit-mask-image:linear-gradient(0deg,transparent,#000 60%);mask-image:linear-gradient(0deg,transparent,#000 60%)}
+ .bb .lb-in{padding-block:216px 18px}
+ .bb-row{margin-top:18px}.bb .gpk{margin-left:0}
+}
+@media(min-width:701px) and (max-width:1000px){.bb-ph{height:440px}.bb .lb-in{padding-block:372px 18px}.bb h2{max-width:none}.bb .gpk{margin-left:auto}}
 @media(max-width:700px){
- .rl{margin-top:4px}.lb-bar{flex-wrap:wrap}.lb-bar .meter i{display:none}
+ .lb-bar{flex-wrap:wrap}.lb-bar .meter i{display:none}
  .lnav h1{font-size:17px;margin:0 4px 0 0}.lnav #playTop{display:none}
  .lb-bar .roles{margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw);max-width:none;width:100vw;border-radius:0}
  .trk .mv,.trk .th>span{display:none}

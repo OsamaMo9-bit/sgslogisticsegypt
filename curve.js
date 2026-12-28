@@ -1,4 +1,4 @@
-/* SGS Logistics Gate, Library Hub: posters on the inside of a curve (curve.js v1). Own code, no libraries.
+/* SGS Logistics Gate, Library Hub: posters on the inside of a curve (curve.js v2). Own code, no libraries.
    The row drifts and loops, slows under the pointer, and brings the poster you point at forward. Drag or swipe to spin it.
    Each poster is painted once, then drawn as thin upright slices, so the picture itself bends.
    SGSCurve(canvas, {paint(i) -> {svg, ink, title, done}, open(i), quiet() -> bool}) returns {set(ids)} */
@@ -51,10 +51,10 @@ window.SGSCurve = function (cv, o) {
   function tick(t) {
     raf = 0; /* a slow computer gets fewer, wider slices */ if (slow < 2) { late = Math.max(0, late + (t - last > 26 && t - last < 400 ? 1 : -1)); if (late > 24) { slow++; late = 0; size() } } var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; hot = find();
     var goal = calm.matches ? 0 : hot !== null ? 0.006 : px !== null ? DRIFT * .4 : DRIFT, busy = false;
-    if (!drag) { v += (goal - v) * Math.min(1, dt * 3.2); pos += v * dt }
+    if (keys && aim !== null && !drag) { v = 0; var gap = aim * STEP - pos; pos += calm.matches ? gap : gap * Math.min(1, dt * 9); if (Math.abs(gap) > .001) busy = true; hot = aim } else if (!drag) { v += (goal - v) * Math.min(1, dt * 3.2); pos += v * dt }
     if (hot !== null) lift[hot] = lift[hot] || 0;
     for (var n in lift) { var to = +n === hot ? 1 : 0; lift[n] += (to - lift[n]) * Math.min(1, dt * 9); if (!to && lift[n] < .004) delete lift[n]; else if (Math.abs(to - lift[n]) > .004) busy = true }
-    if (tip) { tx += (px === null ? 0 : (px - tx) * Math.min(1, dt * 16)); ty += (px === null ? 0 : (py - ty) * Math.min(1, dt * 16)); tip.style.transform = "translate(" + tx + "px," + ty + "px) translate(-50%,-50%) scale(" + (hot !== null && mouse ? 1 : 0) + ")" }
+    if (tip) { tx += (px === null ? 0 : (px - tx) * Math.min(1, dt * 16)); ty += (px === null ? 0 : (py - ty) * Math.min(1, dt * 16)); tip.style.transform = "translate(" + tx + "px," + ty + "px) translate(-50%,-50%) scale(" + (hot !== null && mouse && !keys ? 1 : 0) + ")" }
     cv.style.cursor = hot !== null ? "pointer" : "grab"; draw();
     if (live() && (!calm.matches || busy || drag || px !== null || Math.abs(v) > .002)) raf = requestAnimationFrame(tick);
   }
@@ -64,15 +64,25 @@ window.SGSCurve = function (cv, o) {
   cv.addEventListener("pointermove", function (e) {
     put(e); if (drag) { var dx = e.clientX - drag.x, s = performance.now(), a = -dx / F; if (Math.abs(e.clientX - drag.x0) > 6 && !drag.far) { drag.far = true; try { cv.setPointerCapture(e.pointerId) } catch (x) { } } if (drag.far) { pos += a; v = Math.max(-3, Math.min(3, a / Math.max(.008, (s - drag.t) / 1000))) } drag.x = e.clientX; drag.t = s } run()
   });
-  cv.addEventListener("pointerdown", function (e) { if (e.button) return; put(e); drag = { x: e.clientX, x0: e.clientX, t: performance.now(), far: false }; run() });
+  cv.addEventListener("pointerdown", function (e) { if (e.button) return; put(e); keys = false; aim = null; drag = { x: e.clientX, x0: e.clientX, t: performance.now(), far: false }; run() });
   addEventListener("pointerup", function (e) { if (!drag) return; var d = drag; if (d.far && performance.now() - d.t > 90) v = 0; drag = null; if (!d.far && e.target === cv) { put(e); var n = find(); if (n !== null) o.open(ids[mod(n, ids.length)]) } if (e.pointerType !== "mouse") px = null; run() });
   cv.addEventListener("pointercancel", function () { drag = null; px = null; run() });
   cv.addEventListener("pointerleave", function () { if (!drag) px = null; run() });
+  /* keyboard: the arrows bring the next poster to the middle, Enter opens it */
+  var keys = false, aim = null;
+  function middle() { return Math.floor(pos / STEP + .5) }
+  function name() { if (ids.length) cv.setAttribute("aria-label", o.paint(ids[mod(aim === null ? middle() : aim, ids.length)]).title + ". Left and right arrows change the session, Enter opens it") }
+  cv.addEventListener("focus", function () { if (!cv.matches(":focus-visible")) return; keys = true; aim = middle(); name(); run() });
+  cv.addEventListener("blur", function () { keys = false; aim = null; run() });
+  cv.addEventListener("keydown", function (e) {
+    var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (aim === null) aim = middle(); keys = true;
+    if (k) { e.preventDefault(); aim += k; name(); run() } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); o.open(ids[mod(aim, ids.length)]) }
+  });
   if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener("resize", size);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run() }).observe(cv);
   document.addEventListener("visibilitychange", run); if (calm.addEventListener) calm.addEventListener("change", run);
   if (document.fonts && document.fonts.load) { var redo = function () { ids.forEach(print) }; document.fonts.load("800 58px Archivo").then(redo, redo); document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", redo) }
   size();
-  return { run: run, set: function (list) { var same = ids.join() === list.join(); ids = list.slice(); ids.forEach(print); if (!same) { pos = 0; lift = {} } draw(); run() } }
+  return { run: run, set: function (list) { var same = ids.join() === list.join(); ids = list.slice(); ids.forEach(print); if (!same) { pos = 0; lift = {} } name(); draw(); run() } }
 };
 })();
