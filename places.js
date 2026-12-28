@@ -30,7 +30,7 @@ if (af && at && ax) {
   var ae = af.parentNode, back = null, one = false, lay = function () { if (document.body.classList.contains("aerial")) fit(af, ae.clientWidth, ae.clientHeight - ae.querySelector(".ah").offsetHeight) };
   new MutationObserver(lay).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", lay);
-  var open = function (p) { back = document.activeElement; one = true; at.textContent = p.n + " office"; af.src = emb(p); ao.href = ext(p); ax.textContent = "Close"; document.body.classList.add("aerial"); lay(); ax.focus() };
+  var open = function (p) { back = document.activeElement; one = true; at.textContent = p.n; af.src = emb(p); ao.href = ext(p); ax.textContent = "Close"; document.body.classList.add("aerial"); lay(); ax.focus() };
   ax.addEventListener("click", function () { if (one) { one = false; ax.textContent = "Back to map"; if (back) back.focus() } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("aerial")) ax.click() });
   if (row) {
