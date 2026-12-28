@@ -2,16 +2,16 @@
    Finds pages, sessions and the answers of the Ask tab (read from ask.js the first time search opens). Nothing is sent anywhere. */
 (function () {
 "use strict";
-var HOT = "01000094944", D = null, o = null, from = null, sel = 0, hits = [];
+var HOT = "01000094944", D = null, LD = null, o = null, from = null, sel = 0, hits = [];
 var PAGES = [["Employee sign in", "portal.html", "portal login account pin week shift profile"], ["Routes map", "map.html", "map routes stops pickup points alexandria cairo bus"], ["Inductions, guided sessions", "inductions.html", "training learn guide video session"], ["Get the app", "app.html", "install android iphone windows apk download"], ["Chat with the Logistics team", "portal.html#help", "help support message contact complaint"], ["Call the hotline, " + HOT, "tel:" + HOT, "phone hotline call urgent sos emergency"], ["Admin sign in", "admin.html", "admin team room"]];
 var S = [["Who rides", 0], ["Areas and boundaries", 1], ["Pickup", 2], ["Drop-off", 3], ["Cancellations and no-shows", 4], ["Help, respect and safety", 5], ["In the car", 6], ["Feedback and conduct", 7], ["Get the SMART app", 8], ["Tag your geocode", 9], ["SMART app home screen", 10], ["Every trip in the app", 11], ["Cancel, rate and feedback", 12], ["Your role as SPOC", 13], ["IROZ or Smart Transport", 14], ["The six eligibility checks", 15], ["Adhoc requests and cut-offs", 16], ["The icon tray", 17], ["A ride, start to finish", 18]];
 function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim() }
 function load() {
-  if (D) return Promise.resolve(D);
+  if (LD) return LD; /* one load for everyone who asks, so results refresh when the answers arrive */
   var base = PAGES.map(function (p) { return { k: "Page", t: p[0], u: p[1], w: norm(p[0] + " " + p[2]), h: norm(p[0]) } }).concat(S.map(function (s) { return { k: "Session", t: s[0], u: "inductions.html#s" + (s[1] + 1), w: norm(s[0] + " session induction"), h: norm(s[0]) } }));
   D = base;
-  return fetch("ask.js?v=8").then(function (r) { return r.text() }).then(function (t) {
+  return LD = fetch("ask.js?v=8").then(function (r) { return r.text() }).then(function (t) {
     var i = t.indexOf("var B = ["), e = t.indexOf("\n];", i), B = new Function("HOT", "return " + t.slice(i + 8, e + 2))(HOT);
     D = base.concat(B.map(function (b) { return { k: "Answer", t: b[1], a: b[2], u: "portal.html#ask=" + encodeURIComponent(b[1]), w: norm(b[1] + " " + b[2] + " " + (b[4] || "")), h: norm(b[1] + " " + (b[4] || "")) } })); return D;
   }).catch(function () { return D });
