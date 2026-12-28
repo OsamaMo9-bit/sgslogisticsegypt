@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-<ShortName>SGS Transport</ShortName>
+<ShortName>SGS Logistics Gate</ShortName>
 <Description>Search Sutherland Egypt transport: rules, routes and sessions</Description>
 <InputEncoding>UTF-8</InputEncoding>
 <Image width="192" height="192" type="image/png">https://osamamo9-bit.github.io/sgslogisticsegypt/icon-192.png</Image>
