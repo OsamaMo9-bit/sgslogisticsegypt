@@ -4,7 +4,7 @@
 var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
- {n:"Cairo TAW",c:"Cairo",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-cairo.webp",alt:"A white Toyota HiAce with the Sutherland logo near the Giza pyramids, edited image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
+ {n:"Cairo TAW",c:"Cairo",img:"office-cairo.webp",alt:"The Sutherland office building on Banks Center Street, New Cairo"},
  {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-matajer.webp",alt:"A white Toyota HiAce with the Sutherland logo by a modern office building, edited AI image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
  {n:"Alexandria Post Office",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-alexandria.webp",alt:"A white Toyota HiAce with the Sutherland logo by historic buildings in Alexandria, edited photo",cr:"Photo: R Prazeres; van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg"}
 ];
