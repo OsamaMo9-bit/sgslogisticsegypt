@@ -65,7 +65,7 @@ function init() {
     "#v-contact .ctr i svg,#v-contact .ctr .cv svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
     "#v-contact .ctr b{display:block;font-size:16px;line-height:1.3}#v-contact .ctr small{display:block;margin-top:2px;font-size:13px;color:var(--soft)}",
     "#v-contact .ctr .cv svg{stroke:var(--soft);transition:transform .4s " + IOS + "}#v-contact .ctr.open .cv svg{transform:rotate(90deg)}",
-    "#v-contact .ctr.sos>button b{color:#FF8A8A}",
+    "#v-contact .ctr.ct-sos>button b{color:#FF8A8A}",
     "#v-contact .ctp{display:none;overflow:hidden}#v-contact .ctr.open .ctp{display:block}",
     "#v-contact .ctp>div{display:grid;gap:16px;padding:2px 16px 18px}@media(min-width:700px){#v-contact .ctp>div{grid-template-columns:minmax(0,220px) 1fr;align-items:start}}",
     "#v-contact .ctp img{width:100%;height:150px;object-fit:cover;border-radius:16px;display:block;background:#1D1A52}",
@@ -82,7 +82,7 @@ function init() {
     /* day mode */
     "html[data-theme=light] #v-contact .ctl{background:#fff;border-color:rgba(60,60,67,.14)}html[data-theme=light] #v-contact .ctr+.ctr{border-color:rgba(60,60,67,.12)}",
     "html[data-theme=light] #v-contact .ctr small,html[data-theme=light] #v-contact .ctg>p{color:#55537A}html[data-theme=light] #v-contact .ctr .cv svg{stroke:#8E8E93}",
-    "html[data-theme=light] #v-contact .ctr.sos>button b{color:#C0262D}html[data-theme=light] #v-contact .ctp li::before{background:rgba(11,106,168,.1);color:#0B6AA8}",
+    "html[data-theme=light] #v-contact .ctr.ct-sos>button b{color:#C0262D}html[data-theme=light] #v-contact .ctp li::before{background:rgba(11,106,168,.1);color:#0B6AA8}",
     "@media(prefers-reduced-motion:reduce){#v-contact .ctr .cv svg{transition:none}#v-contact .cc.ctflash{animation:none}}"
   ].join("\n"); D.head.appendChild(css);
 
@@ -98,7 +98,7 @@ function init() {
   var g = D.createElement("section"); g.className = "ctg"; g.setAttribute("aria-label", "Choose how to reach us");
   g.innerHTML = "<h3>What do you need?</h3><p>Tap one. We show you the steps and the right button.</p>" +
     '<div class="ctl">' + C.map(function (c, i) {
-      return '<div class="ctr ' + c[0] + '"><button type="button" aria-expanded="false" aria-controls="ctp-' + c[0] + '" id="ctb-' + c[0] + '"><i style="background:' + c[2] + '">' + IC[c[1]] + "</i><span><b>" + c[3] + "</b><small>" + c[4] + '</small></span><span class="cv">' + IC.chev + "</span></button>" +
+      return '<div class="ctr ct-' + c[0] + '"><button type="button" aria-expanded="false" aria-controls="ctp-' + c[0] + '" id="ctb-' + c[0] + '"><i style="background:' + c[2] + '">' + IC[c[1]] + "</i><span><b>" + c[3] + "</b><small>" + c[4] + '</small></span><span class="cv">' + IC.chev + "</span></button>" +
         '<div class="ctp" id="ctp-' + c[0] + '" role="region" aria-labelledby="ctb-' + c[0] + '"><div><img alt="' + c[6] + '" loading="lazy" decoding="async" data-src="' + c[5] + '" style="object-position:' + c[7] + '" onerror="this.remove()"><div><ol>' +
         c[8].map(function (s) { return "<li><span>" + s + "</span></li>" }).join("") + '</ol><div class="row">' +
         c[9].map(function (a) { return '<a class="btn ' + a[3] + '" data-do="' + a[0] + '" href="' + a[2] + '">' + a[1] + "</a>" }).join("") + "</div></div></div></div></div>";
