@@ -322,6 +322,7 @@ var w=document.createTreeWalker($("#v-guide"),NodeFilter.SHOW_TEXT),n;while(n=w.
 /* Click motion: ripple on press, staggered reveal when a tab opens */
 function motion(){
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;
+if(document.getElementById("tfx-css")){var q=document.createElement("style");q.textContent="#gC button,nav button,.btn,.rb,.qc,.seg button{position:relative;overflow:hidden}";document.head.appendChild(q);return} /* tabfx.js v3 does the quiet iOS taps */
 var s=document.createElement("style");s.textContent=[
 ".rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:rip .65s ease-out forwards}",
 "@keyframes rip{to{transform:scale(1);opacity:0}}",
