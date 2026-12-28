@@ -13,7 +13,7 @@ var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
 function still() { return !!(RM && RM.matches) || !D.documentElement.animate }
 var HOT = "01000094944";
 var PX = function (id, w) { return "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=" + w };
-var TOP = PX(7681562, 1600), TOPURL = "https://www.pexels.com/photo/a-group-of-people-wearing-headsets-7681562/";
+var TOP = PX(7681562, 1600); /* Pexels licence: free to use, no credit required */
 function sv(p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>' }
 var IC = {
   sos: sv("M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"),
@@ -51,7 +51,6 @@ function init() {
     "#v-contact .ctbn>div{position:absolute;z-index:1;left:clamp(16px,3vw,28px);right:16px;top:50%;transform:translateY(-50%);max-width:560px}",
     "#v-contact .ctbn h3{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;color:#fff}",
     "#v-contact .ctbn .ctb{margin-top:10px;color:#E6E4F7}",
-    "#v-contact .ctbn a.phc{position:absolute;z-index:1;right:10px;bottom:8px;font-size:10px;color:#fff;opacity:.7;text-decoration:none}",
     /* heading, tab row, arrows */
     "#v-contact .cts{margin:24px 0 0}#v-contact .cts>h3{margin:0 0 4px;font-size:21px}#v-contact .cts>p{margin:0 0 12px;color:var(--soft);font-size:15px}",
     "#v-contact .cts-bar{display:flex;align-items:center;gap:10px}",
@@ -107,8 +106,7 @@ function init() {
   /* banner, with the 24/7 note on it */
   var pic = v.querySelector(".ill.pic"), badge = v.querySelector(".ctb"), credit = pic && pic.querySelector("a.phc");
   var bn = D.createElement("div"); bn.className = "ctbn";
-  bn.innerHTML = '<img src="' + TOP + '" alt="A smiling support team wearing headsets" decoding="async"><div><h3>How can we help?</h3></div>' +
-    '<a class="phc" href="' + TOPURL + '" target="_blank" rel="noopener">Photo: Mikhail Nilov, Pexels</a>';
+  bn.innerHTML = '<img src="' + TOP + '" alt="A smiling support team wearing headsets" decoding="async"><div><h3>How can we help?</h3></div>';
   if (badge) bn.querySelector("div").appendChild(badge);
   if (credit) credit.remove();
   ctq.parentNode.insertBefore(bn, ctq);
