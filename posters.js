@@ -34,7 +34,7 @@ var P=[
 {t:"Pin home.",c:"Your address",l:"Update your address, then tag your geocode so the cab finds you.",b:"Set my profile",h:"portal.html",s:"geo",g:"linear-gradient(150deg,#6FE3C1 0%,#1FA88A 55%,#0B5B57 100%)"},
 {t:"Rate it.",c:"After every ride",l:"Tap the stars, add a comment, Submit. We read every one.",b:"See how",h:"portal.html?guest=1",s:"rate",g:"linear-gradient(150deg,#C9F27A 0%,#58C35A 55%,#1E7A3E 100%)"},
 {t:"Safe home.",c:"Safety",l:"Panic button from boarding to drop. Press Safe Reach Home when you arrive.",b:"Call 01000094944",h:"tel:01000094944",s:"panic",g:"linear-gradient(150deg,#FF8A7A 0%,#E0393E 55%,#7E1424 100%)"},
-{t:"Keep it clean.",c:"In the car",l:"No smoking, food, rubbish or personal favours. For riders and the vendor team.",b:"Read the rules",h:"portal.html?guest=1",s:"rules",g:"linear-gradient(150deg,#5FD0F0 0%,#1C8FB8 55%,#0B4A6E 100%)"},
+{t:"Keep it clean.",c:"In the car",l:"No smoking, food, rubbish or personal favours. For employees and drivers.",b:"Read the rules",h:"portal.html?guest=1",s:"rules",g:"linear-gradient(150deg,#5FD0F0 0%,#1C8FB8 55%,#0B4A6E 100%)"},
 {t:"48 hours.",c:"Feedback",l:"Report anything in the app within 48 hours. Pick a category and subject.",b:"Contact us",h:"portal.html?guest=1#contact",s:"feed",g:"linear-gradient(150deg,#F7A8D8 0%,#B44AA8 55%,#4E1F6E 100%)"}
 ];
 

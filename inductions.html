@@ -316,7 +316,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 <script src="curve.js?v=3"></script>
 <script src="guide.js?v=11"></script>
 <script src="voices.js?v=1"></script>
-<script src="score.js?v=1"></script>
+<script src="score.js?v=2"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -369,19 +369,19 @@ ${no(470,280,`<path d="M-14 -16 V18 M10 -16 V18 M-4 -16 V0" stroke="${IN}" strok
 <g data-on="3">${person(720,230,M)}${person(800,230,SK)}<path d="M740 268 Q760 252 780 268" stroke="${IN}" stroke-width="6" fill="none"/>${t(760,340,'One team',{a:'middle',size:26,w:900,st:'125%'})}</g>`}
 ];
 const LES=[
-['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials, or contact your SPOC to update your location on the ETS portal.'],
-['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
+['Transport is a business service from the Logistics team, not a right.','B&M employees up to Level 4.5 and contract staff ride free once active and tagged B&M in SAP SuccessFactors. Keep your Sutherland ID with you.','Level 5 and above use the Special cab request, approved 24 hours ahead.','Add your full address, nearest landmark and mobile number in SuccessFactors within 48 hours of getting your credentials, or contact your SPOC to update your location on the ETS portal.'],
+['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary, the area in the circle, you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
 ['Be at your pickup point 15 minutes early and contact the vendor team (IVR in the app) at least 15 minutes before the trip.','The cab waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the vendor team. No confirmation counts as a no-show.'],
 ['Cabs leave 35 minutes after shift logout. Be at the drop parking 15 minutes before.','Female employees: door-to-door, 24 hours a day.','Male employees: collection point 7 AM to 7 PM, within 1 km of home 8 PM to 6 AM.','If your shift is extended, you take the next available drop.'],
 ['Cancel a pickup at least 6 hours before shift start, a drop at least 2 hours before shift end (app or IVR).','Ad hoc pickups need 6 hours notice, ad hoc drops 2 hours, requested by your manager or SPOC.','Two no-shows a month carry no penalty. From the third, 100 EGP applies to every no-show that month.','Raise a no-show concern within 24 hours.'],
-['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the vendor team. Call the hotline on the spot, then report in the app within 48 hours.','No smoking, food or drinks in the vehicle. No personal questions or requests to the vendor team.','The Logistics team and the vendor team are one team with you: respect their time and they respect yours.']];
+['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the driver. Call the hotline on the spot, then report in the app within 48 hours.','No smoking, food or drinks in the vehicle. No personal questions or requests between employees and drivers.','The Logistics team and the vendor team are one team with you: respect their time and they respect yours.']];
 const QA=[
 ['You are a Level 5 employee and need a ride. What do you do?','Use the Special cab request. Free group transport is for B&M employees up to Level 4.5 and contract staff.'],
 ['Your home is in a restricted area. Where do you board?','At the designated collection point, not at your door.'],
 ['Your cab has not arrived and the trip time has passed. What next?','Stay at your point and call the vendor team. At 15 minutes late call the hotline so the transport admin can validate another cab.'],
 ['Your shift ends late. Will the cab leave without you?','Yes. Cabs leave 35 minutes after shift logout. Tell your manager or SPOC and call the hotline. If your shift is extended, you take the next available drop.'],
 ['You cannot work today, and your shift starts in 3 hours. Can you still cancel your pickup?','No. The cut-off is 6 hours before shift start, so it counts as a no-show. Cancel early next time.'],
-['Someone from the vendor team is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within 48 hours.']];
+['A driver is rude. What is the right response?','Stay calm, call the hotline on the spot, and report it in the app within 48 hours.']];
 
 /* ---------- SMART app screens, drawn like the SMT Employee app ---------- */
 const BL='#29B6F6',GR='#1FD14B',RD='#E53935',DK='#1C2B3A',GY='#7A8899';
@@ -474,16 +474,16 @@ ${chip(40,250,'Change = replacement, not delete',2)}
 <g data-on="3">${box(480,258,150,'Check IROZ',3)}${box(640,258,150,'Check Smart',3)}${box(800,258,140,'Decide',3,M)}${t(710,350,'Create, replace or reject',{a:'middle',size:18,c:SO})}</g>`}
 );
 LES.push(
-['In the car: no smoking, no food or drinks, and no rubbish. This applies to the vendor team and employees.','No personal favours or personal questions, between riders and the vendor team, both ways.','Trip numbers are shared numbers. Never save them as personal contacts.','Lost items, pickups you request outside your schedule, and availability-mode rides without admin help are not the responsibility of the vendor or the Logistics team.'],
-['Report a problem in the SMART app within 48 hours: open Feedback and choose a category and subject.','Feedback is answered within 48 hours.','Disagree with the vendor team? Do not argue. Contact the team on the spot and let us handle it.','Misconduct toward the support team, or while using the program, is referred to HR, and your transport is on hold until the investigation ends.'],
+['In the car: no smoking, no food or drinks, and no rubbish. This applies to employees and drivers.','No personal favours or personal questions, between employees and drivers, both ways.','Trip numbers are shared numbers. Never save them as personal contacts.','Lost items, pickups you request outside your schedule, and availability-mode rides without admin help are not the responsibility of the vendor or the Logistics team.'],
+['Report a problem in the SMART app within 48 hours: open Feedback and choose Idea, Complaint or Thanks. Pick a category and sub-category, tell us what happened, then tap Submit.','Feedback is answered within 48 hours.','Disagree with the driver? Do not argue. Contact the team on the spot and let us handle it.','Misconduct toward the support team, or while using the program, is referred to HR, and your transport is on hold until the investigation ends.'],
 ['Download SMT Employee from Google Play or the App Store.','Sign in with the user name SE followed by your ID number. Your password is your ID number.','Forgot your password? Tap Forgot Password, enter SE with your ID number, and set a new one with the OTP you receive.','Your trips show only when you are active as B&M in SAP SuccessFactors.'],
 ['Open the menu and choose Tag Geocode.','Select your office city, then your office location.','Search for your address, tap Next, and choose the nearest available point.','Tap Save. Update your address in SuccessFactors first, so both match.'],
-['Roster shows your schedule. Managers can see their team by date.','My Routes: tap plus for today\'s cab details and pickup time.','If the cab details change, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
+['Roster shows your schedule: Self roster is yours, and Team roster lets managers see their team by date. Adhoc and Feedback have their own buttons beside it.','My Routes: tap plus for today\'s cab details and pickup time. My Roster and My Adhoc open the same way.','If the cab details change, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
 ['IVR appears 60 minutes before pickup, once a cab is allocated, so you can call the vendor team.','Where is My Cab is active 30 minutes before the first pickup of the trip.','Press Board when you get in. The Panic button works from boarding until you de-board.','Tap De-Board at your destination, then press Safe Reach Home when you are home safe.'],
-['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2 hours ahead.','After each trip, rate it: tap the stars, add a comment, and Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
+['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2 hours ahead.','After each trip, rate it: check the trip type, pickup or drop, tap the stars, leave a comment, and tap Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
 ['A Business SPOC manages contact numbers, transport address, collection point, geo-code, adhoc requests and cancellations.','You have the same tools as a Manager, with a wider scope: a Manager covers direct reportees, a SPOC the whole business account.','Employees can view their requests and cancel, but they cannot raise adhoc requests. Managers and SPOCs do.','If someone\'s transport is not planned, it is usually an eligibility flag you can fix in User Management.'],
 ['Next week, Monday to Sunday, goes into WFM IROZ before Friday 11:30 PM.','At 11:30 PM on Friday the roster syncs to Smart Transport for route and vehicle planning.','A change this week, or anything IROZ can no longer take, is an adhoc request in Smart Transport.','Typical triggers: a shift swap, a timing change, an extra working day, or overtime.'],
-['Employee Status must be Active, and WAH Type must be B&M. WFH or Hybrid means no transport.','Transport Status must be Yes. If someone uses their own transport, set it to No to avoid no-show records.','Address and contact updated, geo-code pinned and saved, and the nearest pickup point saved.','All six must be green before the employee is planned. Any change takes 24 hours to reflect in trips.'],
+['Employee Status must be Active, and WAH Type must be B&M. WFH or Hybrid means no transport.','Transport Status must be Yes. If someone uses their own transport, set it to No to avoid no-show records.','Next, three things to save: the address and contact, the geo-code, which is the pin on the map, and the nearest pickup point.','All six must be green before the employee is planned. Any change takes 24 hours to reflect in trips.'],
 ['In Smart Transport, adhoc pickups need 6 hours notice and drops 2 hours. Cancellations follow the same windows.','Keep 6 hours between two pickups, and 6 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
 );
 QA.push(
@@ -652,9 +652,9 @@ function open(i,more){
  if(location.hash!=='#s'+(i+1)){if(fresh&&!/^#s\d+$/.test(location.hash))history.pushState({ind:1},'','#s'+(i+1));else history.replaceState(history.state,'','#s'+(i+1))}
  setPlay(true);clearTimeout(timer);hush();
  /* she says hello first, and starts once she has finished; if the voice never answers, start anyway */
- const my=bt,hi=more?`Good. Now let's look at ${S[i].t}.`:`Hi, and welcome. I'll walk you through ${G.to}. Let's look at ${S[i].t}.`,start=()=>{if(my===bt&&beat<0)go(0)};
+ const my=bt,hi=more?`Good. Now let's look at ${S[i].t}. ${S[i].log}`:`Hi, and welcome. I'll walk you through ${G.to}. Let's look at ${S[i].t}. ${S[i].log}`,start=()=>{if(my===bt&&beat<0)go(0)};
  setTimeout(()=>st.classList.add('open'),80);
- line=caption(hi,!voice);if(voice)say(hi,start,'',line);timer=setTimeout(start,voice?10000:2600);
+ line=caption(hi,!voice);if(voice)say(hi,start,'',line);timer=setTimeout(start,voice?20000:4200);
  $('pp').focus();
 }
 function go(b,lead=''){
