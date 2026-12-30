@@ -11,7 +11,7 @@ function load() {
   if (LD) return LD; /* one load for everyone who asks, so results refresh when the answers arrive */
   var base = PAGES.map(function (p) { return { k: "Page", t: p[0], u: p[1], w: norm(p[0] + " " + p[2]), h: norm(p[0]) } }).concat(S.map(function (s) { return { k: "Session", t: s[0], u: "inductions.html#s" + (s[1] + 1), w: norm(s[0] + " session induction"), h: norm(s[0]) } }));
   D = base;
-  return LD = fetch("ask.js?v=8").then(function (r) { return r.text() }).then(function (t) {
+  return LD = fetch("ask.js?v=9").then(function (r) { return r.text() }).then(function (t) {
     var i = t.indexOf("var B = ["), e = t.indexOf("\n];", i), B = new Function("HOT", "return " + t.slice(i + 8, e + 2))(HOT);
     D = base.concat(B.map(function (b) { return { k: "Answer", t: b[1], a: b[2], u: "portal.html#ask=" + encodeURIComponent(b[1]), w: norm(b[1] + " " + b[2] + " " + (b[4] || "")), h: norm(b[1] + " " + (b[4] || "")) } })); return D;
   }).catch(function () { return D });
