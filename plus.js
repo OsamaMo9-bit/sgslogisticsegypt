@@ -13,10 +13,10 @@ function callD(fn,o){var x={login:cr.login,pin:cr.pin};for(var k in o)x[k]=o[k];
 
 /* one list of steps, used by both tabs */
 var RIDE=[
- ["Open your app","Show your trip info to the vendor team."],
+ ["Open your app","Show your trip info to the driver."],
  ["Show your Sutherland ID","At every pickup and drop-off."],
  ["Press Board","Confirm your boarding in the app."],
- ["Call the vendor team 15 minutes before","At least 15 minutes before the trip starts."],
+ ["Call the driver 15 minutes before","At least 15 minutes before the trip starts."],
  ["Cab details changed?","Pull down to refresh, or restart the app."],
  ["Confirm solo mode","Call or chat 01000094944, press your location, then press 1."],
  ["Follow the live map","It guides you to your point and the office."]

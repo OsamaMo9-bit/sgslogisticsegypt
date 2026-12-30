@@ -1,46 +1,63 @@
-/* SGS Logistics Egypt: background music for the Library Hub sessions (score.js v2).
+/* SGS Logistics Egypt: background music for the Library Hub sessions (score.js v3).
    Every session has its own piece: key, speed, chords and melody. It is played by the browser itself, so there is
    nothing to download and no licence to pay. It drops under the guide's voice and comes back up when she stops.
    SGSScore.play(session, shelf) / stop() / duck(yes). notes() and build() are separate so the pieces can be checked. */
 (function () {
 "use strict";
-/* the sound of a learning video: light wooden mallets, a soft plucked string, round bass and a quiet tick. Always in a major key.
-   policy is relaxed, the app is the liveliest, the SPOC tools sit between */
-var MOOD = [
-  { bpm: 92, roads: [[0, 4, 5, 3], [0, 3, 0, 4], [0, 5, 3, 4], [0, 2, 3, 4]] },
-  { bpm: 104, roads: [[0, 3, 4, 3], [3, 4, 0, 5], [0, 4, 3, 4], [0, 5, 1, 4]] },
-  { bpm: 97, roads: [[0, 1, 3, 0], [0, 3, 5, 4], [3, 0, 4, 0], [0, 4, 1, 3]] }
-];
-var ROOT = [48, 50, 53, 47, 51, 45, 52], MAJOR = [0, 2, 4, 5, 7, 9, 11];
-/* the little tune on the mallets: a step of the chord for each eighth note, "." is a rest */
-var TUNE = ["0.24.2.4", "4.2.0.2.", "0.4.7.42", "2.4.42.0", "7.4.2.4.", "02.4.7.4", "4..24.7."], PLUCK = ["..x..x.x", "x..x..x.", "..x.x.x.", ".x..x..x"];
+/* two styles, both on real-sounding strings: "guitar" is a finger-picked acoustic guitar, "piano" is a soft, slow piano */
+var STYLE = "guitar";
+var BPM = { guitar: [84, 92, 88], piano: [68, 74, 71] };
+var ROADS = [[[0, 4, 5, 3], [0, 3, 0, 4], [0, 5, 3, 4], [0, 2, 3, 4]], [[0, 3, 4, 3], [3, 4, 0, 5], [0, 4, 3, 4], [0, 5, 1, 4]], [[0, 1, 3, 0], [0, 3, 5, 4], [3, 0, 4, 0], [0, 4, 1, 3]]];
+var ROOT = [48, 50, 52, 47, 45, 53, 43], MAJOR = [0, 2, 4, 5, 7, 9, 11];
+/* which chord tone the fingers pick on each eighth note, and a slow tune above it; "." is a rest */
+var PICK = [".2437.42", ".4.274.2", ".24.7424", ".7424.24", ".4274.72"], TUNE = ["4...2...", "7.....4.", "..4...2.", "9...7...", "....4.2.", "2...4...", "..7...4."];
 function hz(n) { return 440 * Math.pow(2, (n - 69) / 12) }
-function piece(i, shelf) { var m = MOOD[shelf] || MOOD[0]; return { m: m, cut: 5200, beat: 60 / (m.bpm + i % 4), root: ROOT[i % 7], road: m.roads[(i * 3 + 1) % 4], tune: TUNE[i % 7], turn: TUNE[(i + 3) % 7], pluck: PLUCK[(i * 3 + 2) % 4] } }
-/* everything that sounds in one bar: [kind, seconds from the start of the bar, note, length, strength]. It builds up part by part, then thins out again */
+function piece(i, shelf, style) { var y = style || STYLE; shelf = ROADS[shelf] ? shelf : 0; return { y: y, cut: y === "piano" ? 3200 : 5200, beat: 60 / (BPM[y][shelf] + i % 4), root: ROOT[i % 7], road: ROADS[shelf][(i * 3 + 1) % 4], pick: PICK[i % 5], turn: PICK[(i + 2) % 5], tune: TUNE[(i * 2 + 1) % 7], tune2: TUNE[(i * 2 + 4) % 7] } }
+/* everything that sounds in one bar: [kind, seconds from the start of the bar, note, length, strength] */
 function notes(p, bar) {
-  var out = [], d = p.road[bar % 4], b = p.beat, part = Math.floor(bar / 4) % 4, tune = bar % 4 === 3 ? p.turn : p.tune, e;
-  function n(k) { var o = Math.floor(k / 7); return p.root + 12 * o + MAJOR[k - 7 * o] }
-  [0, 2, 4].forEach(function (k) { out.push(["pad", 0, n(d + k) + 12, b * 4.3, .6]) });
-  out.push(["bass", 0, n(d) - 12, b * 1.6, 1]); out.push(["bass", b * 2, n(d + (part % 2 ? 4 : 0)) - 12, b * 1.2, .75]);
+  var out = [], d = p.road[bar % 4], b = p.beat, part = Math.floor(bar / 4) % 4, last = bar % 4 === 3, pick = last ? p.turn : p.pick, tune = bar % 2 ? p.tune2 : p.tune, e, k = p.y;
+  function n(q) { var o = Math.floor(q / 7); return p.root + 12 * o + MAJOR[q - 7 * o] }
+  /* a player is never exactly on the beat, and never plays two notes equally hard */
+  function hum(x) { return (Math.sin(bar * 7.3 + x * 3.1) + 1) * .007 }
+  out.push([k, hum(9), n(d) - (k === "piano" ? 12 : 0), b * 3, .95]); out.push([k, b * 2 + hum(8), n(d + 4) - (k === "piano" ? 12 : 0), b * 2, .7]);
   for (e = 0; e < 8; e++) {
-    if (tune[e] !== ".") out.push(["mallet", e * b / 2, n(d + +tune[e]) + 24, b * .9, (e % 4 ? .62 : .9) + .08 * Math.sin(bar * 2.1 + e)]);
-    if (part && p.pluck[e] === "x") [0, 2, 4].forEach(function (k, z) { out.push(["pluck", e * b / 2 + z * .012, n(d + k) + 12, b * .7, .6]) });
-    if (part > 0 && e % 2) out.push(["tick", e * b / 2, 0, .05, e % 4 === 3 ? .8 : .5]);
+    if (pick[e] !== "." && !(k === "piano" && e % 2 && part === 0)) out.push([k, e * b / 2 + hum(e), n(d + +pick[e]) + (k === "piano" ? 0 : 12), b * 2, .42 + .12 * Math.sin(bar * 1.7 + e * 2.3)]);
+    if (part && !(part === 3 && last) && tune[e] !== ".") out.push([k, e * b / 2 + hum(e + 20), n(d + +tune[e]) + (k === "piano" ? 24 : 12), b * 3, .8]);
   }
-  if (part > 1) { out.push(["thud", 0, 0, .2, 1]); out.push(["thud", b * 2, 0, .2, .8]) }
-  if (part === 2 && bar % 2) out.push(["mallet", b * 3, n(d + 7) + 24, b * 1.4, .55]);
+  if (part > 1) [0, 2, 4].forEach(function (q) { out.push(["pad", 0, n(d + q) + 12, b * 4.3, .5]) });
   return out;
+}
+/* one plucked string or one piano note, worked out once and then reused for the notes around it */
+var KEPT = {};
+function string(c, kind, note) {
+  var id = kind + note; if (KEPT[id]) return KEPT[id];
+  var R = 22050, f = hz(note), len = Math.round(R * (kind === "piano" ? 3.2 : 2.6)), buf = c.createBuffer(1, len, R), d = buf.getChannelData(0), k, z, top = 0, real = f;
+  if (kind === "guitar") {
+    /* a string is a loop of noise that loses its brightness each time it travels round */
+    var N = Math.round(R / f - .5), ring = [], low = 0, keep = Math.pow(.001, 1 / (f * (f > 300 ? 2.2 : 3.4))); real = R / (N + .5);
+    for (k = 0; k < N; k++) { low += ((Math.random() * 2 - 1) - low) * .42; ring.push(low) }
+    var at = Math.max(1, Math.round(N * .22)), was = ring.slice(); for (k = 0; k < N; k++) ring[k] = was[k] - .8 * was[(k + N - at) % N];
+    for (k = 0, z = 0; k < len; k++) { var nx = (z + 1) % N, v = ring[z]; ring[z] = keep * .5 * (v + ring[nx]); d[k] = v; z = nx }
+  } else for (var h = 1; h < 9; h++) [-.35, .35].forEach(function (off) {
+    /* a piano note is many pure tones; the high ones start softer and fade first */
+    var g = f * h * Math.sqrt(1 + .0004 * h * h) + off * h * .5; if (g > R * .45) return;
+    var w = 2 * Math.PI * g / R, co = 2 * Math.cos(w), a = 0, b = Math.sin(w), amp = Math.pow(h, -1.75) * (h === 7 ? .3 : 1), fall = Math.exp(-(1.1 + h * .75 + f / 420) / R);
+    for (var q = 0; q < len; q++) { d[q] += a * amp; amp *= fall; var t = co * b - a; a = b; b = t }
+  });
+  var soft = Math.round(R * (kind === "piano" ? .006 : .0015)), tail = Math.round(R * .3);
+  for (k = 0; k < len; k++) { if (k < soft) d[k] *= k / soft; if (k > len - tail) d[k] *= (len - k) / tail; top = Math.max(top, Math.abs(d[k])) }
+  for (k = 0; k < len; k++) d[k] /= top || 1;
+  return KEPT[id] = { buf: buf, f: real };
 }
 /* the room: a short, soft echo made from fading noise */
 function room(c) {
-  var len = Math.round(c.sampleRate * .9), buf = c.createBuffer(2, len, c.sampleRate);
+  var len = Math.round(c.sampleRate * 1.3), buf = c.createBuffer(2, len, c.sampleRate);
   for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch), low = 0; for (var k = 0; k < len; k++) { low += ((Math.random() * 2 - 1) - low) * .35; d[k] = low * Math.pow(1 - k / len, 2.6) } }
   return buf;
 }
 function build(c, out, p, lite) {
   var bus = c.createGain(), tone = c.createBiquadFilter(), wet = null; tone.type = "lowpass"; tone.frequency.value = p.cut; tone.Q.value = .3; bus.connect(tone); tone.connect(out);
-  if (!lite && c.createConvolver) { var r = c.createConvolver(); wet = c.createGain(); wet.gain.value = .28; r.buffer = room(c); tone.connect(r); r.connect(wet); wet.connect(out) }
-  var hiss = c.createBuffer(1, Math.round(c.sampleRate * .07), c.sampleRate), hd = hiss.getChannelData(0); for (var z = 0; z < hd.length; z++) hd[z] = Math.random() * 2 - 1;
+  if (!lite && c.createConvolver) { var r = c.createConvolver(); wet = c.createGain(); wet.gain.value = .34; r.buffer = room(c); tone.connect(r); r.connect(wet); wet.connect(out) }
   function voice(type, f, t, up, len, peak, pan, hold) {
     var o = c.createOscillator(), g = c.createGain(), end = t + len; o.type = type; o.frequency.value = f; g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + up);
     if (hold) { g.gain.setValueAtTime(peak, Math.max(t + up, end - len * .35)); g.gain.linearRampToValueAtTime(0, end) } else { g.gain.exponentialRampToValueAtTime(Math.max(peak * .002, 1e-5), end); g.gain.linearRampToValueAtTime(0, end + .03) }
@@ -49,12 +66,10 @@ function build(c, out, p, lite) {
   }
   return { bus: bus, off: function () { try { bus.disconnect(); tone.disconnect(); if (wet) wet.disconnect() } catch (e) {} },
     bar: function (n, t) { notes(p, n).forEach(function (x) { var k = x[0], at = t + x[1], f = hz(x[2]), l = x[3], v = x[4];
-      if (k === "pad") voice("triangle", f, at, l * .2, l, .018 * v, 0, 1);
-      else if (k === "bass") { voice("sine", f, at, .012, l, .15 * v, 0); voice("triangle", f * 2, at, .008, l * .4, .025 * v, 0) }
-      else if (k === "mallet") { voice("sine", f, at, .004, l, .1 * v, .2); voice("sine", f * 3.93, at, .003, .09, .028 * v, .2) }
-      else if (k === "pluck") { voice("triangle", f, at, .005, l, .034 * v, -.3); if (!lite) voice("sine", f * 2, at, .004, l * .4, .012 * v, -.3) }
-      else if (k === "thud") { var o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, at); o.frequency.exponentialRampToValueAtTime(48, at + .1); g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.12 * v, at + .006); g.gain.exponentialRampToValueAtTime(.0004, at + l); g.gain.linearRampToValueAtTime(0, at + l + .02); o.connect(g); g.connect(bus); o.start(at); o.stop(at + l + .04) }
-      else { var q = c.createBufferSource(), h = c.createBiquadFilter(), w = c.createGain(); q.buffer = hiss; h.type = "highpass"; h.frequency.value = 3800; w.gain.value = 0; w.gain.setValueAtTime(0, at); w.gain.linearRampToValueAtTime(.022 * v, at + .002); w.gain.exponentialRampToValueAtTime(.0003, at + l); q.connect(h); h.connect(w); w.connect(bus); q.start(at); q.stop(at + l + .01) } }) } };
+      if (k === "pad") return voice("triangle", f, at, l * .3, l, .014 * v, 0, 1);
+      var src = string(c, k, Math.round(x[2] / 3) * 3), o = c.createBufferSource(), g = c.createGain(), end = at + l; o.buffer = src.buf; o.playbackRate.value = f / src.f;
+      g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .13) * v, at + .002); g.gain.setValueAtTime((k === "piano" ? .15 : .13) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .25);
+      o.connect(g); if (c.createStereoPanner) { var s = c.createStereoPanner(); s.pan.value = (x[2] - 60) / 60; g.connect(s); s.connect(bus) } else g.connect(bus); o.start(at); o.stop(end + .3) }) } };
 }
 var C = null, out = null, now = null, ducked = false, LOUD = 1.6, LOW = .62;
 function wake() { if (C && now && C.state !== "running" && !document.hidden && C.resume) { var q = C.resume(); if (q && q.catch) q.catch(function () {}) } }

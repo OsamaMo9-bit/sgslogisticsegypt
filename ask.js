@@ -62,7 +62,7 @@ var B = [
 ["app", "I forgot my app password.", "On the sign-in screen, tap Forgot Password. To change it later, open the Menu and tap Change Password.", "lib", "forgot reset password change"],
 ["app", "Why can't I see any trips in the app?", "Trips show only when you are active as B&M in SAP SuccessFactors. If your transport is not planned, ask your Manager or Business SPOC: usually an eligibility flag on your profile needs fixing.", "lib", "no trips missing empty not planned"],
 ["app", "Where do I see my cab details and pickup time?", "In My Routes, tap + for today's cab details and pickup time. Pull down to refresh if the cab details change.", "lib", "my routes driver cab car pickup time"],
-["app", "How do I confirm I boarded?", "Tap Board in the app, or give your OTP to the vendor team. No confirmation counts as a no-show.", "lib", "board boarding otp confirm"],
+["app", "How do I confirm I boarded?", "Tap Board in the app, or give your OTP to the driver. No confirmation counts as a no-show.", "lib", "board boarding otp confirm"],
 ["app", "How do I rate a trip?", "Tap the stars, add a comment and Submit. Follow it in Menu, Feedback Details.", "lib", "rate rating stars feedback"],
 ["app", "Where is my roster?", "Self roster shows your schedule. Managers see their team's roster by date.", "lib", "roster schedule shift"],
 ["app", "How do I set my facility or trip mode?", "Use Travel Preference in the menu to set your facility and trip mode by date.", "lib", "travel preference facility mode office"],
@@ -91,7 +91,7 @@ var B = [
 ["spoc", "Where do I open Smart Transport?", "From the SPOC guide in this portal: tap Open Smart Transport (ETS).", "spg", "ets smart transport link open"],
 
 /* Pickups and cut-offs */
-["cut", "When should I be at my pickup point?", "Be ready 15 minutes before the pickup time, and call the vendor team (IVR in the app) at least 15 minutes before the trip starts.", "faq", "pickup ready early 15 minutes"],
+["cut", "When should I be at my pickup point?", "Be ready 15 minutes before the pickup time, and call the driver (IVR in the app) at least 15 minutes before the trip starts.", "faq", "pickup ready early 15 minutes"],
 ["cut", "How long will the cab wait?", "5 minutes at the first point and 1 minute at each later point.", "faq", "driver wait waiting minutes"],
 ["cut", "I forgot my Sutherland ID.", "You may board only if a colleague in the vehicle confirms you are a Sutherland employee.", "faq", "id card badge forgot"],
 ["cut", "When do drop cabs leave?", "35 minutes after shift logout. Be at the drop parking 15 minutes before departure. Cabs do not wait past departure time.", "faq", "drop leave departure logout parking"],
