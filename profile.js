@@ -110,8 +110,8 @@ function loadPF(){
 /* map: Leaflet + OpenStreetMap, loaded only when the Profile tab opens */
 function leaflet(cb){
   if(window.L)return cb();
-  var l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
-  var s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=cb;
+  var l=document.createElement("link");l.rel="stylesheet";l.href="vendor/leaflet.css?v=1.9.4";document.head.appendChild(l);
+  var s=document.createElement("script");s.src="vendor/leaflet.js?v=1.9.4";s.onload=cb;
   s.onerror=function(){q("#zpMapNote").textContent="The map could not load. Check your connection, then open this tab again."};
   document.head.appendChild(s);
 }

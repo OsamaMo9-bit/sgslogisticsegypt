@@ -14,7 +14,7 @@ self.addEventListener("fetch", function (e) {
       .catch(function () { return caches.match(u.origin + u.pathname).then(function (k) { return k || Response.error(); }); }));
     return;
   }
-  if (!/\.(js|css|webp|jpg|png|webmanifest)$/.test(u.pathname) || /\/sw\.js$/.test(u.pathname) || r.cache === "no-store" || r.cache === "reload") return;
+  if (!/\.(js|css|woff2|webp|jpg|png|webmanifest)$/.test(u.pathname) || /\/sw\.js$/.test(u.pathname) || r.cache === "no-store" || r.cache === "reload") return;
   var fixed = /^\?v=[\w.]+$/.test(u.search); if (!fixed && u.search) return;
   e.respondWith(caches.open(STORE).then(function (s) {
     return s.match(r).then(function (hit) {

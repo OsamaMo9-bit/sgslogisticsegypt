@@ -91,8 +91,8 @@ button{font:inherit;cursor:pointer}
 .mc .ext{display:inline-block;margin-top:18px;color:#8ED1FC;font-size:15px}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
-</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="theme.css?v=2">
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
+</style><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=5"></script>
 <script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4">
 </head><body><div class="w">
 <div class="top"><span style="display:flex;align-items:center;gap:14px"><a href="index.html" aria-label="Sutherland, back to the main page"><img class="hl" src="https://www.sutherlandglobal.com/wp-content/uploads/sites/2/2023/08/sutherland-logo.png" alt="Sutherland" width="169" height="26" onerror="this.replaceWith(document.createTextNode('SUTHERLAND'))"></a><b>ADMIN</b></span><button class="b g hide" id="so">Sign out</button></div>
@@ -120,7 +120,7 @@ var cr=null,me=null,th=null,poll=null,lastRow=0;
 function $(s){return document.querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
-function api(fn,extra){var o={login:cr.login,pin:cr.pin};for(var k in extra)o[k]=extra[k];return fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[o]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})},function(){throw new Error("No connection.")})}
+function api(fn,extra){var o={login:cr.login,pin:cr.pin};for(var k in extra)o[k]=extra[k];return fetch(U+"/rest/v1/rpc/sgs_call_c",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:[o]})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong.");return j})},function(){throw new Error(navigator.onLine===false?"No internet. Check your connection and try again.":"This network can't reach our server. Try mobile data or another Wi-Fi.")})}
 $("#fi").onsubmit=function(e){e.preventDefault();var b=$("#bi");b.disabled=true;say($("#mi"),"");cr={login:$("#li").value.trim(),pin:$("#pi").value.trim()};api("adminSignIn").then(function(r){b.disabled=false;me=r;$("#in").classList.add("hide");$("#app").classList.remove("hide");$("#so").classList.remove("hide");$("#pi").value="";tab(window.firstTab?firstTab():"ref")}).catch(function(x){b.disabled=false;cr=null;say($("#mi"),x.message)})};
 $("#so").onclick=function(){cr=me=null;clearInterval(poll);$("#app").classList.add("hide");$("#so").classList.add("hide");$("#in").classList.remove("hide")};
 function tab(t){clearInterval(poll);document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["ref","chat","ppl","not"].forEach(function(k){$("#t-"+k).classList.toggle("hide",k!==t)});if(t==="ref")loadRef();if(t==="chat"){loadThreads();poll=setInterval(function(){if(document.hidden)return;loadThreads();if(th)loadThread(true)},30000)}if(t==="ppl")loadPeople();if(t==="not")loadNote()}
@@ -172,8 +172,8 @@ b.disabled=true;say(m,"");
 fetch(U+"/rest/v1/rpc/sgs_admin_setpin",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_login:cr.login,p_pin:o,p_new:n})}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})}).then(function(j){b.disabled=false;if(j&&j.status==="ok"){cr.pin=n;$("#sf").reset();say(m,"Your PIN is changed. Use the new PIN next time you sign in.",true)}else say(m,(j&&j.error)||"The current PIN is not correct.")},function(x){b.disabled=false;say(m,x.message||"No connection. Try again.")})}})();
 </script>
 <script src="signs.js?v=3"></script>
-<script src="voicecall.js?v=3"></script>
-<script src="fastmap.js?v=2"></script>
+<script src="voicecall.js?v=4"></script>
+<script src="fastmap.js?v=3"></script>
 <script src="team.js?v=9"></script>
 <script src="admin2.js?v=5"></script>
 <script src="teamcall.js?v=4"></script>

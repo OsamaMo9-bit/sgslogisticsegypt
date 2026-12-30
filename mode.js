@@ -4,6 +4,21 @@
    opens dark until someone picks, and keeps open tabs in step. */
 (function () {
   "use strict";
+  /* older browsers: count everything as on screen, so nothing waits for a feature they do not have */
+  if (!window.IntersectionObserver) window.IntersectionObserver = function (f) {
+    var me = this; this.observe = function (el) { setTimeout(function () { f([{ target: el, isIntersecting: true, intersectionRatio: 1 }], me); }, 0); };
+    this.unobserve = this.disconnect = function () {};
+  };
+  /* a picture from another site that this network blocks: no broken-picture box. The logo becomes the company name. */
+  addEventListener("error", function (e) {
+    var i = e.target; if (!i || i.tagName !== "IMG" || !i.src || i.src.indexOf(location.origin + "/") === 0) return;
+    if (/sutherland-logo/.test(i.src) && i.parentNode) {
+      i.onerror = null; var t = document.createElement("span"); t.textContent = "SUTHERLAND"; t.className = i.className;
+      t.style.cssText = "font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap"; i.parentNode.replaceChild(t, i);
+    } else i.style.visibility = "hidden";
+  }, true);
+  addEventListener("load", function (e) { var i = e.target; if (i && i.tagName === "IMG" && i.style.visibility === "hidden") i.style.visibility = ""; }, true);
+
   var KEY = "sgs-theme", root = document.documentElement;
 
   /* which page group this is, for the day styles in mode.css */

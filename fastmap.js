@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 if(window.SGSMap)return;
-var LIB="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl",STYLE="https://tiles.openfreemap.org/styles/liberty",RTL="https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js",
+var LIB="vendor/maplibre-gl",STYLE="https://tiles.openfreemap.org/styles/liberty",RTL=new URL("vendor/mapbox-gl-rtl-text.js",location.href).href,
     TEAM="https://www.google.com/maps/d/embed?mid=1hjO82-BzVLp3F-DT5YaZNHLNhD3bwsA&hl=en";
 var job=null,gl=null,off=false,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -22,8 +22,8 @@ var EN=["coalesce",["get","name:en"],["get","name_en"],["get","name:latin"],["ge
 function tidy(s){s.layers=s.layers.filter(function(l){return l.type!=="fill-extrusion"});s.layers.forEach(function(l){var t=l.layout&&l.layout["text-field"];if(t&&/name/.test(JSON.stringify(t)))l.layout["text-field"]=EN});return s}
 function load(){
   if(job)return job;
-  var css=document.createElement("link");css.rel="stylesheet";css.href=LIB+".css";document.head.appendChild(css);
-  job=Promise.all([new Promise(function(y,n){if(window.maplibregl)return y();var s=document.createElement("script");s.src=LIB+".js";s.async=true;s.onload=y;s.onerror=n;document.head.appendChild(s)}),
+  var css=document.createElement("link");css.rel="stylesheet";css.href=LIB+".css?v=5.6.0";document.head.appendChild(css);
+  job=Promise.all([new Promise(function(y,n){if(window.maplibregl)return y();var s=document.createElement("script");s.src=LIB+".js?v=5.6.0";s.async=true;s.onload=y;s.onerror=n;document.head.appendChild(s)}),
     fetch(STYLE).then(function(r){if(!r.ok)throw 0;return r.json()}).then(tidy)]).then(function(a){try{if(maplibregl.getRTLTextPluginStatus()==="unavailable")maplibregl.setRTLTextPlugin(RTL,true)}catch(e){}return a[1]});
   job.catch(function(){job=null});return job;
 }

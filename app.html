@@ -11,7 +11,7 @@ var ADMIN=/[?&]for=admin/.test(location.search);
 (function(){var l=document.createElement("link");l.rel="manifest";l.href=ADMIN?"admin.webmanifest?v=2":"manifest.webmanifest?v=4";document.head.appendChild(l);
 try{var t=localStorage.getItem("sgs-theme");if(t==="light")document.documentElement.className="day"}catch(e){}})();
 </script>
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=5"></script>
 <style>
 :root{--bg:#0F0E2D;--card:#1B1948;--ink:#F7F6FB;--soft:#C9C6E6;--line:#37336F;--sky:#8ED1FC;--mag:#D6206E;--ok:#5EE0A0;--bad:#FF9C94;--warn:#FFD27A}
 .day{--bg:#F2F2F7;--card:#fff;--ink:#1C1C1E;--soft:#5C5C61;--line:#D8D8DC;--sky:#0066CC;--ok:#1E7E34;--bad:#B3150E;--warn:#8A5A00}
@@ -73,7 +73,7 @@ var URL0="https://nplrkrpovsiflkqnvejr.supabase.co/rest/v1/";
 function row(n,t,c){var l=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent=n;s.textContent=t;s.className=c||"";l.append(b,s);$("ck").append(l);return function(t2,c2){s.textContent=t2;s.className=c2||""}}
 function check(){$("ck").textContent="";
  row("Internet",navigator.onLine===false?"Not connected":"Connected",navigator.onLine===false?"bad":"ok");
- var srv=row("Sign-in and chat server","Checking…"),t0=performance.now(),c=new AbortController(),tm=setTimeout(function(){c.abort()},12000);
+ var srv=row("Sign-in and chat server","Checking…"),t0=performance.now(),c=window.AbortController?new AbortController():{abort:function(){}},tm=setTimeout(function(){c.abort()},12000);
  fetch(URL0,{mode:"no-cors",cache:"no-store",signal:c.signal}).then(function(){var ms=Math.round(performance.now()-t0);srv(ms>3000?"Working, but slow":"Working",ms>3000?"warn":"ok")}).catch(function(){srv("Can't reach it. Try mobile data or another Wi-Fi.","bad")}).then(function(){clearTimeout(tm)});
  var N=window.Notification,can=N&&"PushManager" in window&&"serviceWorker" in navigator;
  row("Alerts and reminders",!can?(ios?"Open the app from your home screen":"Not supported in this browser"):N.permission==="granted"?"Allowed":N.permission==="denied"?"Blocked in your settings":"Not turned on yet. Sign in to turn them on.",!can?"warn":N.permission==="granted"?"ok":N.permission==="denied"?"bad":"warn");

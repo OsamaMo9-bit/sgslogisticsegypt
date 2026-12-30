@@ -256,14 +256,14 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 @media (min-width:640px){.mo{align-items:center}}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
 .lv{display:none;margin-top:18px}.lv.on{display:block;animation:svin .5s var(--ease) both}
-</style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="theme.css?v=2">
+</style><link rel="preconnect" href="https://nplrkrpovsiflkqnvejr.supabase.co" crossorigin><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="theme.css?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SGS Logistics Egypt">
 <link rel="apple-touch-icon" href="app-mask-192.png?v=1">
 <script src="tabfx.js?v=4"></script>
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=5"></script>
 <link rel="stylesheet" href="ios.css?v=4">
 </head>
 <body class="out">
@@ -480,7 +480,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 <script>
 var U="https://nplrkrpovsiflkqnvejr.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg";
 var BF={refundMine:1,refundSubmit:1,supportList:1,supportSend:1,empMedia:1};
-function api(fn,a){return fetch(U+"/rest/v1/rpc/"+(BF[fn]?"sgs_call_b":"sgs_call"),{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:a})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No connection. Check your internet and try again.")})}
+function api(fn,a){return fetch(U+"/rest/v1/rpc/"+(BF[fn]?"sgs_call_b":"sgs_call"),{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,a:a})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})},function(){throw new Error(navigator.onLine===false?"No internet. Check your connection and try again.":"This network can't reach our server. Try mobile data or another Wi-Fi, or call 01000094944.")})}
 function $(s){return document.querySelector(s)}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(el,t,ok){el.textContent=t||"";el.className="msg"+(ok?" ok":"")}
@@ -580,11 +580,11 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .25s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},90)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script src="bg.js?v=2" defer></script>
-<script src="fastmap.js?v=2"></script>
+<script src="fastmap.js?v=3"></script>
 <script src="portal2.js?v=34"></script>
-<script src="voicecall.js?v=3"></script>
+<script src="voicecall.js?v=4"></script>
 <script src="portal-call.js?v=3"></script>
-<script src="profile.js?v=3"></script>
+<script src="profile.js?v=4"></script>
 <script src="photo.js?v=2"></script>
 <script src="faq.js?v=2"></script>
 <script src="ask.js?v=8"></script>
@@ -597,6 +597,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)
 <script src="contact.js?v=7"></script>
 <script src="greet.js?v=1"></script>
 <script src="signin.js?v=6" defer></script><script src="authshow.js?v=6" defer></script>
-<script src="gslides.js?v=3" defer></script>
+<script src="gslides.js?v=4" defer></script>
 <script src="find.js?v=3" defer></script>
 </body></html>

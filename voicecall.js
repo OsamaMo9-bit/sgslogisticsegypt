@@ -9,7 +9,7 @@
 if(window.SGSCall)return;
 var SB_URL=window.U||"https://nplrkrpovsiflkqnvejr.supabase.co",
     SB_KEY=window.K||"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg",
-    LIBS=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"],
+    LIBS=["vendor/supabase.js?v=2.120.1","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"],
     ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"}],
     MAX=8,MARK=/#call-([a-z0-9]{8,24})/i;
 

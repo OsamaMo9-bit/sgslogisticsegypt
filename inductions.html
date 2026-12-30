@@ -6,8 +6,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="tab.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="tab.svg?v=3">
 <meta name="theme-color" content="#16143F"><link rel="apple-touch-icon" href="app-mask-192.png?v=1">
 <title>Library Hub: transport inductions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#0F0E2D;--navy:#16143F;--mag:#D6206E;--sky:#8ED1FC;--ink:#F7F6FB;--soft:#C9C6E6;--line:#34306E;--black:#07061A}
 *{box-sizing:border-box;min-width:0}
@@ -244,7 +243,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 .sheet .done{width:100%;margin-top:4px}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
 </style>
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=4"></script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=5"></script>
 <script src="tabfx.js?v=4"></script><link rel="stylesheet" href="ios.css?v=4"><link rel="stylesheet" href="lib.css?v=3">
 </head>
 <body>
@@ -376,7 +375,7 @@ const QA=[
 /* ---------- SMART app screens, drawn like the SMT Employee app ---------- */
 const BL='#29B6F6',GR='#1FD14B',RD='#E53935',DK='#1C2B3A',GY='#7A8899';
 const smart=(x,y,on,body,bar=true)=>`<g data-on="${on}" transform="translate(${x} ${y})"><rect width="180" height="340" rx="26" fill="#0d0d14"/><rect x="8" y="8" width="164" height="324" rx="20" fill="#F4F7FB"/>${bar?`<path d="M8 28a20 20 0 0120-20h124a20 20 0 0120 20v28H8z" fill="${BL}"/>${t(22,42,'SMART',{size:15,c:'#fff',w:900})}`:''}<rect x="66" y="14" width="48" height="10" rx="5" fill="#0d0d14"/><g transform="translate(8 56)">${body}</g></g>`;
-const sT=(y,l,o={})=>t(o.x??14,y,l,{size:o.size||13,c:o.c||DK,w:o.w||700,a:o.a});
+const sT=(y,l,o={})=>t(o.x===undefined?14:o.x,y,l,{size:o.size||13,c:o.c||DK,w:o.w||700,a:o.a});
 /* the SMT user manual icons, drawn by signs.js */
 const mini=(k,x,y,s)=>window.SGSign?`<image href="data:image/svg+xml,${encodeURIComponent(SGSign.svg(k,{tile:false}))}" x="${x}" y="${y}" width="${s}" height="${s}"/>`:'';
 const sRow=(y,l,o={})=>`<rect x="8" y="${y}" width="148" height="28" rx="7" fill="${o.hl?BL:'#fff'}"/>${o.ic?mini(o.ic,11,y+2,24):o.dot?`<circle cx="22" cy="${y+14}" r="6" fill="${o.dot}"/>`:''}${t(o.ic?40:o.dot?34:18,y+19,l,{size:12,c:o.hl?'#fff':DK,w:o.hl?800:600})}`;
@@ -540,7 +539,7 @@ const mins=i=>{const ms=LES[i].reduce((n,x)=>n+Math.max(DUR,x.split(/\s+/).lengt
 const poster=i=>{const f=SGSFilm(i);return`<span class="art${S[i].t.length>20?' lg':''}" style="color:${f.ink}">${f.svg}<b>${S[i].t}</b>${done.includes(i)?'<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':''}</span>`};
 const setName=k=>document.querySelector('#roles [data-r="'+k+'"]').textContent.trim();
 /* featured: the first session not watched yet in the chosen set, or its first one when all are watched */
-function featured(){const r=ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r;return r.find(i=>!done.includes(i))??r[0]}
+function featured(){const r=ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r;const n=r.find(i=>!done.includes(i));return n===undefined?r[0]:n}
 function bill(){const i=featured();$('bbSet').textContent=setName(TR.indexOf(trk(i)))+', '+lbl(i).toLowerCase();$('bbT').innerHTML=S[i].t;$('bbL').innerHTML=S[i].log;
  $('playAll').querySelector('span').textContent=done.includes(i)?'Play again':'Play, '+mins(i);$('bbPh').style.backgroundImage='url("img/'+(WHO==='blonde'?15:13)+'.webp")';if(CURVE)CURVE.set(ROLE==='a'?TR.flatMap(g=>g.r):TR[+ROLE].r)}
 /* two ways to show the sessions, remembered on this device: shelves, or one curved row that loops */
