@@ -4,9 +4,9 @@
 var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
- {n:"Cairo TAW",c:"Cairo",img:"office-cairo.webp",alt:"The Sutherland office building on Banks Center Street, New Cairo"},
+ {n:"Cairo TAW",c:"Cairo",img:"img/office-cairo-2.webp",alt:"A white van with the Sutherland logo on the road in front of the Giza pyramids, AI image",w:1},
  {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-matajer.webp",alt:"A white Toyota HiAce with the Sutherland logo by a modern office building, edited AI image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
- {n:"Alexandria Post Office",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-alexandria.webp",alt:"A white Toyota HiAce with the Sutherland logo by historic buildings in Alexandria, edited photo",cr:"Photo: R Prazeres; van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Alexandria_historic_buildings_DSCF5544.jpg"}
+ {n:"Alexandria Post Office",c:"Alexandria",img:"img/office-post-2.webp",alt:"A white van with the Sutherland logo on the Alexandria seafront by Stanley Bridge, AI image",w:1}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
@@ -68,13 +68,15 @@ var css=document.createElement("style");css.textContent=[
 ".oc .ocd>img,.oc .ocd>svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;z-index:-2;transform-origin:50% 0;transition:transform 6s ease}",
 ".oc .ocd:hover>img,.oc .ocd:hover>svg{transform:scale(1.07)}",
 ".oc .ocd::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,17,54,0) 56%,#0D1136 71%)}",
+".oc .ocd.wd>img{aspect-ratio:3/2}",
+".oc .ocd.wd::after{background:linear-gradient(180deg,rgba(13,17,54,0) 64%,rgba(13,17,54,.82) 82%,#0D1136 90%)}",
 ".oc .ocd b{position:absolute;left:16px;bottom:30px;font-size:clamp(16px,1.8vw,22px);color:#fff;letter-spacing:-.01em}",
 ".oc .ocd small{position:absolute;left:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75)}",
 ".oc .occr{position:absolute;right:10px;top:8px;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px}",
 "@media(max-width:720px){.logos-row.oc{grid-template-columns:1fr;max-width:420px}}"
 ].join("\n");document.head.appendChild(css);
 row.classList.add("oc");
-row.innerHTML=O.map(function(o){return'<div class="ocd">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+"</div>"}).join("");
+row.innerHTML=O.map(function(o){return'<div class="ocd'+(o.w?" wd":"")+'">'+(o.img?'<img src="'+o.img+'" alt="'+o.alt+'" loading="lazy">':SKY[o.n])+"<b>"+o.n+"</b><small>"+o.c+"</small>"+"</div>"}).join("");
 /* if a photo fails to load, show the drawn scene */
 [].forEach.call(row.querySelectorAll("img"),function(im,k){im.onerror=function(){var s=SKY[O[k].n];if(s)im.outerHTML=s}});
 })();
