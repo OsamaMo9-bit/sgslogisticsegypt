@@ -357,7 +357,7 @@ ${chip(560,290,'Shift extended? Take the next drop',3,SK)}`},
 {t:'Cancellations and no-shows',log:'The cut-off times, and what a no-show costs.',scene:()=>`
 <path d="M60 160 H900" stroke="${SO}" stroke-width="4"/>
 <g>${[[400,'Shift start'],[840,'Shift end']].map(([x,l])=>`<circle cx="${x}" cy="160" r="12" fill="${IN}"/>${t(x,132,l,{a:'middle',size:20,w:800})}`).join('')}</g>
-<g data-on="0"><rect x="160" y="176" width="240" height="14" rx="7" fill="${M}"/>${t(280,222,'Pickup: cancel 6 h before',{a:'middle',size:19,c:SO})}<rect x="760" y="176" width="80" height="14" rx="7" fill="${SK}"/>${t(800,222,'Drop: 2 h',{a:'middle',size:19,c:SO})}</g>
+<g data-on="0"><rect x="160" y="176" width="240" height="14" rx="7" fill="${M}"/>${t(280,222,'Pickup: cancel 6 h before',{a:'middle',size:19,c:SO})}<rect x="740" y="176" width="100" height="14" rx="7" fill="${SK}"/>${t(790,222,'Drop: 2.5 h',{a:'middle',size:19,c:SO})}</g>
 ${chip(40,40,'Ad hoc rides: your manager or SPOC asks',1,SK)}
 <g data-on="2">${[1,2,3,4].map(n=>`<g transform="translate(${120+(n-1)*130} 290)"><circle r="34" fill="${n>2?M:NV}" stroke="${n>2?M:SO}" stroke-width="3"/>${t(0,9,n,{a:'middle',size:26,w:900})}${t(0,60,n>2?'100 EGP':'Free',{a:'middle',size:17,c:n>2?M:SO,w:700})}</g>`).join('')}</g>
 ${chip(660,262,'Disagree? Tell us within 24 h',3)}`},
@@ -373,7 +373,7 @@ const LES=[
 ['Cairo boundary is 60 km. Alexandria (Post Office and Smouha) is 35 km.','Inside the boundary, the area in the circle, you get home pickup and drop in the time window.','In restricted areas you board at the designated collection point, not at your door.','Outside the boundary you use boundary points, with BU Head and Site BHR approval.'],
 ['Be at your pickup point 15 minutes early and contact the driver (IVR in the app) at least 15 minutes before the trip.','The cab waits 5 minutes at the first point and 1 minute at each later point.','Show your Sutherland ID when you board.','Confirm boarding: tap Board in the app or give your OTP to the driver. No confirmation counts as a no-show.'],
 ['Cabs leave 35 minutes after shift logout. Be at the drop parking 15 minutes before.','Female employees: door-to-door, 24 hours a day.','Male employees: collection point 7 AM to 7 PM, within 1 km of home 8 PM to 6 AM.','If your shift is extended, you take the next available drop.'],
-['Cancel a pickup at least 6 hours before shift start, a drop at least 2 hours before shift end (app or IVR).','Ad hoc pickups need 6 hours notice, ad hoc drops 2 hours, requested by your manager or SPOC.','Two no-shows a month carry no penalty. From the third, 100 EGP applies to every no-show that month.','Raise a no-show concern within 24 hours.'],
+['Cancel a pickup at least 6 hours before shift start, a drop at least 2.5 hours before shift end (app or IVR).','Ad hoc pickups need 6 hours notice, ad hoc drops 2.5 hours, requested by your manager or SPOC.','Two no-shows a month carry no penalty. From the third, 100 EGP applies to every no-show that month.','Raise a no-show concern within 24 hours.'],
 ['Hotline 01000094944, 24/7: press 1 Alexandria or 2 Cairo.','Never argue with the driver. Call the hotline on the spot, then report in the app within 48 hours.','No smoking, food or drinks in the vehicle. No personal questions or requests between employees and drivers.','The Logistics team and the drivers are one team with you: respect their time and they respect yours.']];
 const QA=[
 ['You are a Level 5 employee and need a ride. What do you do?','Use the Special cab request. Free group transport is for B&M employees up to Level 4.5 and contract staff.'],
@@ -441,7 +441,7 @@ ${chip(310,236,'Board, Panic until you get out',2)}
 ${chip(310,306,'De-Board, then Safe Reach Home',3,SK)}`},
 {t:'Cancel, rate and feedback',log:'Cancel in time, rate every trip, follow your reports.',scene:()=>`
 ${smart(50,30,0,`<rect x="0" y="0" width="164" height="276" fill="#000" opacity=".35"/><rect x="10" y="30" width="144" height="220" rx="12" fill="#fff"/>${sT(56,'How was your trip?',{x:20,size:13})}${sT(80,'Trip type      Drop',{x:20,size:11,c:GY,w:500})}<g fill="${GR}">${[0,1,2,3,4].map(k=>`<polygon data-on="1" transform="translate(${22+k*25} 94) scale(.48)" points="${starP}"/>`).join('')}</g>${sT(140,'Excellent',{a:'middle',x:82,c:GR,w:800})}${sIn(152,'Leave your comment')}${sBtn(194,'Submit')}`)}
-<g data-on="0">${mini('cancel',800,150,120)}</g>${chip(290,46,'Cancel: pickup 6 h, drop 2 h',0)}
+<g data-on="0">${mini('cancel',800,150,120)}</g>${chip(290,46,'Cancel: pickup 6 h, drop 2.5 h',0)}
 ${chip(290,116,'Rate: stars, comment, Submit',1,SK)}
 ${chip(290,186,'Feedback: category, sub-category',2)}
 ${chip(290,256,'Track: Menu, Feedback Details',3,SK)}`},
@@ -467,7 +467,7 @@ ${clock(700,320,'',3)}${t(780,330,'24 h to reflect',{size:20,c:SK,w:800})}`},
 {t:'Adhoc requests and cut-offs',log:'Notice times, the 6-hour gap and replacements.',scene:()=>`
 <path d="M60 150 H900" stroke="${SO}" stroke-width="4"/><path class="dash" d="M60 150 H860" stroke="${SK}" stroke-width="4" opacity=".55"/><circle cx="860" cy="150" r="12" fill="${IN}"/><circle class="pulse" cx="860" cy="150" r="20" fill="none" stroke="${M}" stroke-width="3"/>${t(860,124,'Trip time',{a:'middle',size:19,w:800})}
 <g class="ride"><rect x="40" y="132" width="44" height="22" rx="8" fill="${M}"/><circle cx="52" cy="156" r="5" fill="${IN}"/><circle cx="72" cy="156" r="5" fill="${IN}"/></g>
-<g data-on="0"><rect class="grow" x="510" y="166" width="350" height="14" rx="7" fill="${M}"/>${t(510,206,'Pickup: 6 h notice',{size:19,c:SO,w:800})}<rect class="grow g2" x="743" y="186" width="117" height="14" rx="7" fill="${SK}"/>${t(743,226,'Drop: 2 h',{size:19,c:SO})}
+<g data-on="0"><rect class="grow" x="510" y="166" width="350" height="14" rx="7" fill="${M}"/>${t(510,206,'Pickup: 6 h notice',{size:19,c:SO,w:800})}<rect class="grow g2" x="714" y="186" width="146" height="14" rx="7" fill="${SK}"/>${t(714,226,'Drop: 2.5 h',{size:19,c:SO})}
 <g class="pop" transform="translate(420 236)"><circle r="44" fill="${IN}" opacity=".12"/><circle r="38" fill="none" stroke="${SO}" stroke-width="6" opacity=".25"/><circle class="sweep" r="38" fill="none" stroke="${M}" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90)"/><text text-anchor="middle" y="9" font-size="26" font-weight="900" fill="${IN}">6 h</text></g></g>
 ${chip(40,40,'6 h between pickups, and drops',1,SK)}
 ${chip(40,250,'Change = replacement, not delete',2)}
@@ -480,11 +480,11 @@ LES.push(
 ['Open the menu and choose Tag Geocode.','Select your office city, then your office location.','Search for your address, tap Next, and choose the nearest available point.','Tap Save. Update your address in SuccessFactors first, so both match.'],
 ['Roster shows your schedule: Self roster is yours, and Team roster lets managers see their team by date. Adhoc and Feedback have their own buttons beside it.','My Routes: tap plus for today\'s cab details and pickup time. My Roster and My Adhoc open the same way.','If the cab details change, pull down to refresh My Routes.','The bell shows your notifications. The call icon shows the transport helpdesk number.'],
 ['IVR appears 60 minutes before pickup, once a cab is allocated, so you can call the driver.','Where is My Cab is active 30 minutes before the first pickup of the trip.','Press Board when you get in. The Panic button works from boarding until you de-board.','Tap De-Board at your destination, then press Safe Reach Home when you are home safe.'],
-['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2 hours ahead.','After each trip, rate it: check the trip type, pickup or drop, tap the stars, leave a comment, and tap Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
+['Trip Cancellation appears once your trip sheet ID is generated. Cancel a pickup 6 hours ahead, a drop 2.5 hours ahead.','After each trip, rate it: check the trip type, pickup or drop, tap the stars, leave a comment, and tap Submit.','Use the Feedback tab for suggestions, complaints or appreciation, with a category and sub-category.','Follow every report in Menu, Feedback Details: its number, category and status.'],
 ['A Business SPOC manages contact numbers, transport address, collection point, geo-code, adhoc requests and cancellations.','You have the same tools as a Manager, with a wider scope: a Manager covers direct reportees, a SPOC the whole business account.','Employees can view their requests and cancel, but they cannot raise adhoc requests. Managers and SPOCs do.','If someone\'s transport is not planned, it is usually an eligibility flag you can fix in User Management.'],
 ['Next week, Monday to Sunday, goes into WFM IROZ before Friday 11:30 PM.','At 11:30 PM on Friday the roster syncs to Smart Transport for route and vehicle planning.','A change this week, or anything IROZ can no longer take, is an adhoc request in Smart Transport.','Typical triggers: a shift swap, a timing change, an extra working day, or overtime.'],
 ['Employee Status must be Active, and WAH Type must be B&M. WFH or Hybrid means no transport.','Transport Status must be Yes. If someone uses their own transport, set it to No to avoid no-show records.','Next, three things to save: the address and contact, the geo-code, which is the pin on the map, and the nearest pickup point.','All six must be green before the employee is planned. Any change takes 24 hours to reflect in trips.'],
-['In Smart Transport, adhoc pickups need 6 hours notice and drops 2 hours. Cancellations follow the same windows.','Keep 6 hours between two pickups, and 6 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
+['In Smart Transport, adhoc pickups need 6 hours notice and drops 2.5 hours. Cancellations follow the same windows.','Keep 6 hours between two pickups, and 6 hours between two drops.','A change to an existing trip is a replacement. Do not just delete the old one: it may count as a cancellation or no-show.','Before creating a request, the system checks IROZ and Smart Transport for duplicates and overlaps, then creates, replaces or rejects it.']
 );
 QA.push(
 ['You left your bag in the cab. Who is responsible for it?','You are. Items left in the vehicle are not the vendor\'s or the Logistics team\'s responsibility, so check your seat before you get out.'],
@@ -493,7 +493,7 @@ QA.push(
 ['You moved house. What do you update, and in what order?','First your address in SuccessFactors, then Tag Geocode in the app with your new nearest point.'],
 ['Your pickup time changed this morning. Where do you check it?','My Routes on the home screen. Pull down to refresh.'],
 ['You feel unsafe during the ride. What do you press?','The Panic button. It works from the moment you board until you de-board. You can also call 01000094944.'],
-['You will not need tomorrow\'s drop. When must you cancel it?','At least 2 hours before your shift ends, in the app.'],
+['You will not need tomorrow\'s drop. When must you cancel it?','At least 2.5 hours before your shift ends, in the app.'],
 ['An employee asks why their transport is not planned. Where do you look first?','User Management in Smart Transport: check their six eligibility flags.'],
 ['On Wednesday you hear about a shift change for next Tuesday. Which system do you use?','IROZ, before Friday 11:30 PM, because it is next week\'s roster.'],
 ['An employee will drive to work this month. What do you change?','Set their Transport Status to No, so they do not collect no-show records.'],
@@ -533,7 +533,7 @@ const HL=[
 ['What a SPOC owns','Manager or SPOC','Who raises adhoc','Fix the flags first'],
 ['Next week goes in IROZ','The Friday 11:30 PM sync','This week: adhoc','Typical triggers'],
 ['Active and B&amp;M','Transport Status: Yes','Address, geo-code, point','All six green'],
-['6 hours and 2 hours','The 6-hour gap','Replace, don’t delete','How requests are checked'],
+['6 hours and 2.5 hours','The 6-hour gap','Replace, don’t delete','How requests are checked'],
 ['Cancel and call','Where is My Cab','Panic and De-Board','Safe Reach Home']];
 HL.push(['60 minutes: call the driver','30 minutes: Where is My Cab','Board with ID or OTP','De-Board, then home safe']);
 const TR=[{n:'Transport policy',d:'Who rides, where, when, and how we ride together.',r:[0,1,2,3,4,5,6,7,18]},{n:'SMART app manual',d:'The SMT Employee app, screen by screen, with the same icons as the user manual.',r:[8,9,10,11,17,12]},{n:'For SPOCs',d:'Keeping your people eligible and planned in Smart Transport.',r:[13,14,15,16]}];
@@ -577,7 +577,7 @@ const syn=window.speechSynthesis||null;let voice=!!syn&&(MUTE===null?SET.v!=='0'
 const english=()=>syn?syn.getVoices().filter(v=>/^en/i.test(v.lang)):[];
 function pick(){return syn?SGSVoices.pick(face9()):null}
 if(syn){vv=pick();if(syn.addEventListener)syn.addEventListener('voiceschanged',()=>{vv=pick()});else syn.onvoiceschanged=()=>{vv=pick()}}
-const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSE\b/g,'S E').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M');
+const spoken=s=>s.replace(/01000094944/g,'0 1 0 0 0 0 9 4 9 4 4').replace(/B&M/g,'B and M').replace(/\bOTP\b/g,'O T P').replace(/\bSPOC\b/g,'spock').replace(/\bIVR\b/g,'I V R').replace(/\bBHR\b/g,'B H R').replace(/\bBU\b/g,'B U').replace(/\bSE\b/g,'S E').replace(/\bIROZ\b/g,'I-roz').replace(/\bWFM\b/g,'W F M').replace(/\bWAH\b/g,'W A H').replace(/\bWFH\b/g,'W F H').replace(/\bSMT\b/g,'S M T').replace(/11:30 PM/g,'eleven thirty P M').replace(/\b2\.5\b/g,'two and a half');
 const words=s=>s.match(/11:30 PM\S*|\S+/g)||[];
 /* lines are read one sentence at a time: some browsers cut a long line off after about 15 seconds and never say it ended */
 function chunks(full){const out=[],re=/[^.!?]+(?:[.!?]+|$)/g;let m;
@@ -713,7 +713,7 @@ function recap(){
  hush();beat=LES[cur].length;$('check').hidden=true;[...$('seg').children].forEach(e=>e.className='done');
  const box=$('recap');box.textContent='';let say1='';const marks=[];
  HL[cur].forEach(h=>{const d=document.createElement('div'),p=document.createElement('p');p.innerHTML=h;const text=p.textContent;
-  const big=[...text.matchAll(/(\d+\/\d+)|(\d+(?::\d+)?)[\s-]*(minutes?|hours?|h|km|PM)\b/gi)].map(m=>m[1]||m[2]+' '+({minute:'min',hour:'h'}[m[3].toLowerCase().replace(/s$/,'')]||m[3]));
+  const big=[...text.matchAll(/(\d+\/\d+)|(\d+(?:[:.]\d+)?)[\s-]*(minutes?|hours?|h|km|PM)\b/gi)].map(m=>m[1]||m[2]+' '+({minute:'min',hour:'h'}[m[3].toLowerCase().replace(/s$/,'')]||m[3]));
   if(big.length){const b=document.createElement('b');b.textContent=big.join(' / ');d.append(b)}
   d.append(p);box.append(d);const line=text+'. ';say1+=line;words(line).forEach(()=>marks.push({classList:{add:()=>d.classList.add('lit')}}))});
  $('hlN').textContent='';$('hlT').textContent=S[cur].t+', in short';

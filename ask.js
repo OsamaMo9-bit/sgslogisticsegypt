@@ -95,14 +95,14 @@ var B = [
 ["cut", "How long will the cab wait?", "5 minutes at the first point and 1 minute at each later point.", "faq", "driver wait waiting minutes"],
 ["cut", "I forgot my Sutherland ID.", "You may board only if a colleague in the vehicle confirms you are a Sutherland employee.", "faq", "id card badge forgot"],
 ["cut", "When do drop cabs leave?", "35 minutes after shift logout. Be at the drop parking 15 minutes before departure. Cabs do not wait past departure time.", "faq", "drop leave departure logout parking"],
-["cut", "What are the cancellation cut-offs?", "Cancel a pickup at least 6 hours before your shift starts, and a drop at least 2 hours before it ends, in the app (Route Cancellation) or by IVR.", "faq", "cancel cancellation cut-off 6 hours 2 hours"],
-["cut", "How early must an adhoc trip be booked?", "Your Manager or SPOC raises it: an adhoc pickup at least 6 hours ahead, an adhoc drop at least 2 hours ahead.", "faq", "adhoc extra trip book overtime"],
-["cut", "I missed my pickup. Do I still get a drop?", "A pickup no-show removes you from that day's drop roster. Your supervisor must raise an adhoc drop request in the app at least 2 hours before shift end.", "faq", "missed pickup drop roster no show"],
+["cut", "What are the cancellation cut-offs?", "Cancel a pickup at least 6 hours before your shift starts, and a drop at least 2.5 hours before it ends, in the app (Route Cancellation) or by IVR.", "faq", "cancel cancellation cut-off 6 hours 2.5 hours 2.5"],
+["cut", "How early must an adhoc trip be booked?", "Your Manager or SPOC raises it: an adhoc pickup at least 6 hours ahead, an adhoc drop at least 2.5 hours ahead.", "faq", "adhoc extra trip book overtime"],
+["cut", "I missed my pickup. Do I still get a drop?", "A pickup no-show removes you from that day's drop roster. Your supervisor must raise an adhoc drop request in the app at least 2.5 hours before shift end.", "faq", "missed pickup drop roster no show"],
 ["cut", "My shift was extended.", "Employees whose shift is extended use the next available drop.", "faq", "extended overtime late shift drop"],
 ["cut", "What is the IROZ cut-off?", "Friday at 11:30 PM. That sync carries the schedule for the following Monday to Sunday. Anything known before then goes in IROZ; current-week changes go through a Smart Transport adhoc request.", "spf", "iroz wfm friday weekly cut-off"],
 ["cut", "What gap is needed between two requests?", "At least 6 hours between two pickups and 6 hours between two drops. A change to an existing trip counts as a replacement.", "spf", "gap overlap 6 hours between"],
 ["cut", "Is there a cab for a solo daytime trip?", "No cab is assigned for solo daytime trips at collection points.", "faq", "solo alone daytime collection point"],
-["cut", "How long do requests take?", "Address update, schedule upload, temporary facility change and tag geocode: 48 hours each. Pickup cancellation: 6 hours before shift start. Drop cancellation: 2 hours before shift end. Adhoc pickup: 6 hours. Adhoc drop: 2 hours.", "faq", "turnaround tat how long sla"]
+["cut", "How long do requests take?", "Address update, schedule upload, temporary facility change and tag geocode: 48 hours each. Pickup cancellation: 6 hours before shift start. Drop cancellation: 2.5 hours before shift end. Adhoc pickup: 6 hours. Adhoc drop: 2.5 hours.", "faq", "turnaround tat how long sla"]
 ];
 
 /* styles: Sutherland Kit, dark by default, day mode follows mode.js */

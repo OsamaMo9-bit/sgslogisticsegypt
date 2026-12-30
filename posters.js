@@ -30,7 +30,7 @@ var P=[
 {t:"Board.",c:"Every trip",l:"Show your Sutherland ID, then press Board in the app.",b:"Watch the sessions",h:"inductions.html",s:"board",g:"linear-gradient(150deg,#FF5C9A 0%,#D6206E 50%,#7A1446 100%)"},
 {t:"15 min.",c:"Before pickup",l:"Call the driver 15 minutes before the trip starts.",b:"How to ride",h:"portal.html?guest=1",s:"call",g:"linear-gradient(150deg,#FFC46B 0%,#F08A3E 55%,#B8471F 100%)"},
 {t:"Track it.",c:"Live cab",l:"Where is My Cab opens 30 minutes before your first pickup.",b:"Open the map",h:"map.html",s:"cab",g:"linear-gradient(150deg,#3A3489 0%,#24215A 55%,#0F0E2D 100%)"},
-{t:"Cancel early.",c:"Cancellations",l:"A pickup 6 hours before your shift. A drop 2 hours before it ends.",b:"Trip rules",h:"portal.html?guest=1",s:"cancel",g:"linear-gradient(150deg,#B9A2F0 0%,#7B5BD6 55%,#3E2A8C 100%)"},
+{t:"Cancel early.",c:"Cancellations",l:"A pickup 6 hours before your shift. A drop 2.5 hours before it ends.",b:"Trip rules",h:"portal.html?guest=1",s:"cancel",g:"linear-gradient(150deg,#B9A2F0 0%,#7B5BD6 55%,#3E2A8C 100%)"},
 {t:"Pin home.",c:"Your address",l:"Update your address, then tag your geocode so the cab finds you.",b:"Set my profile",h:"portal.html",s:"geo",g:"linear-gradient(150deg,#6FE3C1 0%,#1FA88A 55%,#0B5B57 100%)"},
 {t:"Rate it.",c:"After every ride",l:"Tap the stars, add a comment, Submit. We read every one.",b:"See how",h:"portal.html?guest=1",s:"rate",g:"linear-gradient(150deg,#C9F27A 0%,#58C35A 55%,#1E7A3E 100%)"},
 {t:"Safe home.",c:"Safety",l:"Panic button from boarding to drop. Press Safe Reach Home when you arrive.",b:"Call 01000094944",h:"tel:01000094944",s:"panic",g:"linear-gradient(150deg,#FF8A7A 0%,#E0393E 55%,#7E1424 100%)"},
