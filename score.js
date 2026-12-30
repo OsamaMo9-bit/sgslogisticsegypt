@@ -4,15 +4,15 @@
    SGSScore.play(session, shelf) / stop() / duck(yes). notes() and build() are separate so the pieces can be checked. */
 (function () {
 "use strict";
-/* two styles, both on real-sounding strings: "guitar" is a finger-picked acoustic guitar, "piano" is a soft, slow piano */
+/* two styles, both on real-sounding strings: "guitar" is a slow, calm nylon-string guitar, "piano" is a soft, slow piano */
 var STYLE = "guitar";
-var BPM = { guitar: [84, 92, 88], piano: [68, 74, 71] };
+var BPM = { guitar: [60, 66, 63], piano: [68, 74, 71] };
 var ROADS = [[[0, 4, 5, 3], [0, 3, 0, 4], [0, 5, 3, 4], [0, 2, 3, 4]], [[0, 3, 4, 3], [3, 4, 0, 5], [0, 4, 3, 4], [0, 5, 1, 4]], [[0, 1, 3, 0], [0, 3, 5, 4], [3, 0, 4, 0], [0, 4, 1, 3]]];
 var ROOT = [48, 50, 52, 47, 45, 53, 43], MAJOR = [0, 2, 4, 5, 7, 9, 11];
 /* which chord tone the fingers pick on each eighth note, and a slow tune above it; "." is a rest */
-var PICK = [".2437.42", ".4.274.2", ".24.7424", ".7424.24", ".4274.72"], TUNE = ["4...2...", "7.....4.", "..4...2.", "9...7...", "....4.2.", "2...4...", "..7...4."];
+var PICK = [".2.4.2..", "..2.4.2.", ".4.2..4.", "..4.2..2", ".2..4.2."], TUNE = ["4.......", "7.....4.", "....2...", "4...7...", "......2.", "2.......", "....4..."];
 function hz(n) { return 440 * Math.pow(2, (n - 69) / 12) }
-function piece(i, shelf, style) { var y = style || STYLE; shelf = ROADS[shelf] ? shelf : 0; return { y: y, cut: y === "piano" ? 3200 : 5200, beat: 60 / (BPM[y][shelf] + i % 4), root: ROOT[i % 7], road: ROADS[shelf][(i * 3 + 1) % 4], pick: PICK[i % 5], turn: PICK[(i + 2) % 5], tune: TUNE[(i * 2 + 1) % 7], tune2: TUNE[(i * 2 + 4) % 7] } }
+function piece(i, shelf, style) { var y = style || STYLE; shelf = ROADS[shelf] ? shelf : 0; return { y: y, cut: y === "piano" ? 3200 : 2400, beat: 60 / (BPM[y][shelf] + i % 4), root: ROOT[i % 7], road: ROADS[shelf][(i * 3 + 1) % 4], pick: PICK[i % 5], turn: PICK[(i + 2) % 5], tune: TUNE[(i * 2 + 1) % 7], tune2: TUNE[(i * 2 + 4) % 7] } }
 /* everything that sounds in one bar: [kind, seconds from the start of the bar, note, length, strength] */
 function notes(p, bar) {
   var out = [], d = p.road[bar % 4], b = p.beat, part = Math.floor(bar / 4) % 4, last = bar % 4 === 3, pick = last ? p.turn : p.pick, tune = bar % 2 ? p.tune2 : p.tune, e, k = p.y;
@@ -31,11 +31,11 @@ function notes(p, bar) {
 var KEPT = {};
 function string(c, kind, note) {
   var id = kind + note; if (KEPT[id]) return KEPT[id];
-  var R = 22050, f = hz(note), len = Math.round(R * (kind === "piano" ? 3.2 : 2.6)), buf = c.createBuffer(1, len, R), d = buf.getChannelData(0), k, z, top = 0, real = f;
+  var R = 22050, f = hz(note), len = Math.round(R * (kind === "piano" ? 3.2 : 4)), buf = c.createBuffer(1, len, R), d = buf.getChannelData(0), k, z, top = 0, real = f;
   if (kind === "guitar") {
     /* a string is a loop of noise that loses its brightness each time it travels round */
-    var N = Math.round(R / f + .5), ring = [], low = 0, keep = Math.pow(.001, 1 / (f * (f > 300 ? 2.2 : 3.4))); real = R / (N - .5);
-    for (k = 0; k < N; k++) { low += ((Math.random() * 2 - 1) - low) * .42; ring.push(low) }
+    var N = Math.round(R / f + .5), ring = [], low = 0, keep = Math.pow(.001, 1 / (f * (f > 300 ? 3 : 4.4))); real = R / (N - .5);
+    for (k = 0; k < N; k++) { low += ((Math.random() * 2 - 1) - low) * .2; ring.push(low) }
     var at = Math.max(1, Math.round(N * .22)), was = ring.slice(); for (k = 0; k < N; k++) ring[k] = was[k] - .8 * was[(k + N - at) % N];
     for (k = 0, z = 0; k < len; k++) { var nx = (z + 1) % N, v = ring[z]; ring[z] = keep * .5 * (v + ring[nx]); d[k] = v; z = nx }
   } else for (var h = 1; h < 9; h++) [-.35, .35].forEach(function (off) {
@@ -44,20 +44,20 @@ function string(c, kind, note) {
     var w = 2 * Math.PI * g / R, co = 2 * Math.cos(w), a = 0, b = Math.sin(w), amp = Math.pow(h, -1.75) * (h === 7 ? .3 : 1), fall = Math.exp(-(1.1 + h * .75 + f / 420) / R);
     for (var q = 0; q < len; q++) { d[q] += a * amp; amp *= fall; var t = co * b - a; a = b; b = t }
   });
-  var soft = Math.round(R * (kind === "piano" ? .006 : .0015)), tail = Math.round(R * .3);
+  var soft = Math.round(R * (kind === "piano" ? .006 : .005)), tail = Math.round(R * .3);
   for (k = 0; k < len; k++) { if (k < soft) d[k] *= k / soft; if (k > len - tail) d[k] *= (len - k) / tail; top = Math.max(top, Math.abs(d[k])) }
   for (k = 0; k < len; k++) d[k] /= top || 1;
   return KEPT[id] = { buf: buf, f: real };
 }
 /* the room: a short, soft echo made from fading noise */
 function room(c) {
-  var len = Math.round(c.sampleRate * 1.3), buf = c.createBuffer(2, len, c.sampleRate);
+  var len = Math.round(c.sampleRate * 2), buf = c.createBuffer(2, len, c.sampleRate);
   for (var ch = 0; ch < 2; ch++) { var d = buf.getChannelData(ch), low = 0; for (var k = 0; k < len; k++) { low += ((Math.random() * 2 - 1) - low) * .35; d[k] = low * Math.pow(1 - k / len, 2.6) } }
   return buf;
 }
 function build(c, out, p, lite) {
   var bus = c.createGain(), tone = c.createBiquadFilter(), wet = null; tone.type = "lowpass"; tone.frequency.value = p.cut; tone.Q.value = .3; bus.connect(tone); tone.connect(out);
-  if (!lite && c.createConvolver) { var r = c.createConvolver(); wet = c.createGain(); wet.gain.value = .34; r.buffer = room(c); tone.connect(r); r.connect(wet); wet.connect(out) }
+  if (!lite && c.createConvolver) { var r = c.createConvolver(); wet = c.createGain(); wet.gain.value = .5; r.buffer = room(c); tone.connect(r); r.connect(wet); wet.connect(out) }
   function voice(type, f, t, up, len, peak, pan, hold) {
     var o = c.createOscillator(), g = c.createGain(), end = t + len; o.type = type; o.frequency.value = f; g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + up);
     if (hold) { g.gain.setValueAtTime(peak, Math.max(t + up, end - len * .35)); g.gain.linearRampToValueAtTime(0, end) } else { g.gain.exponentialRampToValueAtTime(Math.max(peak * .002, 1e-5), end); g.gain.linearRampToValueAtTime(0, end + .03) }
@@ -68,8 +68,8 @@ function build(c, out, p, lite) {
     bar: function (n, t) { notes(p, n).forEach(function (x) { var k = x[0], at = t + x[1], f = hz(x[2]), l = x[3], v = x[4];
       if (k === "pad") return voice("triangle", f, at, l * .3, l, .014 * v, 0, 1);
       var src = string(c, k, Math.round(x[2] / 3) * 3), o = c.createBufferSource(), g = c.createGain(), end = at + l; o.buffer = src.buf; o.playbackRate.value = f / src.f;
-      g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .34) * v, at + .002); g.gain.setValueAtTime((k === "piano" ? .15 : .34) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .25);
-      o.connect(g); if (c.createStereoPanner) { var s = c.createStereoPanner(); s.pan.value = (x[2] - 60) / 60; g.connect(s); s.connect(bus) } else g.connect(bus); o.start(at); o.stop(end + .3) }) } };
+      g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .22) * v, at + .004); g.gain.setValueAtTime((k === "piano" ? .15 : .22) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .6);
+      o.connect(g); if (c.createStereoPanner) { var s = c.createStereoPanner(); s.pan.value = (x[2] - 60) / 60; g.connect(s); s.connect(bus) } else g.connect(bus); o.start(at); o.stop(end + .65) }) } };
 }
 var C = null, out = null, now = null, ducked = false, LOUD = 1.6, LOW = .62;
 function wake() { if (C && now && C.state !== "running" && !document.hidden && C.resume) { var q = C.resume(); if (q && q.catch) q.catch(function () {}) } }
