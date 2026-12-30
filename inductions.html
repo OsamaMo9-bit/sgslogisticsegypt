@@ -316,7 +316,7 @@ html[data-theme="light"] .lnav .jump{background-color:#fff;color:#16143F;border-
 <script src="curve.js?v=3"></script>
 <script src="guide.js?v=11"></script>
 <script src="voices.js?v=1"></script>
-<script src="score.js?v=2"></script>
+<script src="score.js?v=3"></script>
 <script>
 {
 const M='#D6206E',SK='#8ED1FC',SO='#C9C6E6',IN='#F7F6FB',NV='#16143F',BG='#0F0E2D';
@@ -599,7 +599,7 @@ function say(text,done,lead='',spans=null){
  const one=()=>{
   if(cu!==job)return;if(k>=list.length)return finish();
   const [a,b]=list[k++],seg=full.slice(a,b).trim(),u=new SpeechSynthesisUtterance(seg);job.u=u;
-  if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.rate=rate();u.pitch=tone();
+  if(vv){u.voice=vv;u.lang=vv.lang}else u.lang='en-GB';u.volume=1;u.rate=rate();u.pitch=tone();
   let heard=false,got=false;
   const on=()=>cu===job&&job.u===u;
   const step=()=>{if(!on())return;clearTimeout(job.dog);clearInterval(pace);job.u=null;reach(b);one()};
@@ -614,7 +614,7 @@ function say(text,done,lead='',spans=null){
   u.onend=step;
   u.onerror=e=>{if(!on())return;if(!began&&e&&/not-allowed|audio-busy|audio-hardware|synthesis-unavailable|network/.test(e.error||'')){job.u=null;blocked();finish();return}step()};
   job.dog=setTimeout(()=>{if(!got)stall()},began?6000:2800);
-  try{if(syn.paused)syn.resume();syn.speak(u)}catch(e){blocked();finish()}};
+  if(window.SGSScore)SGSScore.duck(true);try{if(syn.paused)syn.resume();syn.speak(u)}catch(e){blocked();finish()}};
  /* right after cancel, some browsers drop the next line: give it a moment, but only when something was playing */
  if(busy)setTimeout(one,120);else one()}
 function stopVoice(){const j=cu;cu=null;if(j){clearTimeout(j.dog);j.u=null}clearInterval(pace);if(syn)try{syn.cancel()}catch(e){}}

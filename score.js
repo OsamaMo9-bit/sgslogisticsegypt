@@ -1,4 +1,4 @@
-/* SGS Logistics Egypt: background music for the Library Hub sessions (score.js v3).
+/* SGS Logistics Egypt: background music for the Library Hub sessions (score.js v4).
    Every session has its own piece: key, speed, chords and melody. It is played by the browser itself, so there is
    nothing to download and no licence to pay. It drops under the guide's voice and comes back up when she stops.
    SGSScore.play(session, shelf) / stop() / duck(yes). notes() and build() are separate so the pieces can be checked. */
@@ -71,7 +71,9 @@ function build(c, out, p, lite) {
       g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .22) * v, at + .004); g.gain.setValueAtTime((k === "piano" ? .15 : .22) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .6);
       o.connect(g); if (c.createStereoPanner) { var s = c.createStereoPanner(); s.pan.value = (x[2] - 60) / 60; g.connect(s); s.connect(bus) } else g.connect(bus); o.start(at); o.stop(end + .65) }) } };
 }
-var C = null, out = null, now = null, ducked = false, LOUD = 1.6, LOW = .62;
+/* the voice comes first: under her the music sits at a quarter of its level, with a dip where speech is clearest.
+   It drops quickly, stays down between her sentences, and comes back slowly */
+var C = null, out = null, dip = null, now = null, ducked = false, LOUD = 1, LOW = .24;
 function wake() { if (C && now && C.state !== "running" && !document.hidden && C.resume) { var q = C.resume(); if (q && q.catch) q.catch(function () {}) } }
 function stop(slow) {
   if (!now) return; var a = now; now = null; clearInterval(a.timer); a.b.bus.gain.cancelScheduledValues(C.currentTime); a.b.bus.gain.setTargetAtTime(0, C.currentTime, slow || .45);
@@ -79,7 +81,7 @@ function stop(slow) {
 }
 function play(i, shelf) {
   var A = window.AudioContext || window.webkitAudioContext; if (!A) return; if (now && now.i === i) return wake();
-  try { if (!C) { C = new A(); var lim = C.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 8; out = C.createGain(); out.gain.value = LOUD; out.connect(lim); lim.connect(C.destination) } } catch (e) { return }
+  try { if (!C) { C = new A(); var lim = C.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 8; out = C.createGain(); out.gain.value = ducked ? LOW : LOUD; dip = C.createBiquadFilter(); dip.type = "peaking"; dip.frequency.value = 1800; dip.Q.value = .6; dip.gain.value = ducked ? -9 : 0; out.connect(dip); dip.connect(lim); lim.connect(C.destination) } } catch (e) { return }
   stop(.8);
   var p = piece(i, shelf), b = build(C, out, p, !!window.SGSLITE), n = 0, next = 0, me = now = { i: i, b: b };
   b.bus.gain.value = 0; wake();
@@ -87,7 +89,11 @@ function play(i, shelf) {
   function ahead() { if (now !== me || C.state !== "running") return; if (!next) { next = C.currentTime + .15; b.bus.gain.setTargetAtTime(1, C.currentTime, 1.2) } if (next < C.currentTime) next = C.currentTime + .1; while (next < C.currentTime + 1.5) { b.bar(n++, next); next += p.beat * 4 } }
   ahead(); me.timer = setInterval(ahead, 350);
 }
-function duck(yes) { ducked = !!yes; if (out) { out.gain.cancelScheduledValues(C.currentTime); out.gain.setTargetAtTime(ducked ? LOW : LOUD, C.currentTime, ducked ? .25 : .9) } }
+function duck(yes) {
+  yes = !!yes; if (yes === ducked) return; ducked = yes; if (!out) return;
+  var t = C.currentTime + (yes ? 0 : 1.1), k = yes ? .09 : 1.1;
+  [[out.gain, yes ? LOW : LOUD], [dip.gain, yes ? -9 : 0]].forEach(function (x) { var v = x[0].value; x[0].cancelScheduledValues(C.currentTime); x[0].setValueAtTime(v, C.currentTime); x[0].setTargetAtTime(x[1], t, k) });
+}
 /* browsers allow sound only after a tap or a key: start then. Never play on in a hidden tab */
 ["pointerdown", "keydown", "touchend"].forEach(function (k) { document.addEventListener(k, wake, { capture: true, passive: true }) });
 document.addEventListener("visibilitychange", function () { if (!C) return; if (document.hidden) { if (C.suspend) { var q = C.suspend(); if (q && q.catch) q.catch(function () {}) } } else wake() });
