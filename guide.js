@@ -101,20 +101,20 @@ window.SGGuide = function (canvas) {
   function draw() {
     if (!T || !F) return;
     var W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
-    var dpr = Math.min(devicePixelRatio || 1, 2), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    var dpr = Math.min(devicePixelRatio || 1, window.SGSLITE ? 1 : 2), cw = Math.round(W * dpr), ch = Math.round(H * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch }
     gl.viewport(0, 0, cw, ch);
     /* frame her like a video call: the face takes about a third of the picture */
     var share = Math.min(.4, .36 * Math.max(1, H / W * .9)), vw = F.fw / share, vh = vw * H / W;
     if (W > H) { vh = F.fw / (cam.wide ? .4 : .3); vw = vh * W / H }
     /* each shot pushes in very slowly, with a little hand-held drift */
-    var now = performance.now() / 1000, moving = on && !still.matches, push = cam.z * (moving ? 1 + .05 * (1 - Math.exp(-(now - camT) / 9)) : 1);
-    if (W > H * 1.2 && !cam.wide) push = Math.min(push, 1.1); /* a short, wide picture: keep her whole head in it */
+    var now = performance.now() / 1000, moving = on && !still.matches, push = cam.z * (moving ? 1 + .1 * (1 - Math.exp(-(now - camT) / 8)) : 1);
+    if (W > H * 1.2 && !cam.wide) push = Math.min(push, 1.14); /* a short, wide picture: keep her whole head in it */
     vw /= push; vh /= push;
     var A = F.a || .6, side = cam.flip ? -1 : 1;
     var z = Math.min(1, (A - .02) / vh, .96 / vw); vw *= z; vh *= z;
     var ey = (F.eyes[0][2] + F.eyes[1][2]) / 2 * A, hy = (ey + F.chin * A) / 2;
-    var hx = moving ? Math.sin(now * .47) * .004 + Math.sin(now * .29 + 2) * .004 : 0, hv = moving ? Math.sin(now * .38 + 1) * .004 : 0;
+    var hx = moving ? Math.sin(now * .47) * .006 + Math.sin(now * .29 + 2) * .008 : 0, hv = moving ? Math.sin(now * .38 + 1) * .004 : 0;
     var x0 = Math.max(.01, Math.min(.99 - vw, F.cx - vw * (.5 + ((cam.wide && W < H ? 0 : cam.x - (!cam.wide && W > H * 1.2 ? .29 : 0)) + hx) * side))), y0 = Math.max(.006, Math.min(A - .006 - vh, hy - vh * (.42 + hv)));
     gl.uniform1f(U("time"), now % 1000); gl.uniform2f(U("gaze"), S.gx * side, S.gy);
     gl.uniform1f(U("asp"), A); gl.uniform1f(U("flip"), cam.flip ? 1 : 0); gl.uniform1f(U("nose"), F.nose || F.cx); gl.uniform1f(U("low"), F.low || 0); gl.uniform1f(U("rnd"), F.round || .88);
