@@ -4,9 +4,9 @@
 var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
- {n:"Cairo TAW",c:"Cairo",img:"img/office-cairo-2.webp",alt:"A white van with the Sutherland logo on the road in front of the Giza pyramids, AI image",w:1},
+ {n:"Cairo TAW",c:"Cairo",img:"img/office-cairo-3.webp",alt:"A white van with the Sutherland logo on the road in front of the Giza pyramids, AI image",w:1},
  {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-matajer.webp",alt:"A white Toyota HiAce with the Sutherland logo by a modern office building, edited AI image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
- {n:"Alexandria Post Office",c:"Alexandria",img:"img/office-post-2.webp",alt:"A white van with the Sutherland logo on the Alexandria seafront by Stanley Bridge, AI image",w:1}
+ {n:"Alexandria Post Office",c:"Alexandria",img:"img/office-post-3.webp",alt:"A white van with the Sutherland logo on the Alexandria seafront by Stanley Bridge, AI image",w:1}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
@@ -69,10 +69,12 @@ var css=document.createElement("style");css.textContent=[
 ".oc .ocd:hover>img,.oc .ocd:hover>svg{transform:scale(1.07)}",
 ".oc .ocd::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,17,54,0) 56%,#0D1136 71%)}",
 ".oc .ocd.wd>img{aspect-ratio:3/2}",
-".oc .ocd.wd::after{background:linear-gradient(180deg,rgba(13,17,54,0) 64%,rgba(13,17,54,.82) 82%,#0D1136 90%)}",
+".logos-row.oc .ocd.wd .brgo{bottom:18px}",
+".oc .ocd.wd::after{background:linear-gradient(180deg,rgba(13,17,54,0) 60%,rgba(13,17,54,.38) 71%,rgba(13,17,54,.86) 82%,#0D1136 92%)}",
 ".oc .ocd b{position:absolute;left:16px;bottom:30px;font-size:clamp(16px,1.8vw,22px);color:#fff;letter-spacing:-.01em}",
 ".oc .ocd small{position:absolute;left:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75)}",
 ".oc .occr{position:absolute;right:10px;top:8px;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px}",
+"@media(min-width:721px) and (max-width:1100px),(max-width:345px){.oc .ocd b{font-size:clamp(13.5px,1.8vw,18px)}.logos-row.oc .ocd .brgo{font-size:0;padding:6px 10px}.logos-row.oc .ocd .brgo::after{content:'\\2192';font-size:13px}}",
 "@media(max-width:720px){.logos-row.oc{grid-template-columns:1fr;max-width:420px}}"
 ].join("\n");document.head.appendChild(css);
 row.classList.add("oc");
