@@ -19,6 +19,13 @@
   }, true);
   addEventListener("load", function (e) { var i = e.target; if (i && i.tagName === "IMG" && i.style.visibility === "hidden") i.style.visibility = ""; }, true);
 
+  /* a slow device (it can't keep up with 60 pictures a second, or saves data): the moving backgrounds draw less often */
+  window.SGSLITE = !!(navigator.connection && navigator.connection.saveData);
+  addEventListener("load", function () { setTimeout(function () {
+    var n = 0, late = 0, was = 0;
+    requestAnimationFrame(function f(t) { if (document.hidden) return; if (was && t - was > 24) late++; was = t; if (++n < 60) requestAnimationFrame(f); else if (late > 20) window.SGSLITE = true; });
+  }, 1500); });
+
   var KEY = "sgs-theme", root = document.documentElement;
 
   /* which page group this is, for the day styles in mode.css */

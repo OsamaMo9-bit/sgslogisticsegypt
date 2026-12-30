@@ -41,7 +41,7 @@ function draw(){
   cx.font='600 '+Math.round(clamp(12*sz,12,20))+'px Inter,system-ui,sans-serif';cx.fillStyle='#f3f6ff';cx.textAlign='left';cx.fillText(ct[0],cp[0]+9*sz,cp[1]+4)}
 }
 /* a faint moving backdrop: 15 pictures a second is enough, and saves the phone's battery */
-function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<62)return;var dt=Math.min(.1,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
+function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<(window.SGSLITE?200:62))return;var dt=Math.min(.1,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
  var ms=document.documentElement.scrollHeight-innerHeight,pT=ms>0?clamp(scrollY/ms,0,1):0;cam.pr+=(pT-cam.pr)*Math.min(1,dt*4.5);
  var side=clamp(W/1200,.3,1),tl,tt,tz,tx,ty;
  if(false){tl=30.58;tt=30.62;tz=5.2;tx=.5;ty=.46}else{tl=31;tt=27.6;tz=1.08;tx=.5;ty=.5}

@@ -7,7 +7,7 @@
 <meta property="og:title" content="SGS Logistics Egypt"><meta property="og:description" content="Your ride, door to door. Routes, rules, sessions and help."><meta property="og:image" content="https://osamamo9-bit.github.io/sgslogisticsegypt/icon-512.png?v=3"><meta property="og:url" content="https://osamamo9-bit.github.io/sgslogisticsegypt/">
 <meta name="theme-color" content="#16143F">
 <title>SGS Logistics Egypt · Your ride, door to door</title>
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="fonts.css?v=2" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#04060f;--bg-2:#060a18;--ink:#f3f6ff;--muted:#b4b9db;--muted-2:#8389b0;--line:rgba(160,170,230,.14);--line-strong:rgba(160,170,230,.26);--accent:#D6206E;--accent-2:#A51E59;--sky:#8ED1FC;--glass:rgba(14,14,44,.58);--glass-2:rgba(22,20,63,.68);--radius:18px;--radius-lg:26px;--maxw:1180px;--shadow:0 30px 80px -30px rgba(0,0,0,.75);--font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -141,7 +141,7 @@ html{overflow-x:hidden}
 </style>
 <script>(function(){function f(){var d=document.getElementById("dock");if(!d)return;var r=d.getBoundingClientRect();document.documentElement.style.setProperty("--dockT",(r.top<30?Math.round(r.bottom):0)+"px")}addEventListener("resize",f);document.addEventListener("DOMContentLoaded",f);setTimeout(f,400)})()</script>
 <script src="tabfx.js?v=4"></script>
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=5"></script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=6"></script>
 <link rel="stylesheet" href="ios.css?v=4">
 </head>
 <body>
@@ -232,7 +232,7 @@ var SX=[{p:0,v:0},{p:.32,v:-.24},{p:.64,v:.24},{p:1,v:0}],SY=[{p:0,v:.97},{p:.32
 var cam={lon:31,lat:26.8,z:.9,ox:.5,oy:.97,pr:0};
 var lens=ROADS.map(function(r){var c=[0];for(var i=1;i<r.length;i++)c.push(c[i-1]+Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]));return c});
 function along(ri,t){var r=ROADS[ri],c=lens[ri],d=t*c[c.length-1];for(var i=1;i<c.length;i++){if(d<=c[i]){var u=(d-c[i-1])/(c[i]-c[i-1]);return[r[i-1][0]+(r[i][0]-r[i-1][0])*u,r[i-1][1]+(r[i][1]-r[i-1][1])*u]}}return r[r.length-1]}
-function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);base=Math.min(H*.72/9.8,W*.9/10.8);stars=[];for(var i=0;i<150;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.2+.3,Math.random()*.5+.2])}
+function size(){DPR=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);base=Math.min(H*.72/9.8,W*.9/10.8);stars=[];for(var i=0;i<150;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.2+.3,Math.random()*.5+.2])}
 size();addEventListener('resize',size);
 var S=1;
 function P(lo,la){return[(lo-cam.lon)*K*S+cam.ox*W,-(la-cam.lat)*S+cam.oy*H]}
@@ -259,12 +259,15 @@ function draw(){
  for(var n=0;n<CITIES.length;n++){var ct=CITIES[n],cp=P(ct[1],ct[2]);var pr=(TW*.6+n*.4)%1;cx.strokeStyle='rgba(255,210,122,'+(1-pr)*.8+')';cx.lineWidth=1.5;cx.beginPath();cx.arc(cp[0],cp[1],(5+pr*16)*sz,0,6.283);cx.stroke();cx.fillStyle='#ffd27a';cx.shadowColor='#ffd27a';cx.shadowBlur=12;cx.beginPath();cx.arc(cp[0],cp[1],4*sz,0,6.283);cx.fill();cx.shadowBlur=0;
   cx.font='600 '+Math.round(clamp(12*sz,12,20))+'px Inter,system-ui,sans-serif';cx.fillStyle='#f3f6ff';cx.textAlign='left';cx.fillText(ct[0],cp[0]+9*sz,cp[1]+4)}
 }
-function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<30)return;var dt=Math.min(.05,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
+/* 16 pictures a second while still, 33 while scrolling, fewer on a slow phone */
+var gap=30;
+function frame(now){requestAnimationFrame(frame);if(document.hidden||now-last<gap)return;var c0=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;if(!window.__PAUSE)TW+=dt;
  var ms=document.documentElement.scrollHeight-innerHeight,pT=ms>0?clamp(scrollY/ms,0,1):0;cam.pr+=(pT-cam.pr)*Math.min(1,dt*4.5);
  var side=clamp(W/1200,.3,1),tl,tt,tz,tx,ty;
  if(zoomed){tl=30.58;tt=30.62;tz=5.2;tx=.5;ty=.46}else{tl=31;tt=26.8;tz=samp(SZ,cam.pr);tx=.5+samp(SX,cam.pr)*side;ty=samp(SY,cam.pr)}
  var k=Math.min(1,dt*(zoomed?3:4));cam.lon+=(tl-cam.lon)*k;cam.lat+=(tt-cam.lat)*k;cam.z=Math.exp(Math.log(cam.z)+(Math.log(tz)-Math.log(cam.z))*k);cam.ox+=(tx-cam.ox)*k;cam.oy+=(ty-cam.oy)*k;
- draw();if(window.__mapLayer)window.__mapLayer(P,zoomed)}
+ draw();if(window.__mapLayer)window.__mapLayer(P,zoomed);
+ gap=Math.max(Math.abs(pT-cam.pr)>.002||Math.abs(tl-cam.lon)>.01||Math.abs(tz-cam.z)>.01?30:window.SGSLITE?160:60,Math.min(160,(performance.now()-c0)*4))}
 requestAnimationFrame(frame);
 var gz=document.getElementById('gz'),zo=document.getElementById('zo');var AE=[['Cairo','Cairo,Egypt','Cairo+Egypt'],['Alexandria','Alexandria,Egypt','Alexandria+Egypt']],aeLast=null;function openAe(i){aeLast=document.activeElement;document.getElementById('at').textContent=AE[i][0]+' from above';document.getElementById('af').src='https://www.google.com/maps?q='+AE[i][1]+'&t=k&z=12&output=embed';document.getElementById('ao').href='https://www.google.com/maps/search/?api=1&query='+AE[i][2];document.body.classList.add('aerial');setTimeout(function(){document.getElementById('ax').focus()},60)}function closeAe(){document.body.classList.remove('aerial');document.getElementById('af').src='about:blank';if(aeLast&&aeLast.focus)aeLast.focus()}document.getElementById('ax').addEventListener('click',closeAe);document.querySelectorAll('[data-city]').forEach(function(b){b.addEventListener('click',function(){openAe(+b.getAttribute('data-city'))})});
 function setZoom(on){zoomed=on;document.body.classList.toggle('zoomed',on);cv.style.pointerEvents=on?'auto':'none';gz.setAttribute('aria-pressed',on?'true':'false');gz.textContent=on?'Zoom out':'Zoom into Egypt';setTimeout(function(){(on?zo:gz).focus()},60)}

@@ -84,7 +84,7 @@ function sun() { var n = new Date(), hr = n.getUTCHours() + n.getUTCMinutes() / 
 function front() { var a = Math.max(-60, Math.min(60, V.lat + 14)) * D, o = (V.lon - 24) * D; return [Math.cos(a) * Math.cos(o), Math.cos(a) * Math.sin(o), Math.sin(a)] }
 var raf = 0, last = 0, seen = false, SU = sun(); setInterval(function () { SU = sun() }, 6e4);
 function frame(ms) {
-  raf = 0; if (!seen || document.hidden || !W) return; var t = ms / 1000, dt = Math.min(.05, t - last); last = t;
+  raf = 0; if (!seen || document.hidden || !W) return; if (!T && !drag && Math.abs(vx) <= .01 && ms - last * 1000 < (window.SGSLITE ? 120 : spin ? 30 : 60)) { go(); return } var t = ms / 1000, dt = Math.min(.05, t - last); last = t;
   if (T) { T.k = Math.min(1, T.k + dt / T.d); var e = T.k < .5 ? 4 * T.k * T.k * T.k : 1 - Math.pow(-2 * T.k + 2, 3) / 2; V.lon = T.a[0] + T.dl * e; V.lat = T.a[1] + (T.b[1] - T.a[1]) * e; V.z = Math.exp(Math.log(T.a[2]) + (Math.log(T.b[2]) - Math.log(T.a[2])) * e); if (T.k >= 1) T = null }
   else if (spin && !drag) V.lon -= dt * 9; else if (!drag && Math.abs(vx) > .01) { V.lon -= vx * dt * 60; vx *= .93 }
   mixv += ((real ? 1 : 0) - mixv) * Math.min(1, dt * 5); if (got > 1) ready += (1 - ready) * Math.min(1, dt * 4);

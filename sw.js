@@ -10,8 +10,14 @@ self.addEventListener("fetch", function (e) {
   var u = new URL(r.url), root = new URL("./", self.registration.scope);
   if (u.origin !== root.origin || u.pathname.indexOf(root.pathname) !== 0) return;
   if (r.mode === "navigate") {
-    e.respondWith(fetch(r).then(function (a) { if (a.ok) { var c = a.clone(); e.waitUntil(caches.open(STORE).then(function (s) { return s.put(u.origin + u.pathname, c); })); } return a; })
-      .catch(function () { return caches.match(u.origin + u.pathname).then(function (k) { return k || Response.error(); }); }));
+    /* a slow network gets the kept copy after 1.5 seconds; the new one is still saved for next time */
+    var web = fetch(r).then(function (a) { if (a.ok) { var c = a.clone(); e.waitUntil(caches.open(STORE).then(function (s) { return s.put(u.origin + u.pathname, c); })); } return a; });
+    var kept = function () { return caches.match(u.origin + u.pathname); };
+    e.waitUntil(web.catch(function () {}));
+    e.respondWith(new Promise(function (yes) {
+      setTimeout(function () { kept().then(function (k) { if (k) yes(k); }); }, 1500);
+      web.then(yes, function () { kept().then(function (k) { yes(k || Response.error()); }); });
+    }));
     return;
   }
   if (!/\.(js|css|woff2|webp|jpg|png|webmanifest)$/.test(u.pathname) || /\/sw\.js$/.test(u.pathname) || r.cache === "no-store" || r.cache === "reload") return;
