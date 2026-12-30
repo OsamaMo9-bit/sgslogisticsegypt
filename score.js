@@ -34,7 +34,7 @@ function string(c, kind, note) {
   var R = 22050, f = hz(note), len = Math.round(R * (kind === "piano" ? 3.2 : 2.6)), buf = c.createBuffer(1, len, R), d = buf.getChannelData(0), k, z, top = 0, real = f;
   if (kind === "guitar") {
     /* a string is a loop of noise that loses its brightness each time it travels round */
-    var N = Math.round(R / f - .5), ring = [], low = 0, keep = Math.pow(.001, 1 / (f * (f > 300 ? 2.2 : 3.4))); real = R / (N + .5);
+    var N = Math.round(R / f + .5), ring = [], low = 0, keep = Math.pow(.001, 1 / (f * (f > 300 ? 2.2 : 3.4))); real = R / (N - .5);
     for (k = 0; k < N; k++) { low += ((Math.random() * 2 - 1) - low) * .42; ring.push(low) }
     var at = Math.max(1, Math.round(N * .22)), was = ring.slice(); for (k = 0; k < N; k++) ring[k] = was[k] - .8 * was[(k + N - at) % N];
     for (k = 0, z = 0; k < len; k++) { var nx = (z + 1) % N, v = ring[z]; ring[z] = keep * .5 * (v + ring[nx]); d[k] = v; z = nx }
@@ -68,7 +68,7 @@ function build(c, out, p, lite) {
     bar: function (n, t) { notes(p, n).forEach(function (x) { var k = x[0], at = t + x[1], f = hz(x[2]), l = x[3], v = x[4];
       if (k === "pad") return voice("triangle", f, at, l * .3, l, .014 * v, 0, 1);
       var src = string(c, k, Math.round(x[2] / 3) * 3), o = c.createBufferSource(), g = c.createGain(), end = at + l; o.buffer = src.buf; o.playbackRate.value = f / src.f;
-      g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .13) * v, at + .002); g.gain.setValueAtTime((k === "piano" ? .15 : .13) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .25);
+      g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime((k === "piano" ? .15 : .34) * v, at + .002); g.gain.setValueAtTime((k === "piano" ? .15 : .34) * v, end - .02); g.gain.linearRampToValueAtTime(0, end + .25);
       o.connect(g); if (c.createStereoPanner) { var s = c.createStereoPanner(); s.pan.value = (x[2] - 60) / 60; g.connect(s); s.connect(bus) } else g.connect(bus); o.start(at); o.stop(end + .3) }) } };
 }
 var C = null, out = null, now = null, ducked = false, LOUD = 1.6, LOW = .62;
