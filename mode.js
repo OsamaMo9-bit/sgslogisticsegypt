@@ -114,6 +114,12 @@
   /* keep the site's own files on the device (sw.js), so the next visit opens at once */
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window)
     window.addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); }, 1500); });
+  /* once a visit, when the page is quiet: save the main pages too, so opening the next one does not wait for the network */
+  if ("serviceWorker" in navigator && window.top === window && !(navigator.connection && navigator.connection.saveData))
+    window.addEventListener("load", function () { setTimeout(function () {
+      try { if (sessionStorage.getItem("sgs-warm")) return; sessionStorage.setItem("sgs-warm", "1"); } catch (e) {}
+      navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage({ type: "sgs-warm" }); });
+    }, 3000); });
   /* fetch a page as soon as someone points at its link */
   var seen = {}, net = navigator.connection;
   function ahead(e) {

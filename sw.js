@@ -5,17 +5,34 @@ self.addEventListener("install", function () { self.skipWaiting(); });
    other files    : shown from the device, refreshed quietly for next time
    pages (.html)  : always the newest from the web; the kept copy is only for when there is no connection */
 var STORE = "sgs-files-1";
+/* save a page together with the scripts and styles it needs (three at a time), so the kept copy opens whole */
+function keep(key, res) {
+  return caches.open(STORE).then(function (s) {
+    var copy = res.clone();
+    return res.text().then(function (h) {
+      var need = [], m, x = /(?:src|href)="([\w./-]+\.(?:js|css)\?v=[\w.]+)"/g;
+      while ((m = x.exec(h))) need.push(new URL(m[1], key).href);
+      function next() { var f = need.shift(); return f ? s.match(f).then(function (hit) { return hit || fetch(f).then(function (a) { if (a.ok) return s.put(f, a); }); }).catch(function () {}).then(next) : null; }
+      return Promise.all([next(), next(), next()]);
+    }).then(function () { return s.put(key, copy); });
+  });
+}
+self.addEventListener("message", function (e) {
+  if (!e.data || e.data.type !== "sgs-warm") return;
+  var list = ["index.html", "portal.html", "map.html", "inductions.html", "app.html"];
+  e.waitUntil((function next() { var f = list.shift(); if (!f) return; var key = new URL(f, self.registration.scope).href; return fetch(key).then(function (a) { if (a.ok) return keep(key, a); }).catch(function () {}).then(next); })());
+});
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
   var u = new URL(r.url), root = new URL("./", self.registration.scope);
   if (u.origin !== root.origin || u.pathname.indexOf(root.pathname) !== 0) return;
   if (r.mode === "navigate") {
-    /* a slow network gets the kept copy after 1.5 seconds; the new one is still saved for next time */
-    var web = fetch(r).then(function (a) { if (a.ok) { var c = a.clone(); e.waitUntil(caches.open(STORE).then(function (s) { return s.put(u.origin + u.pathname, c); })); } return a; });
-    var kept = function () { return caches.match(u.origin + u.pathname); };
+    /* the newest page if it comes at once; otherwise the kept copy after 0.4 seconds, and the new one is saved for next time */
+    var key = u.origin + u.pathname.replace(/\/$/, "/index.html"), web = fetch(r).then(function (a) { if (a.ok) e.waitUntil(keep(key, a.clone())); return a; });
+    var kept = function () { return caches.open(STORE).then(function (s) { return s.match(key); }); };
     e.waitUntil(web.catch(function () {}));
     e.respondWith(new Promise(function (yes) {
-      setTimeout(function () { kept().then(function (k) { if (k) yes(k); }); }, 1500);
+      setTimeout(function () { kept().then(function (k) { if (k) yes(k); }); }, 400);
       web.then(yes, function () { kept().then(function (k) { yes(k || Response.error()); }); });
     }));
     return;

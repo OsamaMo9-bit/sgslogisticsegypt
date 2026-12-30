@@ -256,7 +256,7 @@ nav button.on svg{animation:ico .7s cubic-bezier(.34,1.56,.64,1)}
 @media (prefers-reduced-motion:reduce){.mc::before,.mc h2 i,.mn,.ml li{animation:none!important;opacity:1;transform:none}}
 </style><link rel="stylesheet" href="fonts.css?v=2" media="print" onload="this.media='all'"><link rel="stylesheet" href="theme.css?v=2">
 <script src="tabfx.js?v=4"></script>
-<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=6"></script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=7"></script>
 <link rel="stylesheet" href="ios.css?v=4">
 </head>
 <body>
@@ -323,8 +323,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-p]")
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mo.hidden)close()});
 })();
 </script>
-<style>@keyframes pgin{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}body{animation:pgin .25s cubic-bezier(.22,.7,.2,1) backwards}body.pgout{opacity:0;transform:scale(.98);filter:blur(6px);transition:opacity .3s,transform .3s,filter .3s}@media (prefers-reduced-motion:reduce){body{animation:none}body.pgout{transition:none}}</style>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|javascript:)/i.test(h))return;e.preventDefault();document.body.classList.add('pgout');setTimeout(function(){location.href=a.href},90)});addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('pgout')});</script>
 <script src="bg.js?v=3" defer></script>
 <script src="routelink.js?v=1"></script>
 <script src="globe.js?v=5" defer></script><script src="maptabs.js?v=1" defer></script><script src="places.js?v=4" defer></script>
