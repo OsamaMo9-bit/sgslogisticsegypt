@@ -5,7 +5,7 @@ var row=document.querySelector(".logos-row");if(!row)return;
 /* img: set a file in img/ when the picture exists; until then the card shows a drawn skyline */
 var O=[
  {n:"Cairo TAW",c:"Cairo",img:"img/office-cairo-3.webp",alt:"A white van with the Sutherland logo on the road in front of the Giza pyramids, AI image",w:1},
- {n:"Alexandria Matajer",c:"Alexandria",img:"https://nplrkrpovsiflkqnvejr.supabase.co/storage/v1/object/public/site/van-matajer.webp",alt:"A white Toyota HiAce with the Sutherland logo by a modern office building, edited AI image",cr:"Van: Ominae, CC BY-SA 4.0, edited",h:"https://commons.wikimedia.org/wiki/File:Toyota_HiAce_GL_Grandia_Tourer_side_view.jpg"},
+ {n:"Alexandria Matajer",c:"Alexandria",img:"img/office-matajer-3.webp",alt:"A white van with the Sutherland logo on an Alexandria street by a modern mall, AI image",w:1},
  {n:"Alexandria Post Office",c:"Alexandria",img:"img/office-post-3.webp",alt:"A white van with the Sutherland logo on the Alexandria seafront by Stanley Bridge, AI image",w:1}
 ];
 /* Illustrated cinematic scenes, lit like the Cairo photo: low sun, haze, grain, a white staff van in every frame */
