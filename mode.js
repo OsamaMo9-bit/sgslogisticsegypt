@@ -114,6 +114,19 @@
   /* keep the site's own files on the device (sw.js), so the next visit opens at once */
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window)
     window.addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); }, 1500); });
+  /* a newer page arrived after the kept copy opened: refresh at once if nobody has touched the page yet, otherwise offer a small button */
+  if ("serviceWorker" in navigator && window.top === window) {
+    var used = false, told = false;
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (n) { window.addEventListener(n, function () { used = true; }, { passive: true, capture: true }); });
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (!e.data || e.data.type !== "sgs-new" || told) return; told = true;
+      if (!used) { location.reload(); return; }
+      var b = document.createElement("button"); b.type = "button"; b.id = "sgs-new"; b.textContent = "New version. Refresh";
+      b.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap";
+      b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+  }
   /* once a visit, when the page is quiet: save the main pages too, so opening the next one does not wait for the network */
   if ("serviceWorker" in navigator && window.top === window && !(navigator.connection && navigator.connection.saveData))
     window.addEventListener("load", function () { setTimeout(function () {

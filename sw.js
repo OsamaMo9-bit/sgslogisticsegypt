@@ -3,7 +3,7 @@ self.addEventListener("install", function () { self.skipWaiting(); });
 /* speed: the site's own files are kept on the device.
    name.js?v=N    : kept until N changes (so always raise N when a file changes)
    other files    : shown from the device, refreshed quietly for next time
-   pages (.html)  : always the newest from the web; the kept copy is only for when there is no connection */
+   pages (.html)  : the newest from the web; on a slow network the kept copy opens first and refreshes itself when a newer one arrives */
 var STORE = "sgs-files-1";
 /* save a page together with the scripts and styles it needs (three at a time), so the kept copy opens whole */
 function keep(key, res) {
@@ -20,21 +20,37 @@ function keep(key, res) {
 self.addEventListener("message", function (e) {
   if (!e.data || e.data.type !== "sgs-warm") return;
   var list = ["index.html", "portal.html", "map.html", "inductions.html", "app.html"];
-  e.waitUntil((function next() { var f = list.shift(); if (!f) return; var key = new URL(f, self.registration.scope).href; return fetch(key).then(function (a) { if (a.ok) return keep(key, a); }).catch(function () {}).then(next); })());
+  e.waitUntil((function next() { var f = list.shift(); if (!f) return; var key = new URL(f, self.registration.scope).href; return fetch(key, { cache: "no-cache" }).then(function (a) { if (a.ok) return keep(key, a); }).catch(function () {}).then(next); })());
 });
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
   var u = new URL(r.url), root = new URL("./", self.registration.scope);
   if (u.origin !== root.origin || u.pathname.indexOf(root.pathname) !== 0) return;
   if (r.mode === "navigate") {
-    /* the newest page if it comes at once; otherwise the kept copy after 0.4 seconds, and the new one is saved for next time */
-    var key = u.origin + u.pathname.replace(/\/$/, "/index.html"), web = fetch(r).then(function (a) { if (a.ok) e.waitUntil(keep(key, a.clone())); return a; });
+    /* the newest page if it comes at once; otherwise the kept copy after 0.4 seconds.
+       "no-cache": always ask the web if the page changed, never trust the browser's own 10-minute copy.
+       if the kept copy was shown and the web has a newer page, tell the page so it can refresh itself */
+    var key = u.origin + u.pathname.replace(/\/$/, "/index.html"), shown = null;
+    var web = fetch(new Request(r.url, { cache: "no-cache", credentials: "same-origin" })).then(function (a) {
+      /* a redirected answer cannot be used for opening a page: let the browser follow it itself */
+      return a.redirected ? fetch(r) : a;
+    });
     var kept = function () { return caches.open(STORE).then(function (s) { return s.match(key); }); };
-    e.waitUntil(web.catch(function () {}));
-    e.respondWith(new Promise(function (yes) {
-      setTimeout(function () { kept().then(function (k) { if (k) yes(k); }); }, 400);
-      web.then(yes, function () { kept().then(function (k) { yes(k || Response.error()); }); });
-    }));
+    var answer = new Promise(function (yes) {
+      setTimeout(function () { kept().then(function (k) { if (k && shown === null) { shown = k.clone(); yes(k); } }); }, 400);
+      web.then(function (a) { if (shown === null) { shown = false; yes(a.clone()); } }, function () { kept().then(function (k) { if (shown === null) { shown = false; yes(k || Response.error()); } }); });
+    });
+    e.waitUntil(Promise.all([web, answer]).then(function (x) {
+      var a = x[0]; if (!a.ok) return;
+      var fresh = a.clone();
+      return keep(key, a.clone()).then(function () {
+        if (!shown) return;
+        return Promise.all([shown.text(), fresh.text()]).then(function (t) {
+          if (t[0] !== t[1]) return self.clients.get(e.resultingClientId).then(function (c) { if (c) c.postMessage({ type: "sgs-new" }); });
+        });
+      });
+    }).catch(function () {}));
+    e.respondWith(answer);
     return;
   }
   if (!/\.(js|css|woff2|webp|jpg|png|webmanifest)$/.test(u.pathname) || /\/sw\.js$/.test(u.pathname) || r.cache === "no-store" || r.cache === "reload") return;
