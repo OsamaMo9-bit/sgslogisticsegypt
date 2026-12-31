@@ -4,17 +4,32 @@ self.addEventListener("install", function () { self.skipWaiting(); });
    name.js?v=N    : kept until N changes (so always raise N when a file changes)
    other files    : shown from the device, refreshed quietly for next time
    pages (.html)  : the newest from the web; on a slow network the kept copy opens first and refreshes itself when a newer one arrives */
-var STORE = "sgs-files-1";
+var STORE = "sgs-files-2";
+/* GitHub hands out copies up to 10 minutes old and ignores ?v=N, so just after a publish the new number can bring the OLD file.
+   every file of one publish carries the same date: a file older than its page is out of date, so it is never kept */
+var newest = 0;
+function date(a) { return Date.parse(a.headers.get("last-modified") || "") || 0; }
+function known() {
+  if (newest) return Promise.resolve(newest);
+  return caches.open(STORE).then(function (s) { return s.match(new URL("index.html", self.registration.scope).href); }).then(function (k) { newest = Math.max(newest, k ? date(k) : 0); return newest; });
+}
+function old(a, page) { var d = date(a); return !!(d && page && d < page - 60000); }
 /* save a page together with the scripts and styles it needs (three at a time), so the kept copy opens whole */
 function keep(key, res) {
+  var page = date(res), whole = true; newest = Math.max(newest, page);
   return caches.open(STORE).then(function (s) {
     var copy = res.clone();
     return res.text().then(function (h) {
       var need = [], m, x = /(?:src|href)="([\w./-]+\.(?:js|css)\?v=[\w.]+)"/g;
       while ((m = x.exec(h))) need.push(new URL(m[1], key).href);
-      function next() { var f = need.shift(); return f ? s.match(f).then(function (hit) { return hit || fetch(f).then(function (a) { if (a.ok) return s.put(f, a); }); }).catch(function () {}).then(next) : null; }
+      function next() {
+        var f = need.shift(); if (!f) return null;
+        return s.match(f).then(function (hit) {
+          return hit || fetch(f, { cache: "no-cache" }).then(function (a) { if (a.ok && !old(a, page)) return s.put(f, a); whole = false; });
+        }).catch(function () { whole = false; }).then(next);
+      }
       return Promise.all([next(), next(), next()]);
-    }).then(function () { return s.put(key, copy); });
+    }).then(function () { return whole ? s.put(key, copy).then(function () { return true; }) : false; });
   });
 }
 self.addEventListener("message", function (e) {
@@ -43,8 +58,8 @@ self.addEventListener("fetch", function (e) {
     e.waitUntil(Promise.all([web, answer]).then(function (x) {
       var a = x[0]; if (!a.ok) return;
       var fresh = a.clone();
-      return keep(key, a.clone()).then(function () {
-        if (!shown) return;
+      return keep(key, a.clone()).then(function (whole) {
+        if (!shown || !whole) return;
         return Promise.all([shown.text(), fresh.text()]).then(function (t) {
           if (t[0] !== t[1]) return self.clients.get(e.resultingClientId).then(function (c) { if (c) c.postMessage({ type: "sgs-new" }); });
         });
@@ -59,7 +74,7 @@ self.addEventListener("fetch", function (e) {
     return s.match(r).then(function (hit) {
       if (hit && fixed) return hit;
       var web = fetch(r).then(function (a) {
-        if (a.ok && a.type === "basic") { var c = a.clone(); e.waitUntil(s.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var x = new URL(k.url); return x.pathname === u.pathname && x.search !== u.search; }).map(function (k) { return s.delete(k); })); }).then(function () { return s.put(r, c); })); }
+        if (a.ok && a.type === "basic") { var c = a.clone(); e.waitUntil(known().then(function (page) { if (fixed && old(c, page)) return; return s.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var x = new URL(k.url); return x.pathname === u.pathname && x.search !== u.search; }).map(function (k) { return s.delete(k); })); }).then(function () { return s.put(r, c); }); })); }
         return a;
       });
       if (hit) { e.waitUntil(web.catch(function () {})); return hit; }
@@ -67,7 +82,21 @@ self.addEventListener("fetch", function (e) {
     });
   }));
 });
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+/* throw away copies kept by an earlier version of this file, then show the true files: Home reopens itself, other pages offer a refresh */
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    var gone = ks.filter(function (k) { return /^sgs-files-/.test(k) && k !== STORE; });
+    return Promise.all(gone.map(function (k) { return caches.delete(k); })).then(function () { return self.clients.claim(); }).then(function () {
+      if (!gone.length) return;
+      return self.clients.matchAll({ type: "window" }).then(function (list) {
+        list.forEach(function (c) {
+          if (/\/(index\.html)?$/.test(new URL(c.url).pathname) && "navigate" in c) c.navigate(c.url).catch(function () {});
+          else c.postMessage({ type: "sgs-new" });
+        });
+      });
+    });
+  }));
+});
 self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : "" }; }
