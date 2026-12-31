@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Getting the latest version · SGS Logistics Egypt</title>
+<style>html{background:#0B0D2C;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}h1{font-size:22px;margin:0}p{margin:0;color:#C9CBE6}a{color:#8ED1FC}@media(prefers-color-scheme:light){html{background:#F3F4FD;color:#14163A}p{color:#4A4D73}a{color:#0B5CAD}}</style></head>
+<body><h1>Getting the latest version</h1><p id="m">This takes a few seconds.</p><noscript><p><a href="index.html">Open the site</a></p></noscript>
+<script>
+/* removes every saved copy of this site's files on this device (not sign-in or settings), then opens Home from the web */
+(async function(){
+  var here=new URL("./",location.href).href,go=function(){location.replace("index.html")};
+  setTimeout(go,12000);
+  try{
+    if(window.caches){var ks=await caches.keys();await Promise.all(ks.filter(function(k){return /^sgs-files-/.test(k)}).map(function(k){return caches.delete(k)}))}
+    if(navigator.serviceWorker){var r=await navigator.serviceWorker.getRegistration(here);if(r)await r.update().catch(function(){})}
+    var get=function(u){return fetch(u,{cache:"reload"})};
+    var t=await (await get("index.html")).text();await get("./");
+    var f=[],m,x=/(?:src|href)="([\w.\/-]+\.(?:js|css)\?v=[\w.]+)"/g;while((m=x.exec(t)))f.push(m[1]);
+    await Promise.all(f.map(function(u){return get(u).catch(function(){})}));
+  }catch(e){}
+  go();
+})();
+</script></body></html>

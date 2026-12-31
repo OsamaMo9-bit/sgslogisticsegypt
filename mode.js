@@ -114,17 +114,33 @@
   /* keep the site's own files on the device (sw.js), so the next visit opens at once */
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window)
     window.addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); }, 1500); });
+  var used = false, told = false, born = Date.parse(document.lastModified) || 0;
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (n) { window.addEventListener(n, function () { used = true; }, { passive: true, capture: true }); });
+  function newer(now) {
+    if (told) return; told = true;
+    if (now) { location.reload(); return; }
+    var b = document.createElement("button"); b.type = "button"; b.id = "sgs-new"; b.textContent = "New version. Refresh";
+    b.style.cssText = "position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap";
+    b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+  }
+  /* ask the web for the page's date: soon after opening, and when a tab left open is looked at again (at most every 5 minutes) */
+  var asked = 0;
+  function check() {
+    if (told || document.hidden || !born || Date.now() - asked < 300000) return; asked = Date.now();
+    fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (a) {
+      var d = a.ok ? Date.parse(a.headers.get("last-modified") || "") : 0; if (!d || d < born + 60000) return;
+      /* one try by itself for each new version, so it can never go round in circles */
+      var again = false; try { again = sessionStorage.getItem("sgs-try") === String(d); sessionStorage.setItem("sgs-try", String(d)); } catch (e) { again = true; }
+      if (!again) newer(!used);
+    }).catch(function () {});
+  }
+  if (window.top === window && /^http/.test(location.protocol)) {
+    window.addEventListener("load", function () { setTimeout(check, 4000); });
+    document.addEventListener("visibilitychange", check);
+  }
   /* a newer page arrived after the kept copy opened: refresh at once if nobody has touched the page yet, otherwise offer a small button */
   if ("serviceWorker" in navigator && window.top === window) {
-    var used = false, told = false;
-    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (n) { window.addEventListener(n, function () { used = true; }, { passive: true, capture: true }); });
-    navigator.serviceWorker.addEventListener("message", function (e) {
-      if (!e.data || e.data.type !== "sgs-new" || told) return; told = true;
-      if (!used) { location.reload(); return; }
-      var b = document.createElement("button"); b.type = "button"; b.id = "sgs-new"; b.textContent = "New version. Refresh";
-      b.style.cssText = "position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap";
-      b.onclick = function () { location.reload(); }; document.body.appendChild(b);
-    });
+    navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.type === "sgs-new") newer(!used); });
     if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
   }
   /* once a visit, when the page is quiet: save the main pages too, so opening the next one does not wait for the network */
