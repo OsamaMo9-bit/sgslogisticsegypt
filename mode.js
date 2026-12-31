@@ -122,7 +122,7 @@
       if (!e.data || e.data.type !== "sgs-new" || told) return; told = true;
       if (!used) { location.reload(); return; }
       var b = document.createElement("button"); b.type = "button"; b.id = "sgs-new"; b.textContent = "New version. Refresh";
-      b.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap";
+      b.style.cssText = "position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;padding:11px 18px;border:0;border-radius:999px;background:#D6206E;color:#fff;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap";
       b.onclick = function () { location.reload(); }; document.body.appendChild(b);
     });
     if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
