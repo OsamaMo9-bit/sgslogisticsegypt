@@ -18,7 +18,8 @@ function old(a, page) { var d = date(a); return !!(d && page && d < page - 60000
 function keep(key, res) {
   var page = date(res), whole = true; newest = Math.max(newest, page);
   return caches.open(STORE).then(function (s) {
-    var copy = res.clone();
+    /* some hosts shorten page addresses (portal.html opens as /portal): keep a plain copy, because a redirected one cannot open a page */
+    var copy = res.clone(); if (res.redirected) copy = new Response(copy.body, { status: res.status, headers: res.headers });
     return res.text().then(function (h) {
       var need = [], m, x = /(?:src|href)="([\w./-]+\.(?:js|css)\?v=[\w.]+)"/g;
       while ((m = x.exec(h))) need.push(new URL(m[1], key).href);
@@ -124,7 +125,7 @@ self.addEventListener("notificationclick", function (e) {
   var act = (e.notification.data && e.notification.data.act) || "";
   var url = new URL((e.notification.data && e.notification.data.url) || "portal.html", self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
-    for (var i = 0; i < list.length; i++) { if (list[i].url.indexOf(self.registration.scope) === 0 && "focus" in list[i]) { if (act && /portal\.html/.test(list[i].url)) { list[i].postMessage({ type: "sgs-open", act: act }); return list[i].focus(); } list[i].navigate(url); return list[i].focus(); } }
+    for (var i = 0; i < list.length; i++) { if (list[i].url.indexOf(self.registration.scope) === 0 && "focus" in list[i]) { if (act && /\/portal(\.html)?([?#]|$)/.test(list[i].url)) { list[i].postMessage({ type: "sgs-open", act: act }); return list[i].focus(); } list[i].navigate(url); return list[i].focus(); } }
     return self.clients.openWindow(url);
   }));
 });
