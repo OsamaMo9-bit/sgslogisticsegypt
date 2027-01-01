@@ -9,7 +9,7 @@
    - Alexandria Matajer: Osama confirmed (2026-12-19) it is the Smouha office, "51 & 61 Fawzy Moaz St"
      (sutherlandglobal.com/locations); pin from Google Maps' Sutherland listing there.
    Routes: map.html has no office field per route, so routes are grouped by city
-   (Cairo: 19 FY27 routes; Alexandria: 7 sample routes). Keep ids in step with RC / RA in map.html.
+   (Cairo: 19 FY27 routes; Alexandria: 25 routes, A1 to A25). Keep ids in step with RC / RA in map.html.
    Needs the hook in index.html's map loop: window.__mapLayer(P, zoomed). */
 (function(){
 "use strict";
@@ -19,7 +19,7 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 
 var ROUTES={
  cai:[["1","Shorouk – Rehab – 1st Settlement","D6206E"],["1-1","Madinaty","8ED1FC"],["2","5th & 3rd Settlement","F0A35E"],["3","Obour – 10th of Ramadan","B9A2F0"],["4","Masr El Gedida – Gesr El Suez","6FD3A8"],["5-1","Maadi","F2D16B"],["5-2","Helwan – 15th of May","FF8FB8"],["6-1","Haram","7FB2FF"],["6-2","Omraneya","D6206E"],["6-3","Faisal","8ED1FC"],["7","October & Hadayek El Ahram","F0A35E"],["8","Sheikh Zayed","B9A2F0"],["9","Shubra – Wust El Balad","6FD3A8"],["10","Mohandessin","F2D16B"],["11","Nasr City","FF8FB8"],["12","Mokattam","7FB2FF"],["13","El Qawmeya – Ring Road","D6206E"],["14","Old Cairo – El Manial","8ED1FC"],["15","Shubra El Kheima","F0A35E"]],
- alx:[["A1","Agami – Hannoville","D6206E"],["A2","Mex – Wardian – Gomrok","8ED1FC"],["A3","Raml Station – Shatby – Sporting","F0A35E"],["A4","Smouha – Sidi Gaber","B9A2F0"],["A5","Moharam Bek – Karmouz","6FD3A8"],["A6","Sidi Bishr – Miami – Asafra","F2D16B"],["A7","Mandara – Montaza – Abu Qir","FF8FB8"]]
+ alx:[["A1","El Geish Road (Corniche)","D6206E"],["A2","Tosson Road","8ED1FC"],["A3","El Eisawy","F0A35E"],["A4","Gamal Abdel Nasser St 1","B9A2F0"],["A5","Gamal Abdel Nasser St 2","6FD3A8"],["A6","Sidi Bishr Qebli","F2D16B"],["A7","El Asafra Qebli","FF8FB8"],["A8","Abu Qir St 1","7FB2FF"],["A9","Abu Qir St 2","D6206E"],["A10","Mostafa Kamel St","8ED1FC"],["A11","Scott Road","F0A35E"],["A12","El Seyouf","B9A2F0"],["A13","Mohsen","6FD3A8"],["A14","Tram line 2","F2D16B"],["A15","Tram line 1","FF8FB8"],["A16","Bab Sharq","7FB2FF"],["A17","El Attarin","D6206E"],["A18","Bahary","8ED1FC"],["A19","Agami – El Bitash","F0A35E"],["A20","Agami – El Hanoville","B9A2F0"],["A21","Agami – Kilo 21","6FD3A8"],["A22","El Wardian","F2D16B"],["A23","Karmouz","FF8FB8"],["A24","El Hadara El Gedida","7FB2FF"],["A25","Moharam Bek","D6206E"]]
 };
 var BR=[
  {id:"taw",n:"Cairo TAW",c:"cai",city:"Cairo",lat:30.0179293,lon:31.4196399,exact:true,
@@ -126,7 +126,7 @@ var last=null,openId=null,chev='<svg viewBox="0 0 24 24" aria-hidden="true"><pat
 function body(b){var r=ROUTES[b.c],h='<span class="tg'+(b.exact?"":" ap")+'">'+(b.exact?b.city:"Approximate location · "+b.city)+'</span>'+
  '<p class="ad">'+esc(b.addr)+'</p><div class="acts"><a class="ab p" href="'+b.maps+'" target="_blank" rel="noopener">Directions</a>'+
  (document.querySelector('[data-city="'+b.ae+'"]')?'<button class="ab" type="button" data-ae="'+b.ae+'">'+b.city+' from above</button>':"")+'</div>'+
- '<h3>Choose a route</h3><p class="nt">'+(b.c==="cai"?"Cairo FY27 routes. Pick one to see its pickup points in the Map app.":"Sample routes for now: the real Alexandria routes are coming soon. Both Alexandria offices share this list until each route names its office.")+'</p>'+
+ '<h3>Choose a route</h3><p class="nt">'+(b.c==="cai"?"Cairo FY27 routes. Pick one to see its pickup points in the Map app.":"Alexandria routes, A1 to A25. Pick one to see its pickup area in the Map app. Both Alexandria offices share this list.")+'</p>'+
  '<ul>'+r.map(function(x){return'<li><a href="map.html#route='+b.c+":"+encodeURIComponent(x[0])+'&from='+b.id+'"><span class="cd" style="color:#'+x[2]+';background:#'+x[2]+'"></span><b>#'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'+chev+'</a></li>'}).join("")+'</ul>'+
  '<p class="src">'+(b.exact?"Address from Sutherland's Egypt locations page.":"This office isn't listed publicly under this name yet, so the pin shows the city.")+'</p>';return h}
 function open(id,from,ev){var b=BR.filter(function(x){return x.id===id})[0];if(!b)return;
