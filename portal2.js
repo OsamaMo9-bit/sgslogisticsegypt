@@ -1,4 +1,4 @@
-/* SGS Logistics Egypt portal extras: guide, feedback, map, contact */
+/* SGS Logistics Gate portal extras: guide, feedback, map, contact */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -107,7 +107,7 @@ var ld=$("#tL .lead");if(ld)ld.textContent="Open each lesson, then take the ten 
 var q=$("#tQ");if(q)q.textContent="Start your quiz";
 $$("#gC button").forEach(function(b){b.onclick=function(){SUB(b.dataset.s)}});
 var fs=$("#fqS");fs.oninput=function(){var t=fs.value.trim().toLowerCase(),n=0;$$("#fqL details").forEach(function(d){var ok=!t||d.textContent.toLowerCase().indexOf(t)>-1;d.style.display=ok?"":"none";if(ok)n++;if(t&&ok)d.open=true;if(!t)d.open=false});$("#fqN").hidden=n>0};
-if(lib){var h3=$("h3",lib);if(h3){h3.textContent="How to start";var lead=$(".lead",lib);if(lead)lead.textContent="Scan, install, sign in. Tap a code to open the download.";(lead||h3).insertAdjacentHTML("afterend",scene("start")+'<div class="qrs">'+qc("ios","iPhone","SMT Employee on the App Store","Open the App Store")+qc("and","Android","SMT Employee on Google Play","Open Google Play")+qc("site","This portal","SGS Logistics Egypt","Open the portal")+"</div>")}}
+if(lib){var h3=$("h3",lib);if(h3){h3.textContent="How to start";var lead=$(".lead",lib);if(lead)lead.textContent="Scan, install, sign in. Tap a code to open the download.";(lead||h3).insertAdjacentHTML("afterend",scene("start")+'<div class="qrs">'+qc("ios","iPhone","SMT Employee on the App Store","Open the App Store")+qc("and","Android","SMT Employee on Google Play","Open Google Play")+qc("site","This portal","SGS Logistics Gate","Open the portal")+"</div>")}}
 }
 
 /* Feedback tickets and refund */

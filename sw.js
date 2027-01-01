@@ -1,4 +1,4 @@
-/* SGS Logistics Egypt: shows pickup/drop reminders and team alerts on the phone, with sound */
+/* SGS Logistics Gate: shows pickup/drop reminders and team alerts on the phone, with sound */
 self.addEventListener("install", function () { self.skipWaiting(); });
 /* speed: the site's own files are kept on the device.
    name.js?v=N    : kept until N changes (so always raise N when a file changes)
@@ -101,7 +101,7 @@ self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : "" }; }
   var tag = d.tag || "", reminder = /^(pick|drop):/.test(tag);
-  var title = d.title || "SGS Logistics Egypt";
+  var title = d.title || "SGS Logistics Gate";
   e.waitUntil(Promise.all([
     /* system notification: sound on (the phone's notification sound), strong vibration,
        pickup and drop reminders stay on screen until tapped */

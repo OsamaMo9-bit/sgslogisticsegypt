@@ -1,4 +1,4 @@
-/* SGS Logistics Egypt admin: Logistics team room, and employee details beside each employee chat */
+/* SGS Logistics Gate admin: Logistics team room, and employee details beside each employee chat */
 (function(){
 "use strict";
 if(typeof api!=="function"||typeof tab!=="function")return;
@@ -221,7 +221,7 @@ var nt=q("#t-not");
 if(nt){var ab=document.createElement("div");ab.innerHTML='<h2 style="margin-top:30px">Alert all phones</h2><p style="color:var(--soft)">Sends a notification right now to every employee who turned on alerts. <span id="apN"></span></p><textarea id="apT" maxlength="200" placeholder="For example: Heavy rain today. Cabs may be 15 minutes late."></textarea><div class="r"><button class="b" id="apS" type="button">Send to all phones</button></div><div class="msg" id="apM"></div>';
   nt.appendChild(ab);
   q("#apS").onclick=function(){var t=q("#apT").value.trim(),b=this;if(!t)return say(q("#apM"),"Write the alert first.");if(!confirm("Send this alert to every phone now?"))return;b.disabled=true;
-    api("pushSend",{id:"all",title:"SGS Logistics Egypt",body:t}).then(function(r){b.disabled=false;q("#apT").value="";say(q("#apM"),"Sent to "+r.phones+" phone(s).",true)},function(x){b.disabled=false;say(q("#apM"),x.message)})};
+    api("pushSend",{id:"all",title:"SGS Logistics Gate",body:t}).then(function(r){b.disabled=false;q("#apT").value="";say(q("#apM"),"Sent to "+r.phones+" phone(s).",true)},function(x){b.disabled=false;say(q("#apM"),x.message)})};
   var oT2=window.tab;window.tab=function(t){oT2(t);if(t==="not"&&cr)api("pushStats",{}).then(function(r){q("#apN").textContent=r.people+" employee(s) have alerts on."}).catch(function(){})};
 }
 var oLT=window.loadThread;

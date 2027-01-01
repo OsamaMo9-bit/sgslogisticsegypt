@@ -1,6 +1,6 @@
 {
-  "name": "SGS Logistics Egypt",
-  "short_name": "SGS Logistics Egypt",
+  "name": "SGS Logistics Gate",
+  "short_name": "SGS Logistics Gate",
   "description": "Sutherland Egypt employee transport: your week, pickup alerts, guide and help.",
   "start_url": "portal.html",
   "scope": "./",

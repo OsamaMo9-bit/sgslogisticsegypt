@@ -1,4 +1,4 @@
-/* SGS Logistics Egypt: sign-in that looks and works like an app, for the portal (#v-auth) and the admin page (#in).
+/* SGS Logistics Gate: sign-in that looks and works like an app, for the portal (#v-auth) and the admin page (#in).
    Only the look changes: the forms, their checks and the sign-in itself stay as they were. */
 (function () {
 "use strict";
@@ -11,7 +11,7 @@ var css = document.createElement("style"); css.textContent = [
 ".si .fg{margin:14px 0 0;text-align:center;font-size:15px;line-height:1.5;color:var(--soft)}.si .fg a{color:#8ED1FC;font-weight:600}html[data-theme=light] .si .fg a{color:#0B5A91}.si .dv{margin-top:26px}.si .dv p{text-align:center}"
 ].join("\n"); document.head.appendChild(css);
 var h = document.createElement("div"); h.className = "si-h"; h.innerHTML = '<img src="app-mask-192.png?v=1" alt="" width="88" height="88">'; box.insertBefore(h, box.firstChild);
-if (!ADMIN) { document.querySelector("#aH").textContent = "SGS Logistics Egypt"; document.querySelector("#aP").textContent = "Sign in with your employee ID or mobile number and your PIN." }
+if (!ADMIN) { document.querySelector("#aH").textContent = "SGS Logistics Gate"; document.querySelector("#aP").textContent = "Sign in with your employee ID or mobile number and your PIN." }
 var wrap = document.createElement("span"), eye = document.createElement("button"); wrap.className = "pw"; pin.parentNode.insertBefore(wrap, pin); wrap.append(pin, eye); eye.type = "button";
 function draw() { var on = pin.type === "text"; eye.setAttribute("aria-label", on ? "Hide the PIN" : "Show the PIN"); eye.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' + (on ? '<path d="M4 4l16 16"/>' : "") + "</svg>" } draw();
 eye.onclick = function (e) { e.preventDefault(); pin.type = pin.type === "text" ? "password" : "text"; draw(); pin.focus() };
