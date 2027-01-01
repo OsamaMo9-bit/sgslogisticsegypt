@@ -126,7 +126,7 @@ var last=null,openId=null,chev='<svg viewBox="0 0 24 24" aria-hidden="true"><pat
 function body(b){var r=ROUTES[b.c],h='<span class="tg'+(b.exact?"":" ap")+'">'+(b.exact?b.city:"Approximate location · "+b.city)+'</span>'+
  '<p class="ad">'+esc(b.addr)+'</p><div class="acts"><a class="ab p" href="'+b.maps+'" target="_blank" rel="noopener">Directions</a>'+
  (document.querySelector('[data-city="'+b.ae+'"]')?'<button class="ab" type="button" data-ae="'+b.ae+'">'+b.city+' from above</button>':"")+'</div>'+
- '<h3>Choose a route</h3><p class="nt">'+(b.c==="cai"?"Cairo FY27 routes. Pick one to see its pickup points in the Map app.":"Alexandria routes, A1 to A25. Pick one to see its pickup area in the Map app. Both Alexandria offices share this list.")+'</p>'+
+ '<h3>Choose a route</h3><p class="nt">'+(b.c==="cai"?"Cairo FY27 routes. Pick one to see its pickup points in the Map app.":"Alexandria routes, A1 to A25. Pick one to see its pickup and drop-off area in the Map app. Both Alexandria offices share this list.")+'</p>'+
  '<ul>'+r.map(function(x){return'<li><a href="map.html#route='+b.c+":"+encodeURIComponent(x[0])+'&from='+b.id+'"><span class="cd" style="color:#'+x[2]+';background:#'+x[2]+'"></span><b>#'+esc(x[0])+'</b><span>'+esc(x[1])+'</span>'+chev+'</a></li>'}).join("")+'</ul>'+
  '<p class="src">'+(b.exact?"Address from Sutherland's Egypt locations page.":"This office isn't listed publicly under this name yet, so the pin shows the city.")+'</p>';return h}
 function open(id,from,ev){var b=BR.filter(function(x){return x.id===id})[0];if(!b)return;
