@@ -25,13 +25,13 @@ card.innerHTML='<span class="ic" aria-hidden="true">'+PH+'</span><div class="tx"
 lead.parentNode.insertBefore(card,lead.nextSibling);
 
 function who(){return{id:(window.me&&me.id)||(window.cr&&cr.login)||"employee",name:(window.me&&me.name)||"Employee"}}
-function answer(code){V.open({room:code,title:"Logistics team",me:who(),waitText:"Connecting you to the Logistics team…"})}
+function answer(code){V.open({room:code,title:"Logistics Sutherland",me:who(),waitText:"Connecting you to Logistics Sutherland…"})}
 q("#pcGo").onclick=function(){
   if(!window.cr)return;if(V.active()){V.show();return}
   var b=this,code=V.code();b.disabled=true;
   api("supportSend",[{login:cr.login,pin:cr.pin,text:V.text("I'd like to talk on a voice call.",code),img:"",after:window.last||0}]).then(function(){
     b.disabled=false;
-    V.open({room:code,title:"Logistics team",me:who(),waitText:"Calling the Logistics team… They see your call in their chat. If nobody joins in a few minutes, message us here or call 01000094944."});
+    V.open({room:code,title:"Logistics Sutherland",me:who(),waitText:"Calling Logistics Sutherland… They see your call in their chat. If nobody joins in a few minutes, message us here or call 01000094944."});
     if(typeof loadChat==="function")setTimeout(loadChat,400);
   }).catch(function(x){b.disabled=false;var m=q("#cM");if(m){m.textContent=x.message;m.className="msg"}});
 };
@@ -53,7 +53,7 @@ function check(){
       if((!primed&&Date.now()-new Date(m.at).getTime()>2*60e3)||m.by===me.id||V.active()===c)return;
       if(Date.now()-new Date(m.at).getTime()>10*60e3)return;
       if(V.active())V.busy(c,me.name);
-      V.incoming({onNo:function(){V.busy(c,me.name)},title:"Logistics team is calling",sub:(m.name?m.name+" · ":"")+"internet call",from:m.name||"Logistics",onYes:function(){answer(c)}});
+      V.incoming({onNo:function(){V.busy(c,me.name)},title:"Logistics Sutherland",kind:"Incoming call",sub:(m.name?m.name+", ":"")+"internet call",from:m.name||"Logistics",onYes:function(){answer(c)}});
     });
     primed=true;
   }).catch(noop);
