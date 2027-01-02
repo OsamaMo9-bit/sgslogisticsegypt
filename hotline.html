@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="96x96" href="tab.png?v=3"><link rel="icon" type="image/svg+xml" sizes="any" href="tab.svg?v=3">
+<meta name="theme-color" content="#16143F">
+<link rel="manifest" href="hotline.webmanifest?v=1"><link rel="apple-touch-icon" href="app-mask-192.png?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGS Hotline">
+<title>Hotline · SGS Logistics Gate</title>
+<script>try{if(localStorage.getItem("sgs-theme")==="light")document.documentElement.className="day"}catch(e){}</script>
+<link rel="stylesheet" href="mode.css?v=3"><script src="mode.js?v=9"></script>
+<style>
+:root{--bg:#0F0E2D;--card:#1B1948;--ink:#F7F6FB;--soft:#C9C6E6;--line:#4A4588;--sky:#8ED1FC;--mag:#D6206E;--bad:#FF9C94}
+.day{--bg:#F2F2F7;--card:#fff;--ink:#1C1C1E;--soft:#5C5C61;--line:#8E8E96;--sky:#0066CC;--bad:#B3150E}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:460px;min-height:100vh;min-height:100dvh;margin:auto;padding:max(16px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+a{color:var(--sky)}.bk{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+.lg{display:block;margin:14px 0 0;border-radius:15px}h1{margin:16px 0 0;font-size:clamp(34px,9vw,42px);line-height:1.08;letter-spacing:-.03em}
+.num{margin:8px 0 0;font-size:20px;color:var(--soft);font-variant-numeric:tabular-nums}
+label{display:block;margin:16px 0 0;font-weight:600;font-size:15px}
+input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 22px;border:0;border-radius:999px;background:#157A33;color:#fff;font-family:inherit;font-size:18px;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.b:active,.key:active{transform:scale(.97)}.b:disabled,.key:disabled{opacity:.55;cursor:default}
+.b.g{background:rgba(142,209,252,.16);color:var(--ink)}.day .b.g{background:#E0E3EE}.b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts{display:grid;gap:12px;margin-top:24px}.hint{margin:6px 0 0;color:var(--soft);font-size:15px}
+#msg{margin:16px 0 0;min-height:24px}#msg.bad{color:var(--bad)}
+.say{margin:20px 0 0;font-size:21px;line-height:1.45;text-wrap:pretty}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.key{min-height:148px;padding:16px 8px;border:0;border-radius:36px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.key b{display:block;font-size:58px;line-height:1;font-weight:500;letter-spacing:-.03em}.key span{display:block;margin-top:10px;font-size:18px;font-weight:600}
+.ins{margin-top:auto;padding-top:32px}.ins summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}.ins ul{margin:0;padding-left:20px;color:var(--soft)}.ins li{margin:8px 0}.ins b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.b,.key{transition:none}}
+</style></head><body><main>
+<a class="bk" href="portal.html">Back to the portal</a>
+<section id="s1">
+<img class="lg" src="app-mask-192.png?v=1" alt="Sutherland" width="60" height="60">
+<h1>Transport hotline</h1><p class="num"><bdi dir="ltr">01000094944</bdi></p>
+<form id="f" novalidate>
+<label>Your name<input id="n" autocomplete="name" maxlength="60" required></label>
+<label>Your mobile number<input id="p" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
+<p class="hint">The team sees these when you call. They stay on this device for next time.</p>
+<div class="acts"><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>Free internet call</button>
+<a class="b g" href="tel:01000094944">Call with my SIM</a></div>
+</form></section>
+<section id="s2" hidden>
+<h1 id="h2" tabindex="-1" style="outline:0">Choose your city</h1><p class="say" id="say"></p>
+<div class="keys"><button type="button" class="key" data-d="1"><b>1</b><span id="k1"></span></button><button type="button" class="key" data-d="2"><b>2</b><span id="k2"></span></button></div>
+<div class="acts"><button type="button" class="b g" id="no">Go back</button></div></section>
+<p id="msg" role="status"></p>
+<div class="ins" id="ins"><button type="button" class="b g" id="go" hidden>Install this app</button>
+<details><summary>Put the hotline on any device</summary><ul><li><b>iPhone or iPad:</b> open this page in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open it in Chrome, tap the three dots, then Add to Home screen.</li><li><b>Windows or Mac:</b> open it in Edge or Chrome, and click the install icon in the address bar.</li></ul></details></div>
+</main>
+<script src="voicecall.js?v=4"></script>
+<script>
+(function(){
+"use strict";
+var U="https://nplrkrpovsiflkqnvejr.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wbHJrcnBvdnNpZmxrcW52ZWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDEyNzcsImV4cCI6MjExMzAxNzI3N30.Uz0tKbhLEdiCm86At-zrqxoZi5WfAadRZWTUlce-vtg";
+function $(i){return document.getElementById(i)}
+function api(fn,p,keep){return fetch(U+"/rest/v1/rpc/sgs_hot_app",{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,p:p||{}})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet. Use Call with my SIM.")})}
+function say(t,bad){$("msg").textContent=t||"";$("msg").className=bad?"bad":""}
+var M=null,cur=null,busy=false;
+try{$("n").value=localStorage.getItem("sgs-hot-n")||"";$("p").value=localStorage.getItem("sgs-hot-p")||""}catch(e){}
+function digits(t){return t.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^0-9+]/g,"").replace(/^(\+|00)?20(?=1)/,"0")}
+/* the same welcome words as the phone menu, read by the device */
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?"ar-EG":"en-US";speechSynthesis.speak(u)}catch(e){}}
+function quiet(){try{speechSynthesis.cancel()}catch(e){}}
+function home(){quiet();$("s2").hidden=true;$("s1").hidden=$("ins").hidden=false}
+function keys(off){document.querySelectorAll(".key").forEach(function(b){b.disabled=off});busy=off}
+$("f").onsubmit=function(e){e.preventDefault();
+  var n=$("n").value.trim(),p=digits($("p").value),b=this.querySelector("button");
+  if(n.length<2){say("Write your name.",true);$("n").focus();return}
+  if(!/^01[0125]\d{8}$/.test(p)){say("Write your mobile number, 11 digits.",true);$("p").focus();return}
+  try{localStorage.setItem("sgs-hot-n",n);localStorage.setItem("sgs-hot-p",p)}catch(x){}
+  say("Opening the menu…");b.disabled=true;
+  api("menu").then(function(m){M=m;M.n=n;M.p=p;M.live=m.open&&m.ready;
+    var t=!m.open?m.off:!m.ready?"Nobody is free right now. Choose your city and the team will call you back.":m.say;
+    $("h2").textContent=M.live?"Choose your city":"Ask for a call back";$("say").textContent=t;$("k1").textContent=m.k1;$("k2").textContent=m.k2;
+    say("");$("s1").hidden=$("ins").hidden=true;$("s2").hidden=false;keys(false);$("h2").focus();speak(t)
+  }).catch(function(x){say(x.message,true)}).then(function(){b.disabled=false})};
+$("no").onclick=function(){say("");home()};
+function pick(d){if(busy||$("s2").hidden||cur)return;keys(true);quiet();var o={name:M.n,phone:M.p,digit:d};
+  if(!M.live){say("Sending…");api("back",o).then(function(){home();say("Saved. The team will call you back on "+M.p+".")}).catch(function(x){keys(false);say(x.message,true)});return}
+  say("Allow the microphone, so the team can hear you.");
+  /* ask for the microphone first, so the team never gets a silent call */
+  (navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:true}):Promise.reject(new Error("x"))).then(function(s){s.getTracks().forEach(function(t){t.stop()});return api("call",o)},function(){throw new Error("The microphone is blocked. Allow it for this site in your settings, or go back and call with your SIM.")}).then(function(r){say("");start(r)}).catch(function(x){keys(false);say(x.message,true)})}
+document.querySelector(".keys").onclick=function(e){var b=e.target.closest(".key");if(b)pick(b.dataset.d)};
+addEventListener("keydown",function(e){if((e.key==="1"||e.key==="2")&&!/INPUT/.test(e.target.tagName))pick(e.key)});
+function start(r){var c={t:r.token,at:Date.now(),st:"ringing",iv:0};cur=c;
+  function done(t){if(cur!==c)return;cur=null;clearInterval(c.iv);home();say(t)}
+  function end(){return api("end",{token:c.t},true).catch(function(){})}
+  c.end=end;
+  c.v=SGSCall.open({room:r.room,title:"Hotline, "+r.city,me:{id:"caller",name:M.n},waitText:"Ringing the "+r.city+" team…",onLeave:function(){end();done(c.st==="talking"?"Call ended.":"You ended the call. The team can see it and may call you back.")}});
+  c.iv=setInterval(function(){
+    if(c.st==="ringing"&&Date.now()-c.at>60000){c.v.leave(true);end();done("Nobody answered. Your number is saved, and the team will call you back.");return}
+    api("state",{token:c.t}).then(function(s){if(cur!==c)return;if(s.status==="talking"&&c.st==="ringing"){c.st="talking"}
+      if(s.status==="done"||s.status==="missed"){c.v.leave(true);done(s.status==="done"?"Call ended.":"Nobody answered. Your number is saved, and the team will call you back.")}}).catch(function(){})},3000)}
+addEventListener("pagehide",function(){quiet();if(cur)cur.end()});
+/* install */
+var ev=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;$("go").hidden=false});
+addEventListener("appinstalled",function(){$("go").hidden=true});
+$("go").onclick=function(){if(ev){ev.prompt();ev=null;this.hidden=true}};
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)$("ins").classList.add("in"),$("ins").querySelector("details").hidden=true;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body></html>
