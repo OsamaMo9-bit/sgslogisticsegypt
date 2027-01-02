@@ -52,25 +52,27 @@ function beep(seq,type){if(!snd)return;wake();if(!AC)return;seq.forEach(function
 var SN={chat:function(){beep([[880,0,.16],[1175,.18,.16],[1568,.36,.3],[880,.9,.16],[1175,1.08,.16],[1568,1.26,.3]])},soft:function(){beep([[988,0,.14],[1319,.14,.2]])},trip:function(){beep([[659,0,.2],[880,.22,.34]])},sos:function(){beep([[620,0,.5,1080],[1080,.5,.5,620],[620,1,.5,1080]],"triangle")}};
 
 /* ================= tabs ================= */
-var app=q("#app"),tb=q("#tb"),AREA={rep:["rep","ppl"],auto:["auto"],ref:["ref"],chat:["chat"],tix:["tix"],not:["not"],room:["room"],meet:["meet"]};
+var app=q("#app"),tb=q("#tb"),AREA={rep:["rep","ppl"],auto:["auto"],ref:["ref"],chat:["chat"],tix:["tix"],not:["not"],room:["room"],meet:["meet"],hot:["hot"]};
 function can(a){return!!window.me&&(!me.access||me.level==="owner"||me.access.indexOf(a)>-1)}
 function canTab(t){return!AREA[t]||AREA[t].some(can)}
 function addTab(k,label,icon){var b=document.createElement("button");b.dataset.t=k;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+label;b.onclick=function(){tab(k)};tb.appendChild(b);return b}
 addTab("meet","Meet","M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15h6");
 addTab("tix","Tickets","M4 7h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM14 7v12").insertAdjacentHTML("beforeend",'<span class="cnt hide" id="txN"></span>');
 addTab("task","Tasks","M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2").insertAdjacentHTML("beforeend",'<span class="cnt hide" id="tkN"></span>');
+addTab("hot","Hotline Cloud","M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1zM19 20c0 1-2 2-5 2").insertAdjacentHTML("beforeend",'<span class="cnt hide" id="hcN"></span>');
+var hs=document.createElement("div");hs.id="t-hot";hs.className="hide";app.appendChild(hs);
 var pb=q('[data-t="ppl"]',tb);if(pb)pb.remove();
-["rep","chat","room","task","tix","meet","ref","not","auto","set"].forEach(function(k){var b=q('[data-t="'+k+'"]',tb);if(b)tb.appendChild(b)});
+["rep","hot","chat","room","task","tix","meet","ref","not","auto","set"].forEach(function(k){var b=q('[data-t="'+k+'"]',tb);if(b)tb.appendChild(b)});
 var tx=document.createElement("div");tx.id="t-tix";tx.className="hide";
 tx.innerHTML='<h2>Tickets</h2><p style="color:var(--soft);margin-top:6px">Feedback employees send from the portal. They get a chat message when you change a ticket.</p><div class="sg3" id="txS"></div><div class="msg" id="txE" role="status"></div><div id="txL"></div>';
 app.appendChild(tx);
-var MINE={meet:"t-meet",tix:"t-tix",task:"t-task"},prev=window.tab,now="";
+var MINE={meet:"t-meet",tix:"t-tix",task:"t-task",hot:"t-hot"},prev=window.tab,now="";
 window.tab=function(t){
   if(!canTab(t))t=first();now=t;
-  ["t-meet","t-tix","t-task"].forEach(function(i){var e=q("#"+i);if(e)e.classList.toggle("hide",MINE[t]!==i)});
+  ["t-meet","t-tix","t-task","t-hot"].forEach(function(i){var e=q("#"+i);if(e)e.classList.toggle("hide",MINE[t]!==i)});
   if(MINE[t]){prev("__none");qa('#app > div[id^="t-"]').forEach(function(e){if(e.id!==MINE[t])e.classList.add("hide")})}else prev(t);
   qa("#tb button").forEach(function(b){var on=b.dataset.t===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  if(t==="meet"&&window.SGSMeet)SGSMeet();if(t==="task"&&window.SGSTasks)SGSTasks();if(t==="tix")loadTix();if(t==="rep")view(VW);if(t==="set")loadSet();
+  if(t==="meet"&&window.SGSMeet)SGSMeet();if(t==="task"&&window.SGSTasks)SGSTasks();if(t==="hot"&&window.SGSHot)SGSHot();if(t==="tix")loadTix();if(t==="rep")view(VW);if(t==="set")loadSet();
 };
 function paintTabs(){qa("#tb button").forEach(function(b){b.classList.toggle("hide",!canTab(b.dataset.t))})}
 function first(){var b=qa("#tb button").filter(function(x){return canTab(x.dataset.t)})[0];return b?b.dataset.t:"set"}
@@ -158,9 +160,9 @@ q("#txL").onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)ret
 setInterval(function(){if(now==="tix"&&!document.hidden&&!q("#txL").contains(document.activeElement))loadTix()},20000);
 
 /* ================= Settings ================= */
-var NAMES={rep:"Reports overview",ppl:"Employee data: sign-ins, pickups, trips",ref:"Refunds",chat:"Employee chat and calls",tix:"Tickets",not:"Notices and alerts to everyone",auto:"Automations",room:"Team room",meet:"Meet",task:"Give tasks to others"};
+var NAMES={rep:"Reports overview",ppl:"Employee data: sign-ins, pickups, trips",ref:"Refunds",chat:"Employee chat and calls",tix:"Tickets",not:"Notices and alerts to everyone",auto:"Automations",room:"Team room",meet:"Meet",task:"Give tasks to others",hot:"Hotline Cloud: phone calls to 01000094944"};
 /* ready-made levels; each one is only a set of areas, so the owner can still fine-tune */
-var LV={man:["Manager",Object.keys(NAMES)],sup:["Supervisor",["rep","ppl","chat","tix","not","room","meet","task"]],age:["Agent",["chat","tix","room","meet"]],vie:["Viewer",["rep"]]};
+var LV={man:["Manager",Object.keys(NAMES)],sup:["Supervisor",["rep","ppl","chat","tix","not","room","meet","task","hot"]],age:["Agent",["chat","tix","room","meet"]],vie:["Viewer",["rep"]]};
 function lvOf(a){if(a.level==="owner")return"own";var s=(a.access||LV.man[1]).slice().sort().join();return Object.keys(LV).filter(function(k){return LV[k][1].slice().sort().join()===s})[0]||"cus"}
 function lvName(a){var k=lvOf(a);return k==="own"?"Owner":LV[k]?LV[k][0]:"Custom"}
 window.SGSLv={of:lvOf,name:lvName,areas:function(k){return LV[k][1].slice()}};
