@@ -105,7 +105,7 @@ button{font:inherit;cursor:pointer}
 <section id="app" class="hide">
 <div class="tabs" id="tb"><button data-t="ref" class="on">Refunds</button><button data-t="chat">Chat</button><button data-t="ppl">People</button><button data-t="not">Notice</button></div>
 
-<div id="t-ref"><h2>Refund requests</h2><div class="r"><select id="rf" style="max-width:180px"><option>Pending</option><option>Approved</option><option>Paid</option><option>Rejected</option><option value="">All</option></select></div><div id="rl"></div></div>
+<div id="t-ref"><h2>Refund requests</h2><div class="r"><select id="rf" aria-label="Show refunds" style="max-width:180px"><option>Pending</option><option>Approved</option><option>Paid</option><option>Rejected</option><option value="">All</option></select></div><div id="rl"></div></div>
 
 <div id="t-chat" class="hide"><h2>Employee chat</h2><div class="g2"><div id="cl"></div><div id="cv" class="hide"><div class="c"><b id="ct"></b><div class="chat" id="cm"></div><div class="r"><input id="cx" placeholder="Reply"><button class="b" id="cs">Send</button></div><div class="msg" id="cE"></div></div></div></div></div>
 
@@ -171,17 +171,18 @@ b.disabled=true;say(m,"");
 fetch(U+"/rest/v1/rpc/sgs_admin_setpin",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_login:cr.login,p_pin:o,p_new:n})}).then(function(x){return x.json().then(function(j){if(!x.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})}).then(function(j){b.disabled=false;if(j&&j.status==="ok"){cr.pin=n;$("#sf").reset();say(m,"Your PIN is changed. Use the new PIN next time you sign in.",true)}else say(m,(j&&j.error)||"The current PIN is not correct.")},function(x){b.disabled=false;say(m,x.message||"No connection. Try again.")})}})();
 </script>
 <script src="signs.js?v=4"></script>
-<script src="voicecall.js?v=9"></script>
+<script src="voicecall.js?v=10"></script>
 <script src="fastmap.js?v=3"></script>
 <script src="team.js?v=10"></script>
 <script src="admin2.js?v=6"></script>
 <script src="teamcall.js?v=4"></script>
 <script src="adminplus.js?v=2"></script>
 <script src="admin3.js?v=5"></script>
-<script src="hotline.js?v=7"></script>
+<script src="hotline.js?v=8"></script>
 <script src="photo.js?v=2"></script>
 <script src="room.js?v=1"></script>
 <script src="control.js?v=3"></script>
+<script src="iconic.js?v=1"></script>
 <script src="signin.js?v=7" defer></script>
 <script src="voices.js?v=1"></script>
 <script src="indadmin.js?v=1"></script>
