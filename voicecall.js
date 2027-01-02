@@ -132,6 +132,14 @@ var CSS=[
 ".vc-card .tx{flex:1;min-width:0}.vc-card .tx b{display:block;font-size:15px;color:inherit!important;margin:0!important}.vc-card .tx span{display:block;font-size:12px;opacity:.8}",
 ".vc-card .jn{flex:none;border:0;border-radius:999px;padding:9px 16px;font:700 14px -apple-system,BlinkMacSystemFont,Inter,sans-serif;background:#1FD14B;color:#05290F;cursor:pointer}",
 ".vc-card .jn:disabled{background:rgba(255,255,255,.2);color:inherit;cursor:default}",
+".vc-ft{background:linear-gradient(#3D4470,#1B1D3A 52%,#0C0D1C)}.vc-ft .vc-fx,.vc-ft .vc-grain{display:none}.vc-ft .vc-hd,.vc-ft .vc-st,.vc-ft .vc-ctl,.vc-ft #vcSnd{z-index:3}",
+".vc-ft .vc-hd{display:block;text-align:center;padding:max(22px,env(safe-area-inset-top)) 72px 0}.vc-ft .vc-hd small{justify-content:center;color:#D5D8EE;letter-spacing:0}.vc-ft .vc-hd h2{margin-top:8px;font-size:30px;font-weight:600;overflow-wrap:anywhere}.vc-ft .vc-tm{display:none;font-size:17px;color:#E6E8F6}.vc-ft.live .vc-tm{display:block}.vc-ft .vc-st{text-align:center;margin-top:6px;font-size:17px;color:#E6E8F6}.vc-ft .vc-st.bad{color:#FFB3BF}",
+".vc-ft .vc-min{position:absolute;left:16px;top:max(18px,env(safe-area-inset-top));width:44px;height:44px}.vc-ft.route .vc-min{display:none}",
+".vc-ft .vc-bt:focus-visible{outline:0!important}.vc-ft .vc-ctl{margin-top:auto;flex-wrap:nowrap;gap:clamp(10px,4vw,22px);padding-top:22px}.vc-ft .vc-bt{min-width:0;width:72px;font-size:13px}.vc-ft .vc-bt i{width:68px;height:68px;background:rgba(255,255,255,.2)}.vc-ft .vc-bt i svg{width:26px;height:26px}.vc-ft .vc-bt[aria-pressed=true] i{background:#fff;color:#111}.vc-ft .vc-bt.end i{background:#FF3B30}@media(max-width:360px){.vc-ft .vc-bt{width:62px;font-size:12px}.vc-ft .vc-bt i{width:58px;height:58px}}",
+".vc-ft.duo .vc-g{position:absolute;inset:0;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;place-items:center;place-content:center;overflow:hidden}.vc-ft.duo .vc-t{align-self:center}.vc-ft.duo .vc-t>b,.vc-ft.duo .vc-t>span,.vc-ft.duo .vc-t.me:not(.cam){display:none}.vc-ft.duo .vc-t .vc-a{width:168px;height:168px;font-size:60px;font-weight:500;background:linear-gradient(#A9B2CC,#7C86A6);box-shadow:none}.vc-ft.duo .vc-t.wait .vc-a{opacity:1;filter:none}.vc-ft .vc-a svg.ag{width:76px;height:76px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}@media(max-height:560px){.vc-ft.duo .vc-t .vc-a{width:96px;height:96px;font-size:36px}.vc-ft .vc-a svg.ag{width:44px;height:44px}}",
+".vc-ft.duo .vc-g .vc-t.cam,.vc-ft.duo .vc-g .vc-t.cam .vc-a{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;border-radius:0}.vc-ft.duo .vc-g .vc-t.cam{animation:none}.vc-ft.duo .vc-g .vc-t.cam .vc-a::before{display:none}.vc-ft.duo .vc-g .vc-t.cam .vc-a::after{inset:0;border:0;border-radius:0;transform:none;opacity:1;z-index:1;background:linear-gradient(rgba(0,0,0,.55),transparent 26%,transparent 68%,rgba(0,0,0,.6))}",
+".vc-ft.duo:not(.alone) .vc-g .vc-t.me.cam{inset:auto 16px calc(150px + env(safe-area-inset-bottom)) auto;width:108px;height:156px;z-index:2}.vc-ft.duo:not(.alone) .vc-g .vc-t.me.cam .vc-a{border-radius:20px;box-shadow:0 14px 34px -12px rgba(0,0,0,.8)}.vc-ft.duo:not(.alone) .vc-g .vc-t.me.cam .vc-a::after{display:none}.vc-ft.alone .vc-t.me.cam~.vc-t{display:none}",
+".vc-in{border-radius:30px;background:rgba(28,28,34,.94);border-color:rgba(255,255,255,.12)}.vc-in .av{background:linear-gradient(#A9B2CC,#7C86A6);animation:none}.vc-in .tx b{font-size:17px}.vc-in button{width:48px;height:48px}",
 "@media (max-width:520px){.vc-a{width:88px;height:88px;font-size:28px}.vc-g{grid-template-columns:repeat(2,1fr);gap:22px 10px}.vc-g.solo{grid-template-columns:1fr}.vc-bt i{width:58px;height:58px}}",
 "@media (prefers-reduced-motion:reduce){.vc-fx i,.vc-ring,.vc-hd small b,.vc-pill .d,.vc-in .av{animation:none}.vc-o,.vc-pill,.vc-in,.vc-t{transition:none;animation:none}}"
 ].join("\n");
@@ -171,7 +179,7 @@ function open(o){
   c.key=c.me.id.replace(/[^a-zA-Z0-9_-]/g,"")+"-"+rid(6);
   C=c;
   /* screen */
-  var ov=document.createElement("div");ov.className="vc-o";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",c.title+" voice call");
+  var ov=document.createElement("div");ov.className="vc-o vc-ft duo alone"+(o.route?" route":"");c.route=o.route||null;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label",c.title+" voice call");
   ov.innerHTML='<div class="vc-fx" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="vc-grain" aria-hidden="true"></div>'+
    '<div class="vc-hd"><div><small><b class="w" id="vcDot"></b><span id="vcKind">Internet call · encrypted</span></small><h2>'+esc(c.title)+'</h2><div class="vc-tm" id="vcTm">Connecting…</div></div>'+
    '<button class="vc-min" id="vcMin" type="button" aria-label="Minimise the call and keep talking">'+svg(I.min)+"</button></div>"+
@@ -323,6 +331,9 @@ function paint(){
   var html=list.map(function(p){
     var sub=p.me?(p.muted?"You · muted":"You"):p.st==="connected"?(p.muted?"Muted":""):p.st==="failed"?"Can't connect":"Connecting…";
     return'<div class="vc-t'+(p.me?" me":"")+(p.muted?" mu":"")+(!p.me&&p.st!=="connected"?" wait":"")+'" data-k="'+esc(p.key)+'"><div class="vc-a">'+(list.length===1?'<span class="vc-ring"></span><span class="vc-ring"></span>':"")+esc(ini(p.name))+"<em>"+svg(I.micOff)+"</em></div><b>"+esc(p.name)+"</b>"+(sub?"<span>"+esc(sub)+"</span>":"")+"</div>"}).join("");
+  /* nobody else yet: show who is being called */
+  c.ov.classList.toggle("duo",list.length<3);c.ov.classList.toggle("alone",list.length===1);
+  if(list.length===1)html+='<div class="vc-t wait" data-k="stop"><div class="vc-a"><span class="vc-ring"></span><span class="vc-ring"></span>'+(c.route&&c.route.team?'<svg class="ag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14a2 2 0 012-2h1v7H6a2 2 0 01-2-2zM20 14a2 2 0 00-2-2h-1v7h1a2 2 0 002-2zM18 19a3 3 0 01-3 3h-3"/></svg>':esc(ini(c.title)))+"</div></div>";
   /* keep tiles that did not change, so the pop-in plays only for new people */
   var keep={};[].forEach.call(g.children,function(n){keep[n.dataset.k]=n});
   var tmp=document.createElement("div");tmp.innerHTML=html;
@@ -346,7 +357,7 @@ function loop(){
     var key=id===c.me.id?c.key:id;if(id===c.me.id&&c.muted)a.lv=0;
     var t=c.ov.querySelector('.vc-t[data-k="'+key+'"]');if(t){t.querySelector(".vc-a").style.setProperty("--lv",a.lv.toFixed(3));t.classList.toggle("talk",a.lv>.08)}});
 }
-function tick(){var c=C;if(!c||c.ended)return;var t=c.t0?fmt(Date.now()-c.t0):c.roster.length?"Connecting…":"Waiting";c.q("vcTm").textContent=t;c.q("vcPt").textContent=c.t0?t+" · tap to return":"Tap to return";c.timers.push(setTimeout(tick,1000))}
+function tick(){var c=C;if(!c||c.ended)return;var t=c.t0?fmt(Date.now()-c.t0):c.roster.length?"Connecting…":"Waiting";c.q("vcTm").textContent=t;c.ov.classList.toggle("live",!!c.t0);c.q("vcPt").textContent=c.t0?t+" · tap to return":"Tap to return";c.timers.push(setTimeout(tick,1000))}
 
 function leave(c,silent){
   if(c.ended)return;c.ended=true;clearInterval(c.ringT);if(!silent)play("end");

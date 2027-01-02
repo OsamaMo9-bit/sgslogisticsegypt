@@ -12,7 +12,7 @@ if(lb){gG.insertBefore(lb,gG.firstChild);if(typeof SUB==="function"&&!/#faq/.tes
 var css=document.createElement("style");css.textContent=[
 "#v-help .mh{display:flex;align-items:center;gap:12px;margin:18px 0 4px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06)}",
 "#v-help .mh i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#8ED1FC,#2C7BE5);color:#fff;font:700 16px/1 system-ui;font-style:normal}",
-"#v-help .mh b{display:block;font-size:16px}#v-help .mh span{font-size:13px;color:var(--soft)}",
+"#v-help .mh{position:relative;flex-direction:column;gap:4px;text-align:center;padding:16px 64px 12px;border-radius:26px}#v-help .mh i{width:60px;height:60px;font-size:22px;font-weight:500;background:linear-gradient(#A9B2CC,#7C86A6)}#v-help .mh a{position:absolute;right:14px;top:16px;margin:0;width:44px!important;height:44px!important;background:#157A33!important}#v-help .mh b{display:block;font-size:16px}#v-help .mh span{font-size:13px;color:var(--soft)}",
 "#v-help .mh a{margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1FD14B;color:#fff}",
 "#v-help .mh a svg{width:20px;height:20px;fill:#fff}",
 "#cH{gap:3px;margin-top:14px;padding:6px 2px;font:16px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}",
@@ -31,13 +31,13 @@ var css=document.createElement("style");css.textContent=[
 "#v-help .comp{align-items:center;background:rgba(255,255,255,.06);border-radius:26px;padding:5px;gap:6px}",
 "#v-help .comp textarea{background:transparent;border:1.5px solid rgba(255,255,255,.18);min-height:40px;height:40px;padding:9px 14px;border-radius:20px;font-size:16px;overflow:hidden}",
 "#v-help .comp .ic{width:38px;height:38px;font-size:18px;background:rgba(255,255,255,.14)}",
-"#v-help .comp .ic.p{background:#0A84FF}"
+"#v-help .comp .ic.p{background:#0A6CD6;color:#fff!important}"
 ].join("\n");document.head.appendChild(css);
 
 var hp=q("#hpC"),cH=q("#cH"),comp=q("#v-help .comp"),cT=q("#cT");
 if(hp&&cH&&comp&&cT){
   var head=document.createElement("div");head.className="mh";
-  head.innerHTML='<i aria-hidden="true">LT</i><div><b>Logistics team</b><span>Egypt transport · replies here</span></div><a href="tel:01000094944" aria-label="Call the hotline 01000094944"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg></a>';
+  head.innerHTML='<i aria-hidden="true">LT</i><div><b>Logistics team</b><span>Egypt transport, replies here</span></div><a href="tel:01000094944" aria-label="Call the hotline 01000094944"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg></a>';
   hp.insertBefore(head,cH);
   var opts=[["My cab is late","My cab has not arrived yet."],["Cab can't find me","The cab can't find me at my pickup point."],["I'm at my pickup point","I'm at my pickup point now."],["Cancel my trip","Please cancel my trip today."],["Change my pickup point","I need to change my pickup point."],["Share my location",null]];
   var qo=document.createElement("div");qo.className="qo";qo.setAttribute("aria-label","Quick messages");

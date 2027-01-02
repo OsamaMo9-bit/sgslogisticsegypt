@@ -28,11 +28,11 @@ input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;bor
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .key{min-height:148px;padding:16px 8px;border:0;border-radius:36px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .key b{display:block;font-size:58px;line-height:1;font-weight:500;letter-spacing:-.03em}.key span{display:block;margin-top:10px;font-size:18px;font-weight:600}
-.ins{margin-top:auto;padding-top:32px}.ins summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}.ins ul{margin:0;padding-left:20px;color:var(--soft)}.ins li{margin:8px 0}.ins b{color:var(--ink)}
+.in .bk,.in .ins,.in .sgs-mode{display:none!important}.in main{min-height:0;padding-top:20px}.ins{margin-top:auto;padding-top:32px}.ins summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}.ins ul{margin:0;padding-left:20px;color:var(--soft)}.ins li{margin:8px 0}.ins b{color:var(--ink)}
 :focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.b,.key{transition:none}}
 </style></head><body><main>
-<a class="bk" href="portal.html">Back to the portal</a>
+<a class="bk" id="bk" href="portal.html">Back to the portal</a>
 <section id="s1">
 <img class="lg" src="app-mask-192.png?v=1" alt="Sutherland" width="60" height="60">
 <h1>Transport hotline</h1><p class="num"><bdi dir="ltr">01000094944</bdi></p>
@@ -41,7 +41,8 @@ input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;bor
 <label>Your mobile number<input id="p" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label>
 <p class="hint">The team sees these when you call. They stay on this device for next time.</p>
 <div class="acts"><button class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>Free internet call</button>
-<a class="b g" href="tel:01000094944">Call with my SIM</a></div>
+<a class="b g" target="_top" href="tel:01000094944">Call with my SIM</a>
+<a class="b g" target="_top" href="portal.html#help">Message the team</a></div>
 </form></section>
 <section id="s2" hidden>
 <h1 id="h2" tabindex="-1" style="outline:0">Choose your city</h1><p class="say" id="say"></p>
@@ -49,9 +50,9 @@ input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;bor
 <div class="acts"><button type="button" class="b g" id="no">Go back</button></div></section>
 <p id="msg" role="status"></p>
 <div class="ins" id="ins"><button type="button" class="b g" id="go" hidden>Install this app</button>
-<details><summary>Put the hotline on any device</summary><ul><li><b>iPhone or iPad:</b> open this page in Safari, tap Share, then Add to Home Screen.</li><li><b>Android:</b> open it in Chrome, tap the three dots, then Add to Home screen.</li><li><b>Windows or Mac:</b> open it in Edge or Chrome, and click the install icon in the address bar.</li></ul></details></div>
+<details><summary>Put the hotline on any device</summary><ul><li><b>iPhone or iPad:</b> open this page in Safari, tap Share, then Add to Home Screen.</li><li><b>iPhone, with a profile:</b> <a href="sgs-hotline.mobileconfig">download the profile</a>, then open Settings, tap Profile Downloaded, then Install. It only adds this icon. The iPhone may warn that it is not signed. A work iPhone may block it.</li><li><b>Android:</b> open it in Chrome, tap the three dots, then Add to Home screen.</li><li><b>Windows or Mac:</b> open it in Edge or Chrome, and click the install icon in the address bar.</li></ul></details></div>
 </main>
-<script src="voicecall.js?v=4"></script>
+<script src="voicecall.js?v=5"></script>
 <script>
 (function(){
 "use strict";
@@ -59,7 +60,9 @@ var U="https://nplrkrpovsiflkqnvejr.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6
 function $(i){return document.getElementById(i)}
 function api(fn,p,keep){return fetch(U+"/rest/v1/rpc/sgs_hot_app",{method:"POST",keepalive:!!keep,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({fn:fn,p:p||{}})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||"Something went wrong. Try again.");return j})},function(){throw new Error("No internet. Use Call with my SIM.")})}
 function say(t,bad){$("msg").textContent=t||"";$("msg").className=bad?"bad":""}
-var M=null,cur=null,busy=false;
+var M=null,cur=null,busy=false,IN=window.top!==window&&/[?&]in=1/.test(location.search);if(IN)document.documentElement.classList.add("in");
+function up(x){if(IN)parent.postMessage({sgsHot:x},location.origin)}
+addEventListener("keydown",function(e){if(IN&&e.key==="Escape"){e.stopImmediatePropagation();up("close")}},true);
 try{$("n").value=localStorage.getItem("sgs-hot-n")||"";$("p").value=localStorage.getItem("sgs-hot-p")||""}catch(e){}
 function digits(t){return t.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[^0-9+]/g,"").replace(/^(\+|00)?20(?=1)/,"0")}
 /* the same welcome words as the phone menu, read by the device */
@@ -87,10 +90,11 @@ function pick(d){if(busy||$("s2").hidden||cur)return;keys(true);quiet();var o={n
 document.querySelector(".keys").onclick=function(e){var b=e.target.closest(".key");if(b)pick(b.dataset.d)};
 addEventListener("keydown",function(e){if((e.key==="1"||e.key==="2")&&!/INPUT/.test(e.target.tagName))pick(e.key)});
 function start(r){var c={t:r.token,at:Date.now(),st:"ringing",iv:0};cur=c;
-  function done(t){if(cur!==c)return;cur=null;clearInterval(c.iv);home();say(t)}
+  up("call");
+  function done(t){if(cur!==c)return;cur=null;up("end");clearInterval(c.iv);home();say(t)}
   function end(){return api("end",{token:c.t},true).catch(function(){})}
   c.end=end;
-  c.v=SGSCall.open({room:r.room,title:"Hotline, "+r.city,me:{id:"caller",name:M.n},waitText:"Ringing the "+r.city+" team…",onLeave:function(){end();done(c.st==="talking"?"Call ended.":"You ended the call. The team can see it and may call you back.")}});
+  c.v=SGSCall.open({room:r.room,title:r.city+" team",route:{team:1},me:{id:"caller",name:M.n},waitText:"Ringing…",onLeave:function(){end();done(c.st==="talking"?"Call ended.":"You ended the call. The team can see it and may call you back.")}});
   c.iv=setInterval(function(){
     if(c.st==="ringing"&&Date.now()-c.at>60000){c.v.leave(true);end();done("Nobody answered. Your number is saved, and the team will call you back.");return}
     api("state",{token:c.t}).then(function(s){if(cur!==c)return;if(s.status==="talking"&&c.st==="ringing"){c.st="talking"}
